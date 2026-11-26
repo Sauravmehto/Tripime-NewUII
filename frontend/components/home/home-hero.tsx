@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { ArrowDown, MessageCircle, ShieldCheck } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
@@ -10,6 +9,7 @@ import { whatsappLink } from "@/lib/contact";
 import { TRENDING_TRIPS } from "@/lib/home/home-data";
 import { HeroVoyageSlider } from "./hero-voyage-slider";
 import { SmartTravelSearch } from "./smart-travel-search";
+import { TravelBackgroundSlider } from "./travel-background-slider";
 
 const HERO_SLIDES = TRENDING_TRIPS.slice(0, 5);
 const ROTATE_MS = 5500;
@@ -17,8 +17,17 @@ const ROTATE_MS = 5500;
 export function HomeHero() {
   const reduceMotion = useReducedMotion();
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const active = HERO_SLIDES[index] ?? HERO_SLIDES[0]!;
+  const [hovering, setHovering] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [tabHidden, setTabHidden] = useState(false);
+  // Pause rotation while the carousel is hovered, while the visitor is using the search, or in a hidden tab.
+  const paused = hovering || focused || tabHidden;
+
+  useEffect(() => {
+    const onVisibility = () => setTabHidden(document.hidden);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
 
   // Depending on `index` restarts the timer after a manual slide change.
   useEffect(() => {
@@ -39,36 +48,24 @@ export function HomeHero() {
         };
 
   return (
-    <section className="relative z-10 isolate overflow-x-clip">
-      <div className="absolute inset-0 overflow-hidden" aria-hidden>
-        <AnimatePresence mode="sync" initial={false}>
-          <motion.div
-            key={active.id}
-            className="absolute inset-0"
-            initial={reduceMotion ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={reduceMotion ? undefined : { opacity: 0 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <Image
-              // Full-bleed on wide screens, so use a larger source than the 800px card thumbnails. It also
-              // gives this image its own address, so Next's dev check can't confuse it with lazy copies below.
-              src={active.image.replace("w=800", "w=1600")}
-              alt=""
-              fill
-              preload={index === 0}
-              loading={index === 0 ? "eager" : undefined}
-              fetchPriority={index === 0 ? "high" : undefined}
-              sizes="100vw"
-              className="object-cover"
-            />
-          </motion.div>
-        </AnimatePresence>
-        <div className="absolute inset-0 bg-linear-to-br from-primary-900/95 via-primary-900/82 to-accent/40" />
-        <div className="absolute inset-0 bg-linear-to-t from-ink/50 via-transparent to-ink/20" />
-      </div>
+    <section
+      className="relative z-10 isolate overflow-x-clip"
+      onFocus={() => setFocused(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false);
+      }}
+    >
+      <TravelBackgroundSlider
+        slides={HERO_SLIDES}
+        index={index}
+        onChange={setIndex}
+        paused={paused}
+        rotateMs={ROTATE_MS}
+        reduceMotion={!!reduceMotion}
+      />
 
-      <Container className="relative grid items-center gap-8 py-9 sm:py-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:py-16">
+      {/* pointer-events pass through the empty grid area so the background's progress controls stay clickable */}
+      <Container className="pointer-events-none relative grid items-center gap-8 pb-16 pt-9 sm:pb-20 sm:pt-12 lg:min-h-[640px] lg:grid-cols-[minmax(0,1fr)_auto] lg:pb-20 lg:pt-16 [&>*]:pointer-events-auto">
         <div className="min-w-0">
           <div className="max-w-xl lg:max-w-2xl">
             <motion.p
@@ -127,12 +124,13 @@ export function HomeHero() {
           </motion.a>
         </div>
 
-        <motion.div {...fade(0.2)} className="hidden justify-center lg:flex">
+        <motion.div {...fade(0.2)} className="flex justify-center">
           <HeroVoyageSlider
+            className="[--card-w:6.25rem] sm:[--card-w:8.5rem] lg:[--card-w:clamp(8.5rem,12vw,12rem)]"
             slides={HERO_SLIDES}
             index={index}
             onChange={setIndex}
-            onHoverChange={setPaused}
+            onHoverChange={setHovering}
             reduceMotion={!!reduceMotion}
           />
         </motion.div>

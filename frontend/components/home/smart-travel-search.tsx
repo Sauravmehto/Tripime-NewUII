@@ -155,7 +155,8 @@ export function SmartTravelSearch() {
       >
         <label className="relative block">
           <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-            <MapPin className="size-4 text-accent" />
+            {/* lg:-mt-2 (-0.5rem): from lg the input is 36px high inside a 44px label, so the icon sits 4px low without it */}
+            <MapPin className="size-4 text-accent lg:-mt-2" aria-hidden />
           </span>
           <Input
             value={destination}

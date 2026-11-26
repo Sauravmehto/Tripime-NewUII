@@ -13,6 +13,8 @@ interface HeroVoyageSliderProps {
   onChange: (index: number) => void;
   onHoverChange?: (hovering: boolean) => void;
   reduceMotion: boolean;
+  /** Extra classes, e.g. to override the `--card-w` card size per breakpoint. */
+  className?: string;
 }
 
 // Position of each card relative to the current one: 0 is centre, ±1 are the
@@ -72,6 +74,7 @@ export function HeroVoyageSlider({
   onChange,
   onHoverChange,
   reduceMotion,
+  className,
 }: HeroVoyageSliderProps) {
   const count = slides.length;
   const tiltRef = useRef<HTMLDivElement | null>(null);
@@ -124,7 +127,10 @@ export function HeroVoyageSlider({
       aria-label="Trending trips"
       onMouseEnter={() => onHoverChange?.(true)}
       onMouseLeave={() => onHoverChange?.(false)}
-      className="relative grid h-[calc(var(--card-w)*1.5*1.25)] w-[calc(var(--card-w)*3.3)] place-items-center [--card-w:clamp(8.5rem,12vw,12rem)]"
+      className={cn(
+        "relative grid h-[calc(var(--card-w)*1.5*1.25)] w-[calc(var(--card-w)*3.3)] place-items-center [--card-w:clamp(8.5rem,12vw,12rem)]",
+        className,
+      )}
     >
       {slides.map((slide, i) => {
         const offset = offsetOf(i, index, count);

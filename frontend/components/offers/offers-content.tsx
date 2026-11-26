@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -39,32 +40,54 @@ const FAQS = [
 ];
 
 export function HowOffersWork() {
-  const reduceMotion = !!useReducedMotion();
   return (
     <section aria-labelledby="how-offers-title" className="mt-10">
       <h2 id="how-offers-title" className="text-lg font-bold text-ink sm:text-xl">
         How offers work
       </h2>
-      <ol className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <ol className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {STEPS.map(({ icon: Icon, title, body }, i) => (
           <motion.li
             key={title}
-            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.4, delay: i * 0.08 }}
-            className="relative rounded-2xl border border-neutral-200 bg-white p-4 shadow-xs"
+            className="relative flex gap-3 sm:block"
           >
-            <span className="flex size-10 items-center justify-center rounded-xl bg-primary-50 text-primary-700">
+            {/* timeline connector: down the left on phones, across the top on wide screens */}
+            {i < STEPS.length - 1 ? (
+              <>
+                <span aria-hidden className="absolute -bottom-5 left-[1.35rem] top-11 w-px bg-primary-200 sm:hidden" />
+                {/* on wide screens the line draws itself in, step by step */}
+                <motion.span
+                  aria-hidden
+                  initial={{ scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ duration: 0.55, delay: 0.25 + i * 0.25, ease: "easeInOut" }}
+                  className="absolute -right-5 left-11 top-[1.35rem] hidden h-0.5 origin-left bg-primary-200 lg:block"
+                />
+              </>
+            ) : null}
+            <span className="relative flex size-11 shrink-0 items-center justify-center rounded-full border border-primary-200 bg-primary-50 text-primary-700">
               <Icon className="size-5" aria-hidden />
+              <span
+                aria-hidden
+                className="absolute -right-1 -top-1 flex size-5 items-center justify-center rounded-full bg-primary-700 text-[11px] font-bold text-white ring-2 ring-canvas"
+              >
+                {i + 1}
+              </span>
             </span>
-            <p className="mt-3 text-xs font-semibold text-ink-subtle">Step {i + 1}</p>
-            <h3 className="text-sm font-bold text-ink">{title}</h3>
-            <p className="mt-1 text-xs leading-relaxed text-ink-muted">{body}</p>
+            <div className="min-w-0 sm:mt-3">
+              <p className="text-xs font-semibold text-ink-subtle">Step {i + 1}</p>
+              <h3 className="text-sm font-bold text-ink">{title}</h3>
+              <p className="mt-1 text-xs leading-relaxed text-ink-muted">{body}</p>
+            </div>
           </motion.li>
         ))}
       </ol>
-      <p className="mt-3 flex items-start gap-2 rounded-xl bg-primary-50 px-3 py-2 text-xs text-primary-800">
+      <p className="mt-6 flex items-start gap-2 rounded-xl bg-primary-50 px-3 py-2.5 text-xs text-primary-800">
         <ShieldCheck className="mt-0.5 size-4 shrink-0" aria-hidden />
         Nothing is charged online here. A Tripime expert confirms the final price and availability first.
       </p>
@@ -127,10 +150,13 @@ export function OffersContactBand({ className }: { className?: string }) {
     <section
       aria-label="Ask an expert about offers"
       className={cn(
-        "rounded-2xl bg-linear-to-br from-primary-800 to-primary-600 p-5 text-white sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-7",
+        "relative isolate overflow-hidden rounded-3xl bg-primary-900 p-6 text-white shadow-elevated sm:p-9 lg:flex lg:items-center lg:justify-between lg:gap-6",
         className,
       )}
     >
+      {/* decorative photo behind the brand overlay */}
+      <Image src="/showcase/andaman.jpg" alt="" fill sizes="(min-width: 1280px) 1216px, 100vw" className="-z-20 object-cover" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-r from-primary-900/95 via-primary-900/80 to-primary-800/55" />
       <div>
         <h2 className="text-lg font-bold sm:text-xl">Not sure which offer fits?</h2>
         <p className="mt-1 max-w-xl text-sm text-white/85">
@@ -138,12 +164,12 @@ export function OffersContactBand({ className }: { className?: string }) {
           applies.
         </p>
       </div>
-      <div className="mt-4 flex flex-wrap gap-2 sm:mt-0 sm:shrink-0">
+      <div className="mt-4 flex flex-wrap gap-2 lg:mt-0 lg:shrink-0">
         <a
           href={whatsappLink("Hi Tripime, which travel offers are live right now? I'd like help choosing one.")}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-ink transition hover:brightness-95 active:scale-95"
+          className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent-dark px-5 text-sm font-semibold text-white transition hover:brightness-110 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
           <MessageCircle className="size-4" aria-hidden />
           WhatsApp us

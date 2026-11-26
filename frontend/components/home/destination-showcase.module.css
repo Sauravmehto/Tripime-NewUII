@@ -1,0 +1,83 @@
+/* Motion only: layout and colours live in Tailwind classes in destination-showcase.tsx */
+
+.layer {
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.layerActive {
+  opacity: 1;
+}
+
+/* Slow push-in on the visible photo, so each destination feels alive without a GIF */
+.kenburns {
+  animation: kenburns 9s ease-out both;
+}
+@keyframes kenburns {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.rise {
+  animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.rise2 {
+  animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+.rise3 {
+  animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+}
+.rise4 {
+  animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.progress {
+  transform-origin: left center;
+  animation: progress var(--dur, 7000ms) linear both;
+}
+.paused {
+  animation-play-state: paused;
+}
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.rail {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer {
+    transition: none;
+  }
+  .kenburns,
+  .rise,
+  .rise2,
+  .rise3,
+  .rise4 {
+    animation: none;
+  }
+  .progress {
+    animation: none;
+    transform: scaleX(1);
+  }
+}

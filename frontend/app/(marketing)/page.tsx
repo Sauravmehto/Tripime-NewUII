@@ -6,9 +6,11 @@ import { TrendingHolidayPackages } from "@/components/home/trending-holiday-pack
 import { TravelCategories } from "@/components/home/travel-categories";
 import { SpecialOffersSection } from "@/components/home/special-offers-section";
 import { WhyTripime } from "@/components/home/why-tripime";
-import { Testimonials } from "@/components/home/testimonials";
+import { DestinationShowcase } from "@/components/home/destination-showcase";
 import { InspirationGrid } from "@/components/home/inspiration-grid";
 import { HomeFaqs } from "@/components/home/home-faqs";
+import { CityCarousel } from "@/components/home/city-carousel";
+import { RingGallery } from "@/components/home/ring-gallery";
 import { FinalCta } from "@/components/home/final-cta";
 
 export const metadata: Metadata = {
@@ -26,8 +28,12 @@ export default function HomePage() {
       <TravelCategories />
       <SpecialOffersSection />
       <WhyTripime />
-      <Testimonials />
+      <DestinationShowcase />
       <InspirationGrid />
+      <div className="grid lg:grid-cols-2">
+        <CityCarousel />
+        <RingGallery />
+      </div>
       <HomeFaqs />
       <FinalCta />
     </PageTransition>

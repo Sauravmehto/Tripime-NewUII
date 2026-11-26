@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowUpRight, CalendarDays, Landmark, Percent, Tag } from "lucide-react";
+import { ArrowUpRight, CalendarDays, Landmark, Tag } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { formatINR } from "@/lib/format";
 import { categoryLabel, expiryBadge, formatIsoDate, type OfferItem } from "@/lib/offers/offers";
@@ -43,7 +43,7 @@ export function DiscountBadge({ text, className }: { text: string; className?: s
         className,
       )}
     >
-      <Percent className="size-3 shrink-0" aria-hidden />
+      <Tag className="size-3 shrink-0" aria-hidden />
       <span className="truncate">{text}</span>
     </span>
   );

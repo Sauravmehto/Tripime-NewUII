@@ -7,13 +7,11 @@ import {
   ChevronDown,
   Globe2,
   Home,
-  Hotel,
   Info,
   Menu,
   Palmtree,
+  Percent,
   Phone,
-  Plane,
-  Sparkles,
   Ticket,
   X,
   type LucideProps,
@@ -24,7 +22,6 @@ import { MobileNavDrawer } from "@/components/layout/mobile-nav-drawer";
 import { UserMenu } from "@/components/layout/user-menu";
 import { useCustomerProfileOptional } from "@/context/customer-profile-provider";
 import { useCustomerSession } from "@/context/customer-session-provider";
-import { FLIGHTS_ENABLED } from "@/lib/features";
 import { loginHref } from "@/lib/safe-redirect";
 import { buttonClasses } from "@/components/ui/button";
 
@@ -39,12 +36,9 @@ type NavItem = {
 
 const NAV: NavItem[] = [
   { href: "/", label: "Home", icon: Home },
-  { href: "/flights", label: "Flights", icon: Plane, disabled: !FLIGHTS_ENABLED },
-  { href: "/hotels", label: "Hotels", icon: Hotel },
   { href: "/packages", label: "Holiday Packages", icon: Palmtree },
-  { href: "/#destinations", label: "Destinations", icon: Globe2 },
+  { href: "/offers", label: "Offers", icon: Percent },
   { href: "/visa", label: "Visa", icon: Globe2 },
-  { href: "/activities", label: "Experiences", icon: Sparkles },
   { href: "/about", label: "About Us", icon: Info },
   { href: "/contact", label: "Contact", icon: Phone },
 ];
@@ -54,10 +48,9 @@ const DRAWER_NAV: NavItem[] = [
   { href: "/my-booking", label: "My Booking", icon: Ticket },
 ];
 
-const DESKTOP_NAV_HREFS = new Set(["/", "/packages", "/#destinations", "/visa", "/about"]);
+const DESKTOP_NAV_HREFS = new Set(["/", "/packages", "/offers", "/visa", "/about"]);
 
 function isActive(pathname: string, href: string) {
-  if (href.startsWith("/#")) return pathname === "/";
   if (href === "/") return pathname === "/";
   const path = href.split(/[?#]/)[0];
   return pathname === path || pathname.startsWith(`${path}/`);

@@ -1,174 +1,177 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { motion, useReducedMotion } from "motion/react";
-import type { ReactNode } from "react";
+import { AnimatePresence, motion, MotionConfig, useReducedMotion } from "motion/react";
+import { LayoutGrid, MessageCircle, RotateCw, Rows3 } from "lucide-react";
 import { Container } from "@/components/layout/container";
-import { Button } from "@/components/ui/button";
-import { CopyCode } from "@/components/ui/copy-code";
+import { Button, buttonClasses } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/card";
-import { Chip } from "@/components/ui/pill";
-import {
-  BankMark,
-  CategoryTag,
-  DiscountBadge,
-  ExpiryBadge,
-  OfferActions,
-  OfferCta,
-  OfferFacts,
-  OfferImage,
-  StartingPrice,
-} from "@/components/offers/offer-parts";
+import { OfferCard } from "@/components/offers/offer-card";
+import { OffersCarousel } from "@/components/offers/offers-carousel";
+import { OffersFilterBar } from "@/components/offers/offers-filter-bar";
+import { OffersHero } from "@/components/offers/offers-hero";
+import { OffersContent } from "@/components/offers/offers-content";
 import {
   categoryLabel,
   filterOffersByCategory,
   OFFER_CATEGORIES,
-  VISIBLE_OFFER_CATEGORIES,
   offersHref,
   parseOfferCategory,
   type OfferCategory,
   type OfferItem,
 } from "@/lib/offers/offers";
 import { useOffers } from "@/lib/offers/use-offers";
-import { OffersHero } from "@/components/offers/offers-hero";
-import { OffersContent } from "@/components/offers/offers-content";
+import { cn } from "@/lib/cn";
 import { whatsappLink } from "@/lib/contact";
 
 const LOAD_ERROR = "We couldn’t load offers right now. Please try again.";
+const EASE = [0.16, 1, 0.3, 1] as const;
 
-/** Fades and lifts a card in as it scrolls into view; skipped for reduced-motion visitors. */
-function Reveal({ index, children }: { index: number; children: ReactNode }) {
-  const reduce = useReducedMotion();
+const packagesLink = buttonClasses({ size: "lg", className: "h-11 bg-primary-700 hover:bg-primary-800" });
+const whatsappButton = buttonClasses({ variant: "outline", size: "lg", className: "h-11" });
+
+function HelpLinks({ message }: { message: string }) {
   return (
-    <motion.div
-      className="h-full"
-      initial={reduce ? false : { opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-30px" }}
-      transition={{ duration: 0.4, delay: (index % 3) * 0.07 }}
-      whileHover={reduce ? undefined : { y: -4 }}
-    >
-      {children}
-    </motion.div>
+    <>
+      <Link href="/packages" className={packagesLink}>
+        Explore packages
+      </Link>
+      <a href={whatsappLink(message)} target="_blank" rel="noopener noreferrer" className={whatsappButton}>
+        <MessageCircle className="size-4" aria-hidden />
+        Ask an expert on WhatsApp
+      </a>
+    </>
   );
 }
 
-function OfferCard({ offer }: { offer: OfferItem }) {
-  return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-xs transition-shadow hover:shadow-medium">
-      <OfferImage offer={offer} className="aspect-[16/9] shrink-0">
-        <div className="absolute inset-0 bg-linear-to-t from-ink/50 via-transparent to-transparent" />
-        <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
-          <DiscountBadge text={offer.discountText} />
-          <ExpiryBadge validUntil={offer.validUntil} className="ml-auto" />
-        </div>
-        <CategoryTag offer={offer} className="absolute bottom-3 left-3" />
-      </OfferImage>
-      <div className="flex flex-1 flex-col gap-3 p-4">
-        <div>
-          <h3 className="text-base font-bold leading-snug text-ink">{offer.title}</h3>
-          {offer.subtitle ? <p className="mt-1 line-clamp-2 text-sm text-ink-muted">{offer.subtitle}</p> : null}
-        </div>
-        <StartingPrice offer={offer} />
-        <OfferFacts offer={offer} />
-        {offer.couponCode ? <CopyCode code={offer.couponCode} /> : null}
-        <div className="flex-1" aria-hidden />
-        <OfferActions offer={offer} />
-      </div>
-    </article>
-  );
-}
-
-function BankOfferCard({ offer }: { offer: OfferItem }) {
-  return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-primary-200 bg-linear-to-br from-primary-50 via-white to-white shadow-xs transition-shadow hover:shadow-medium">
-      <div className="flex items-center gap-3 border-b border-primary-100 bg-primary-50/70 px-4 py-3">
-        <BankMark offer={offer} />
-        <div className="min-w-0">
-          <p className="truncate text-sm font-bold text-ink">{offer.bankName || "Bank offer"}</p>
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-primary-700">Bank offer</p>
-        </div>
-        <ExpiryBadge validUntil={offer.validUntil} className="ml-auto shrink-0" />
-      </div>
-      <div className="flex flex-1 flex-col gap-3 p-4">
-        {offer.discountText ? (
-          <p className="text-xl font-extrabold leading-tight text-accent">{offer.discountText}</p>
-        ) : null}
-        <div>
-          <h3 className="text-base font-bold leading-snug text-ink">{offer.title}</h3>
-          {offer.subtitle ? <p className="mt-1 line-clamp-2 text-sm text-ink-muted">{offer.subtitle}</p> : null}
-        </div>
-        <OfferFacts offer={offer} />
-        {offer.couponCode ? <CopyCode code={offer.couponCode} /> : null}
-        {offer.terms ? <p className="line-clamp-2 text-xs text-ink-muted">{offer.terms}</p> : null}
-        <div className="flex-1" aria-hidden />
-        <OfferActions offer={offer} />
-      </div>
-    </article>
-  );
-}
-
-function FeaturedOffer({ offer }: { offer: OfferItem }) {
-  return (
-    <article className="group grid overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-soft md:grid-cols-2">
-      <OfferImage offer={offer} className="aspect-[16/10] md:aspect-auto md:min-h-[300px]">
-        <div className="absolute inset-0 bg-linear-to-t from-ink/40 via-transparent to-transparent md:hidden" />
-        <div className="absolute left-3 top-3 flex flex-wrap items-center gap-2">
-          <DiscountBadge text={offer.discountText} />
-          <ExpiryBadge validUntil={offer.validUntil} />
-        </div>
-      </OfferImage>
-      <div className="flex flex-col justify-center gap-4 p-5 sm:p-7">
-        <p className="text-[11px] font-semibold uppercase tracking-wide text-primary-700">
-          Featured · {categoryLabel(offer.category)}
-        </p>
-        <div>
-          <h2 className="text-xl font-bold leading-snug text-ink sm:text-2xl">{offer.title}</h2>
-          {offer.subtitle ? <p className="mt-2 text-sm text-ink-muted sm:text-base">{offer.subtitle}</p> : null}
-        </div>
-        <StartingPrice offer={offer} />
-        <OfferFacts offer={offer} />
-        {offer.couponCode ? <CopyCode code={offer.couponCode} className="max-w-sm" /> : null}
-        <div className="flex flex-wrap gap-2">
-          <OfferCta offer={offer} className="max-w-52 flex-none" />
-          <Link
-            href={`/offers/${offer.id}`}
-            className="inline-flex min-h-11 items-center justify-center rounded-lg border border-neutral-300 bg-white px-4 text-sm font-semibold text-ink transition hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
-          >
-            Details &amp; terms
-          </Link>
-        </div>
-      </div>
-    </article>
-  );
-}
-
-function EmptyState({ category }: { category: OfferCategory }) {
+function EmptyState({ category, onShowAll }: { category: OfferCategory; onShowAll: () => void }) {
   const label = categoryLabel(category).toLowerCase();
   return (
-    <div className="rounded-2xl border border-dashed border-neutral-300 bg-white p-8 text-center">
-      <p className="text-base font-semibold text-ink">
-        {category === "all" ? "No offers are live right now" : `No ${label} right now`}
-      </p>
+    <div className="rounded-2xl border border-dashed border-neutral-300 bg-white px-5 py-10 text-center">
+      <h2 className="text-h4 font-bold text-ink">
+        {category === "all" ? "No offers are live right now" : `No ${label}${label.endsWith("offers") ? "" : " offers"} right now`}
+      </h2>
       <p className="mx-auto mt-1 max-w-md text-sm text-ink-muted">
         We add new offers regularly. Meanwhile, explore our holiday packages or ask an expert for the best current price.
       </p>
-      <Link
-        href="/packages"
-        className="mt-4 inline-flex min-h-11 items-center justify-center rounded-lg bg-primary-700 px-4 text-sm font-semibold text-white transition hover:bg-primary-800"
+      <div className="mt-5 flex flex-col justify-center gap-2 sm:flex-row sm:flex-wrap">
+        {category !== "all" ? (
+          <Button variant="outline" size="lg" className="h-11" onClick={onShowAll}>
+            View all offers
+          </Button>
+        ) : null}
+        <HelpLinks message="Hi Tripime, which travel offers are live right now? I'd like the best current price." />
+      </div>
+    </div>
+  );
+}
+
+function LoadingList() {
+  return (
+    <div aria-busy="true" aria-label="Loading offers" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {Array.from({ length: 3 }).map((_, i) => (
+        <div key={i} className={cn("overflow-hidden rounded-2xl border border-neutral-200 bg-white", i === 2 && "hidden lg:block")}>
+          <Skeleton className="aspect-[16/10] rounded-none" />
+          <div className="space-y-3 p-5">
+            <Skeleton className="h-6 w-2/5" />
+            <Skeleton className="h-4 w-4/5" />
+            <Skeleton className="h-4 w-3/5" />
+            <Skeleton className="h-11 w-full" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function ListHeading({ category, count }: { category: OfferCategory; count: number }) {
+  return (
+    <div>
+      <h2 className="text-xl font-bold text-ink sm:text-2xl">{categoryLabel(category)}</h2>
+      <p className="mt-0.5 text-sm text-ink-muted">
+        {count} {count === 1 ? "offer" : "offers"} you can use or ask about today
+      </p>
+    </div>
+  );
+}
+
+/** Grid cell for the bento: the first offer leads, the layout depends on how many lead offers there are. */
+function bentoCell(count: number, index: number): string {
+  if (count === 1) return "sm:col-span-2 lg:col-span-3";
+  if (count === 2) return index === 0 ? "lg:col-span-2" : "";
+  return index === 0 ? "sm:col-span-2 lg:col-span-2 lg:row-span-2" : "";
+}
+
+/** "More offers": the rest after the bento, as a slider or (on request) a grid. */
+function MoreOffers({ offers }: { offers: OfferItem[] }) {
+  const [asGrid, setAsGrid] = useState(false);
+  const header = (
+    <div className="flex flex-wrap items-end gap-x-4 gap-y-1">
+      <h3 className="text-lg font-bold text-ink sm:text-xl">More offers</h3>
+      <button
+        type="button"
+        onClick={() => setAsGrid((value) => !value)}
+        className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-primary-700 transition hover:bg-primary-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
       >
-        Explore packages
-      </Link>
-      <a
-        href={whatsappLink("Hi Tripime, which travel offers are live right now? I'd like the best current price.")}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="ml-2 mt-4 inline-flex min-h-11 items-center justify-center rounded-lg border border-neutral-300 bg-white px-4 text-sm font-semibold text-ink transition hover:bg-neutral-50"
-      >
-        Ask an expert on WhatsApp
-      </a>
+        {asGrid ? <Rows3 className="size-4" aria-hidden /> : <LayoutGrid className="size-4" aria-hidden />}
+        {asGrid ? "View as slider" : "View all as grid"}
+      </button>
+    </div>
+  );
+  return (
+    <div className="mt-10">
+      {asGrid ? (
+        <>
+          {header}
+          <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {offers.map((offer) => (
+              <OfferCard key={offer.id} offer={offer} />
+            ))}
+          </div>
+        </>
+      ) : (
+        <OffersCarousel offers={offers} header={header} />
+      )}
+    </div>
+  );
+}
+
+/**
+ * Bento of up to three lead offers (first in admin order is the large one), then the rest in a slider.
+ * Cards keep their identity across filter changes, so they glide to their new places.
+ */
+function OfferList({ offers, category }: { offers: OfferItem[]; category: OfferCategory }) {
+  const reduceMotion = !!useReducedMotion();
+  const lead = offers.slice(0, 3);
+  const more = offers.slice(3);
+  return (
+    <div>
+      <ListHeading category={category} count={offers.length} />
+      <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <AnimatePresence mode="popLayout">
+          {lead.map((offer, i) => (
+            <motion.div
+              key={offer.id}
+              layout={!reduceMotion}
+              initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduceMotion ? undefined : { opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.45, delay: reduceMotion ? 0 : i * 0.06, ease: EASE }}
+              className={bentoCell(lead.length, i)}
+            >
+              <OfferCard
+                offer={offer}
+                wide={lead.length === 1}
+                size={lead.length > 1 && i === 0 ? "large" : "default"}
+                fill={lead.length === 2 && i === 1}
+              />
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </div>
+      {more.length > 0 ? <MoreOffers offers={more} /> : null}
     </div>
   );
 }
@@ -177,12 +180,18 @@ export function OffersPageView() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const category = parseOfferCategory(searchParams.get("category"));
+  const reduceMotion = !!useReducedMotion();
+  const listRef = useRef<HTMLDivElement | null>(null);
 
   const { offers, error, retry } = useOffers(LOAD_ERROR);
 
   const selectCategory = useCallback(
     (next: OfferCategory) => router.replace(offersHref(next), { scroll: false }),
     [router],
+  );
+  const browse = useCallback(
+    () => listRef.current?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }),
+    [reduceMotion],
   );
 
   const filtered = useMemo(() => (offers ? filterOffersByCategory(offers, category) : []), [offers, category]);
@@ -194,77 +203,52 @@ export function OffersPageView() {
     return map;
   }, [offers]);
 
-  const featured = filtered.find((offer) => offer.category !== "bank-offers" && offer.imageUrl);
-  const rest = filtered.filter((offer) => offer !== featured);
   const loading = offers === null && !error;
 
   return (
+    // reducedMotion="user": for those visitors every motion element on this page skips transform and layout animation
+    <MotionConfig reducedMotion="user">
     <div className="bg-canvas">
-      <OffersHero offers={offers} category={category} counts={counts} onSelect={selectCategory} />
+      <OffersHero offers={offers} loading={loading} onBrowse={browse} />
+      <OffersFilterBar offers={offers} category={category} counts={counts} onSelect={selectCategory} />
 
-      <div className="sticky top-14 z-30 border-b border-neutral-200 bg-canvas/95 backdrop-blur supports-[backdrop-filter]:bg-canvas/85">
-        <Container>
-          <div
-            role="group"
-            aria-label="Offer categories"
-            className="no-scrollbar flex gap-2 overflow-x-auto py-2.5 sm:flex-wrap sm:overflow-visible"
-          >
-            {VISIBLE_OFFER_CATEGORIES.map((item) => {
-              const count = counts.get(item.id) ?? 0;
-              return (
-                <Chip key={item.id} scroll active={category === item.id} onClick={() => selectCategory(item.id)}>
-                  {item.label}
-                  {offers && count > 0 ? (
-                    <span className="ml-1.5 text-[11px] font-bold opacity-70">{count}</span>
-                  ) : null}
-                </Chip>
-              );
-            })}
-          </div>
+      {/* scroll margin clears the site header plus the sticky filter bar */}
+      <div ref={listRef} className="scroll-mt-28">
+        <Container className="py-7 sm:py-10">
+          {error ? (
+            <div role="alert" className="rounded-2xl border border-neutral-200 bg-white px-5 py-10 text-center shadow-xs">
+              <h2 className="text-h4 font-bold text-ink">{error}</h2>
+              <p className="mx-auto mt-1 max-w-md text-sm text-ink-muted">
+                You can still browse packages, or ask a Tripime expert about current offers.
+              </p>
+              <div className="mt-5 flex flex-col justify-center gap-2 sm:flex-row sm:flex-wrap">
+                <Button variant="outline" size="lg" className="h-11" onClick={retry}>
+                  <RotateCw className="size-4" aria-hidden />
+                  Try again
+                </Button>
+                <HelpLinks message="Hi Tripime, the offers page didn't load. Which offers are live right now?" />
+              </div>
+            </div>
+          ) : null}
+
+          {loading ? <LoadingList /> : null}
+
+          {offers && filtered.length === 0 ? (
+            <motion.div
+              key={`empty-${category}`}
+              initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, ease: EASE }}
+            >
+              <EmptyState category={category} onShowAll={() => selectCategory("all")} />
+            </motion.div>
+          ) : null}
+          {offers && filtered.length > 0 ? <OfferList offers={filtered} category={category} /> : null}
         </Container>
       </div>
 
-      <Container className="py-6 sm:py-8">
-        {error ? (
-          <div role="alert" className="rounded-2xl border border-danger-500/30 bg-danger-50 p-5 text-center">
-            <p className="text-sm font-medium text-danger-700">{error}</p>
-            <Button className="mt-3" variant="outline" onClick={retry}>
-              Try again
-            </Button>
-          </div>
-        ) : null}
-
-        {loading ? (
-          <div aria-busy="true" aria-label="Loading offers" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <Skeleton key={i} className="h-[340px] rounded-2xl" />
-            ))}
-          </div>
-        ) : null}
-
-        {offers && filtered.length === 0 ? <EmptyState category={category} /> : null}
-
-        {featured ? (
-          <Reveal key={`${category}-featured`} index={0}>
-            <FeaturedOffer offer={featured} />
-          </Reveal>
-        ) : null}
-
-        {rest.length > 0 ? (
-          <section key={category} className={featured ? "mt-8" : undefined} aria-label={`${categoryLabel(category)} list`}>
-            {featured ? <h2 className="mb-3 text-lg font-bold text-ink">More offers</h2> : null}
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {rest.map((offer, i) => (
-                <Reveal key={offer.id} index={i}>
-                  {offer.category === "bank-offers" ? <BankOfferCard offer={offer} /> : <OfferCard offer={offer} />}
-                </Reveal>
-              ))}
-            </div>
-          </section>
-        ) : null}
-      </Container>
-
       <OffersContent />
     </div>
+    </MotionConfig>
   );
 }
