@@ -2,11 +2,11 @@
 
 import { useMemo, useState, type ComponentType, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { BriefcaseBusiness, Building2, MapPin, Palmtree, Plane, Search, Sparkles } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { BriefcaseBusiness, Building2, Clock, MapPin, Palmtree, Plane, Search, Sparkles } from "lucide-react";
+import { Button, buttonClasses } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { whatsappLink } from "@/lib/contact";
-import { FLIGHTS_ENABLED } from "@/lib/features";
+import { FLIGHTS_ENABLED, HOTELS_ENABLED } from "@/lib/features";
 
 type SearchTab = "flights" | "hotels" | "holidays" | "customized" | "activities";
 
@@ -34,6 +34,31 @@ export function SmartTravelSearch() {
   const [customDestination, setCustomDestination] = useState("");
 
   const panel = useMemo(() => {
+    if ((tab === "flights" && !FLIGHTS_ENABLED) || (tab === "hotels" && !HOTELS_ENABLED)) {
+      const what = tab === "flights" ? "Flight" : "Hotel";
+      return (
+        <div className="flex flex-col gap-3 rounded-xl border border-dashed border-primary-200 bg-primary-50/60 p-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-2.5">
+            <Clock className="mt-0.5 size-4 shrink-0 text-primary-700" aria-hidden />
+            <div>
+              <p className="text-sm font-semibold text-ink">{what} booking is coming soon</p>
+              <p className="text-xs text-ink-muted">
+                Until then, our travel experts can arrange {tab === "flights" ? "flights" : "hotels"} for you on WhatsApp.
+              </p>
+            </div>
+          </div>
+          <a
+            href={whatsappLink(`Hi Tripime, I need help booking ${tab === "flights" ? "flights" : "a hotel"}.`)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonClasses({ variant: "accent", size: "lg", className: "min-h-11 shrink-0" })}
+          >
+            Ask an expert
+          </a>
+        </div>
+      );
+    }
+
     if (tab === "flights") {
       return (
         <form
@@ -192,6 +217,15 @@ export function SmartTravelSearch() {
               <Icon className="size-3.5" aria-hidden />
               <span className="sm:hidden">{mobileLabel}</span>
               <span className="hidden sm:inline">{label}</span>
+              {((id === "flights" && !FLIGHTS_ENABLED) || (id === "hotels" && !HOTELS_ENABLED)) && (
+                <span
+                  className={`rounded-full px-1.5 py-px text-[9px] font-bold uppercase tracking-wide ${
+                    active ? "bg-white/20 text-white" : "bg-amber-100 text-amber-800"
+                  }`}
+                >
+                  Soon
+                </span>
+              )}
             </button>
           );
         })}

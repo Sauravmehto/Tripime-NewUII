@@ -212,9 +212,7 @@ export function PackagesPageView() {
     <div className="bg-canvas">
       <PackagesHero onSearch={handleSearch} />
 
-      {!loading && !error && (
-        <PackagesDiscoveryRows packages={packages} onExplore={handleExploreState} />
-      )}
+      <PackagesDiscoveryRows packages={packages} onExplore={handleExploreState} />
 
       <PackagesOffersShowcase offers={offers ?? []} />
 
@@ -230,7 +228,9 @@ export function PackagesPageView() {
               <p className="text-xs font-semibold uppercase tracking-wide text-primary-700">Your search</p>
               <p className="text-sm font-semibold text-ink">{buildSearchSummary(search)}</p>
               <p className="text-xs text-ink-muted">
-                {filtered.length === 0
+                {error
+                  ? "We couldn’t load packages just now. Send these details to an expert on WhatsApp and we’ll share options."
+                  : filtered.length === 0
                   ? "No ready-made package matches yet."
                   : `${filtered.length} package${filtered.length === 1 ? "" : "s"} found${
                       search.budgetId !== "any" ? `, ${inBudgetCount} within your budget (listed first)` : ""
@@ -292,9 +292,7 @@ export function PackagesPageView() {
           </button>
         )}
 
-        <section id="honeymoon-row">
-          <InfluencerTrips />
-        </section>
+        <InfluencerTrips />
 
         {/* Temporarily hidden: group trip / custom itinerary enquiry forms
         <section className="border-t border-neutral-200 py-8">

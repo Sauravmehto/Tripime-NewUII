@@ -34,7 +34,7 @@ export default function ContactPage() {
   return (
     <Container className="py-12 sm:py-16">
       <div className="mx-auto max-w-4xl">
-        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
+        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary-700">
           Contact us
         </p>
         <h1 className="mt-2 text-3xl font-bold text-ink">We are here to help</h1>

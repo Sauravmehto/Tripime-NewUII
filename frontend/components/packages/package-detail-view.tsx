@@ -186,7 +186,7 @@ export function PackageDetailView() {
               <p className="text-xl font-bold leading-tight text-primary-800">{formatINR(pkg.price)}</p>
               <p className="text-[11px] text-ink-muted">{pkg.priceNote}</p>
               {pkg.negotiable && (
-                <span className="mt-2 inline-flex rounded-full bg-accent-soft px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-accent">
+                <span className="mt-2 inline-flex rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-emerald-700">
                   Price negotiable
                 </span>
               )}

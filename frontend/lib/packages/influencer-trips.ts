@@ -64,7 +64,7 @@ export const INFLUENCER_TRIPS: InfluencerTrip[] = [
       { src: pexels(1850526), alt: "Balinese split gateway" },
       { src: pexels(2166553), alt: "Handara gate framed by hills in Bali" },
     ],
-    href: "/contact",
+    href: "/group-trips/bali-retreat",
   },
   {
     id: "maldives-slow-escape",
@@ -80,7 +80,7 @@ export const INFLUENCER_TRIPS: InfluencerTrip[] = [
       { src: pexels(29359957), alt: "Maldives beach with turquoise water" },
       { src: pexels(3601425), alt: "Overwater villas around a Maldives island lagoon" },
     ],
-    href: "/contact",
+    href: "/group-trips/maldives-slow-escape",
   },
   {
     id: "kashmir-winter-trail",
@@ -96,7 +96,7 @@ export const INFLUENCER_TRIPS: InfluencerTrip[] = [
       { src: pexels(25786570), alt: "Shikaras on Dal Lake below snow-capped mountains" },
       { src: pexels(15196861), alt: "Fresh snowfall on a forest path near Srinagar" },
     ],
-    href: "/contact",
+    href: "/group-trips/kashmir-winter-trail",
   },
   {
     id: "goa-new-year",
@@ -112,7 +112,7 @@ export const INFLUENCER_TRIPS: InfluencerTrip[] = [
       { src: pexels(29575764), alt: "Beach walk at Morjim during sunset" },
       { src: pexels(32262467), alt: "Palm-lined beach in Goa from above" },
     ],
-    href: "/contact",
+    href: "/group-trips/goa-new-year",
   },
   {
     id: "manali-snow-camp",
@@ -128,7 +128,7 @@ export const INFLUENCER_TRIPS: InfluencerTrip[] = [
       { src: pexels(36027283), alt: "Snow day in Manali" },
       { src: pexels(1366919), alt: "Snowy Himalayan peaks" },
     ],
-    href: "/contact",
+    href: "/group-trips/manali-snow-camp",
   },
   {
     id: "kerala-backwater-diaries",
@@ -144,6 +144,6 @@ export const INFLUENCER_TRIPS: InfluencerTrip[] = [
       { src: pexels(35444885), alt: "Hill views near Idukki in Kerala" },
       { src: pexels(962464), alt: "Houseboat on the Kerala backwaters" },
     ],
-    href: "/contact",
+    href: "/group-trips/kerala-backwater-diaries",
   },
 ];

@@ -92,7 +92,7 @@ export function TrendingTrips() {
             <div className="absolute inset-0 bg-linear-to-t from-ink/50 via-transparent to-transparent lg:bg-linear-to-r lg:from-transparent lg:to-ink/10" />
           </Link>
           <div className="flex flex-col justify-center p-5 sm:p-6 lg:p-8">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary-700">
               Featured trip
             </p>
             <h3 className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">

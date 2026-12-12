@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties, type MouseEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  type CSSProperties,
+  type MouseEvent,
+  type TouchEvent,
+} from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -117,6 +123,43 @@ export function HeroVoyageSlider({
   }
 
   const go = (step: number) => onChange((index + step + count) % count);
+
+  // Swipe left/right on touch screens to change slides. Vertical drags are left
+  // to the page so it still scrolls.
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const swiped = useRef(false);
+
+  function handleTouchStart(e: TouchEvent<HTMLDivElement>) {
+    const t = e.touches[0];
+    if (!t) return;
+    touch.current = { x: t.clientX, y: t.clientY };
+    swiped.current = false;
+    onHoverChange?.(true);
+  }
+
+  function handleTouchEnd(e: TouchEvent<HTMLDivElement>) {
+    const start = touch.current;
+    touch.current = null;
+    onHoverChange?.(false);
+    const t = e.changedTouches[0];
+    if (!start || !t) return;
+    const dx = t.clientX - start.x;
+    const dy = t.clientY - start.y;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      swiped.current = true;
+      go(dx < 0 ? 1 : -1);
+    }
+  }
+
+  // A swipe that ends on a card must not also open it.
+  function handleClickCapture(e: MouseEvent<HTMLDivElement>) {
+    if (swiped.current) {
+      swiped.current = false;
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }
+
   const arrowClass =
     "absolute top-1/2 z-30 flex size-10 -translate-y-1/2 items-center justify-center rounded-full text-white/75 transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white";
 
@@ -127,8 +170,15 @@ export function HeroVoyageSlider({
       aria-label="Trending trips"
       onMouseEnter={() => onHoverChange?.(true)}
       onMouseLeave={() => onHoverChange?.(false)}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      onTouchCancel={() => {
+        touch.current = null;
+        onHoverChange?.(false);
+      }}
+      onClickCapture={handleClickCapture}
       className={cn(
-        "relative grid h-[calc(var(--card-w)*1.5*1.25)] w-[calc(var(--card-w)*3.3)] place-items-center [--card-w:clamp(8.5rem,12vw,12rem)]",
+        "relative grid touch-pan-y h-[calc(var(--card-w)*1.5*1.25)] w-[calc(var(--card-w)*3.3)] place-items-center [--card-w:clamp(8.5rem,12vw,12rem)]",
         className,
       )}
     >

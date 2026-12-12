@@ -88,7 +88,7 @@ export function InfluencerTrips() {
     <section id="influencer-trips" aria-label={sectionTitle} className="scroll-mt-20 border-t border-neutral-200 py-8">
       <div className="flex items-end justify-between gap-3">
         <div>
-          <span className="inline-flex items-center gap-1 rounded-full bg-accent-soft px-2.5 py-1 text-[11px] font-semibold text-accent-dark">
+          <span className="inline-flex items-center gap-1 rounded-full bg-primary-50 px-2.5 py-1 text-[11px] font-semibold text-primary-800 ring-1 ring-primary-100">
             <Sparkles className="size-3" aria-hidden />
             {hasCreators ? "Tripime × creators" : "Small-group departures"}
           </span>
@@ -310,7 +310,7 @@ export function InfluencerTrips() {
                       tabIndex={isActive ? 0 : -1}
                       className="inline-flex h-9 shrink-0 items-center gap-1 rounded-md bg-accent px-3.5 text-xs font-semibold text-white shadow-xs transition hover:bg-accent-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
                     >
-                      {trip.creator ? `Travel with ${trip.creator.name.split(" ")[0]}` : "Ask about this trip"}
+                      {trip.creator ? `Travel with ${trip.creator.name.split(" ")[0]}` : "View trip details"}
                       <ArrowUpRight className="size-3.5" aria-hidden />
                     </Link>
                   </div>

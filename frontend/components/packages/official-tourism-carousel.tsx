@@ -97,7 +97,7 @@ function TourismCardMedia({
       />
 
       <div className="absolute inset-0 flex flex-col justify-between p-2 sm:p-2.5">
-        <p className="inline-flex w-fit items-center gap-1 rounded-full bg-ink/40 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.12em] text-accent backdrop-blur-sm sm:text-[10px]">
+        <p className="inline-flex w-fit items-center gap-1 rounded-full bg-ink/40 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.12em] text-primary-200 backdrop-blur-sm sm:text-[10px]">
           <Landmark className="size-2.5" aria-hidden />
           {state.eyebrow}
         </p>

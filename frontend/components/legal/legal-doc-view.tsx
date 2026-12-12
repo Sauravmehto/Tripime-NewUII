@@ -19,7 +19,7 @@ export function LegalDocView({ content }: { content: LegalDocContent }) {
       <div className="border-b border-neutral-200/80 bg-canvas">
         <Container className="py-10 sm:py-14">
           <Reveal>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-primary-700">
               {content.eyebrow}
             </p>
             <h1 className="mt-2 max-w-2xl text-3xl font-bold tracking-tight text-ink sm:text-4xl">

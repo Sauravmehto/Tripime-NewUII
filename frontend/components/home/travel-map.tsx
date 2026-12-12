@@ -304,7 +304,7 @@ export function TravelMap() {
                     <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/55 to-ink/15" />
 
                     <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-                      <p className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
+                      <p className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.14em] text-primary-300">
                         <MapPin className="size-3" aria-hidden />
                         {active.country}
                       </p>

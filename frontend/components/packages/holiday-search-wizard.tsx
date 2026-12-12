@@ -38,8 +38,8 @@ const ORDER: StepId[] = ["from", "trip", "destination", "month", "guests", "budg
 
 const TITLES: Record<StepId, string> = {
   from: "Where are you flying from?",
-  trip: "Where to?",
-  destination: "Any place in mind?",
+  trip: "India or abroad?",
+  destination: "Which place would you like to visit?",
   month: "When do you want to go?",
   guests: "Who is travelling?",
   budget: "What is your budget per person?",
@@ -133,10 +133,19 @@ export function HolidaySearchWizard({ onSearch }: HolidaySearchWizardProps) {
   const progress = (done.size / ORDER.length) * 100;
   const hasSummary = done.size > 0;
 
+  // The departure city chip sits above this step, so name the question
+  // clearly as the destination (and narrow it to India or abroad).
+  function titleFor(step: StepId): string {
+    if (step !== "destination") return TITLES[step];
+    if (search.trip === "domestic") return "Which place in India would you like to visit?";
+    if (search.trip === "international") return "Which country would you like to visit?";
+    return TITLES.destination;
+  }
+
   function summaryFor(step: StepId): string {
     switch (step) {
       case "from":
-        return search.from;
+        return search.from ? `From ${search.from}` : "";
       case "trip":
         return tripLabel(search.trip);
       case "destination":
@@ -414,7 +423,7 @@ export function HolidaySearchWizard({ onSearch }: HolidaySearchWizardProps) {
           <motion.div key={active} {...pop}>
             <h2 className="mb-2 flex items-center gap-2 text-base font-bold text-ink">
               {active === "from" && <Plane className="size-4 text-primary-700" aria-hidden />}
-              {TITLES[active]}
+              {titleFor(active)}
             </h2>
             {body(active)}
           </motion.div>

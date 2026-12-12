@@ -1,6 +1,8 @@
 "use client";
 
-import { PackageSearch, Sparkles } from "lucide-react";
+import { MessageCircle, PackageSearch, RefreshCw, Sparkles } from "lucide-react";
+import { buttonClasses } from "@/components/ui/button";
+import { whatsappLink } from "@/lib/contact";
 import { PackageCard } from "./package-card";
 import { SectionHeading } from "@/components/home/section-heading";
 import { Skeleton } from "@/components/ui/card";
@@ -55,12 +57,43 @@ export function PackagesGrid({
       )}
 
       {error && !loading && (
-        <p
-          role="alert"
-          className="mt-4 rounded-xl border border-danger-500/30 bg-danger-50 p-4 text-sm text-danger-700"
+        // The raw message ("Network Error" etc.) means nothing to travellers;
+        // offer a retry and a human instead.
+        <div
+          role="status"
+          data-error={error}
+          className="mt-4 flex flex-col items-center rounded-xl border border-neutral-200 bg-white px-4 py-8 text-center shadow-xs"
         >
-          {error}
-        </p>
+          <span className="flex size-11 items-center justify-center rounded-full bg-primary-50 text-primary-600">
+            <RefreshCw className="size-5" aria-hidden />
+          </span>
+          <p className="mt-3 font-semibold text-ink">We couldn’t load packages just now</p>
+          <p className="mt-1 max-w-sm text-sm text-ink-muted">
+            Please try again in a moment, or ask a travel expert
+            {trimmed ? ` about ${trimmed}` : ""} and we’ll share options on WhatsApp.
+          </p>
+          <div className="mt-4 flex flex-wrap justify-center gap-2">
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className={buttonClasses({ variant: "outline", size: "lg" })}
+            >
+              <RefreshCw className="size-4" aria-hidden />
+              Try again
+            </button>
+            <a
+              href={whatsappLink(
+                `Hi Tripime, I'm looking for ${trimmed ? `${trimmed} ` : ""}holiday packages. Please share options.`,
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonClasses({ variant: "accent", size: "lg" })}
+            >
+              <MessageCircle className="size-4" aria-hidden />
+              Talk to an advisor
+            </a>
+          </div>
+        </div>
       )}
 
       {!loading && !error && packages.length === 0 && (

@@ -348,7 +348,7 @@ export function PackagesSpecialOffers({
                             {formatINR(pkg.price)}
                           </span>
                           {pkg.negotiable && (
-                            <span className="text-[9px] font-bold uppercase tracking-wide text-accent">
+                            <span className="text-[9px] font-bold uppercase tracking-wide text-emerald-700">
                               neg.
                             </span>
                           )}

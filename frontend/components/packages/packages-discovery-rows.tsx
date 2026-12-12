@@ -298,7 +298,7 @@ function RowRail({
     <section
       id={row.id}
       aria-labelledby={`${row.id}-title`}
-      className="min-w-0 rounded-2xl border border-neutral-200 bg-white p-4 shadow-soft sm:p-5"
+      className="min-w-0 scroll-mt-24 rounded-2xl border border-neutral-200 bg-white p-4 shadow-soft sm:p-5"
     >
       <div className="mb-3 flex items-end justify-between gap-3">
         <div className="min-w-0">
@@ -352,7 +352,8 @@ export function PackagesDiscoveryRows({ packages }: PackagesDiscoveryRowsProps) 
     return () => document.removeEventListener("pointerdown", onPointerDown);
   }, [openKey]);
 
-  if (packages.length === 0) return null;
+  // Rows render even with no packages loaded (e.g. API down): cards fall back to a
+  // destination photo and WhatsApp, and the hero tabs need these anchors to exist.
   return (
     <section className="bg-canvas py-4 sm:py-6">
       <Container className="space-y-4 sm:space-y-5">

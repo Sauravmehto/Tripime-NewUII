@@ -21,9 +21,8 @@ interface DiscoveryTab {
 
 const DISCOVERY_TABS: DiscoveryTab[] = [
   { label: "Search", href: "#top", active: true },
-  { label: "Last Minute Deals", href: "#deals-strip" },
+  { label: "Quick Escapes", href: "#last-minute-row" },
   { label: "Honeymoon", href: "#honeymoon-row" },
-  { label: "Offer Zone", href: "#offers-zone" },
   { label: "Pilgrimage", href: "#pilgrimage-row" },
 ];
 

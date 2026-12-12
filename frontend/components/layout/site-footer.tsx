@@ -10,15 +10,13 @@ import {
   MessageCircle,
   MessageSquare,
   Phone,
-  Share2,
   // Plane,
   ShieldCheck,
-  Star,
   Ticket,
   Undo2,
 } from "lucide-react";
-import { HELPLINE_DISPLAY, SUPPORT_EMAIL, mailLink, telLink, whatsappLink } from "@/lib/contact";
-import { FLIGHTS_ENABLED } from "@/lib/features";
+import { HELPLINE_DISPLAY, INSTAGRAM_URL, SUPPORT_EMAIL, mailLink, telLink, whatsappLink } from "@/lib/contact";
+import { isComingSoon } from "@/lib/features";
 import { Logo } from "@/components/brand/logo";
 import { Container } from "./container";
 
@@ -62,17 +60,20 @@ function FooterColumn({ title, items }: { title: string; items: FooterLinkItem[]
       <p className="text-xs font-bold uppercase tracking-wide text-ink-subtle">{title}</p>
       <ul className="mt-3 space-y-2 text-xs">
         {items.map(({ href, label, icon: Icon }) => {
-          const disabled = href === "/flights" && !FLIGHTS_ENABLED;
+          const disabled = isComingSoon(href);
           return (
             <li key={href}>
               {disabled ? (
                 <span
                   aria-disabled="true"
-                  title="Flights coming soon"
-                  className="group inline-flex cursor-not-allowed items-center gap-2 text-ink-muted opacity-60"
+                  title={`${label} coming soon`}
+                  className="inline-flex cursor-not-allowed items-center gap-2 text-ink-muted opacity-60"
                 >
                   <Icon className={ICON_CLASS} aria-hidden />
                   {label}
+                  <span className="rounded-full bg-neutral-100 px-1.5 py-px text-[9px] font-semibold uppercase tracking-wide text-ink-subtle">
+                    Soon
+                  </span>
                 </span>
               ) : (
                 <Link href={href} className={LINK_CLASS}>
@@ -101,35 +102,24 @@ export function SiteFooter() {
               Premium holiday planning by real travel experts with transparent support across call and
               WhatsApp.
             </p>
-            <div className="mt-4 flex items-center gap-2">
-              <a
-                href="https://www.instagram.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Instagram"
-                className="inline-flex size-8 items-center justify-center rounded-md border border-neutral-200 text-ink-muted transition hover:text-ink"
-              >
-                <Share2 className="size-4" />
-              </a>
-              <a
-                href="https://www.facebook.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Facebook"
-                className="inline-flex size-8 items-center justify-center rounded-md border border-neutral-200 text-ink-muted transition hover:text-ink"
-              >
-                <Star className="size-4" />
-              </a>
-              <a
-                href="https://www.youtube.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="YouTube"
-                className="inline-flex size-8 items-center justify-center rounded-md border border-neutral-200 text-ink-muted transition hover:text-ink"
-              >
-                <Globe className="size-4" />
-              </a>
-            </div>
+            {INSTAGRAM_URL && (
+              <div className="mt-4 flex items-center gap-2">
+                <a
+                  href={INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Tripime on Instagram"
+                  className="inline-flex size-9 items-center justify-center rounded-md border border-neutral-200 text-ink-muted transition hover:border-[#E1306C]/40 hover:text-[#E1306C]"
+                >
+                  {/* Instagram glyph (lucide 1.x ships no brand icons) */}
+                  <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r="0.75" fill="currentColor" stroke="none" />
+                  </svg>
+                </a>
+              </div>
+            )}
           </div>
           <FooterColumn title="Travel" items={TRAVEL} />
           <FooterColumn title="Destinations" items={DESTINATIONS} />
