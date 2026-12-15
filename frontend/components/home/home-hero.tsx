@@ -7,7 +7,6 @@ import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import { whatsappLink } from "@/lib/contact";
 import { TRENDING_TRIPS } from "@/lib/home/home-data";
-import { HeroVoyageSlider } from "./hero-voyage-slider";
 import { SmartTravelSearch } from "./smart-travel-search";
 import { TravelBackgroundSlider } from "./travel-background-slider";
 
@@ -17,11 +16,10 @@ const ROTATE_MS = 5500;
 export function HomeHero() {
   const reduceMotion = useReducedMotion();
   const [index, setIndex] = useState(0);
-  const [hovering, setHovering] = useState(false);
   const [focused, setFocused] = useState(false);
   const [tabHidden, setTabHidden] = useState(false);
-  // Pause rotation while the carousel is hovered, while the visitor is using the search, or in a hidden tab.
-  const paused = hovering || focused || tabHidden;
+  // Pause rotation while the visitor is using the search, or in a hidden tab.
+  const paused = focused || tabHidden;
 
   useEffect(() => {
     const onVisibility = () => setTabHidden(document.hidden);
@@ -123,17 +121,6 @@ export function HomeHero() {
             <ArrowDown className="size-3.5 animate-bounce-soft" aria-hidden />
           </motion.a>
         </div>
-
-        <motion.div {...fade(0.2)} className="flex justify-center">
-          <HeroVoyageSlider
-            className="[--card-w:6.25rem] sm:[--card-w:8.5rem] lg:[--card-w:clamp(8.5rem,12vw,12rem)]"
-            slides={HERO_SLIDES}
-            index={index}
-            onChange={setIndex}
-            onHoverChange={setHovering}
-            reduceMotion={!!reduceMotion}
-          />
-        </motion.div>
       </Container>
     </section>
   );

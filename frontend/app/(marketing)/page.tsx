@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
 import { PageTransition } from "@/components/motion/page-transition";
 import { HomeHero } from "@/components/home/home-hero";
+import {
+  DomesticDestinations,
+  FestivePackages,
+  InternationalDestinations,
+  PromoBannerCarousel,
+  SpiritualPackages,
+  TrendingArches,
+} from "@/components/home/collections";
 import { DestinationExplorer } from "@/components/home/destination-explorer";
 import { TrendingHolidayPackages } from "@/components/home/trending-holiday-packages";
 import { TravelCategories } from "@/components/home/travel-categories";
@@ -23,6 +31,12 @@ export default function HomePage() {
   return (
     <PageTransition>
       <HomeHero />
+      <TrendingArches />
+      <PromoBannerCarousel />
+      <DomesticDestinations />
+      <FestivePackages />
+      <InternationalDestinations />
+      <SpiritualPackages />
       <DestinationExplorer />
       <TrendingHolidayPackages />
       <TravelCategories />
