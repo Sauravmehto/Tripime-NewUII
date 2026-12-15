@@ -87,7 +87,7 @@ export function HomeHero() {
             </motion.p>
           </div>
 
-          <motion.div {...fade(0.24)} className="relative z-30 mt-3 w-full max-w-2xl lg:mt-5">
+          <motion.div {...fade(0.24)} className="relative z-30 mt-3 w-full max-w-3xl lg:mt-5">
             <SmartTravelSearch />
           </motion.div>
 

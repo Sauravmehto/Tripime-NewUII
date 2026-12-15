@@ -215,8 +215,8 @@ export function SmartTravelSearch() {
               }`}
             >
               <Icon className="size-3.5" aria-hidden />
-              <span className="sm:hidden">{mobileLabel}</span>
-              <span className="hidden sm:inline">{label}</span>
+              <span className="lg:hidden">{mobileLabel}</span>
+              <span className="hidden lg:inline">{label}</span>
               {((id === "flights" && !FLIGHTS_ENABLED) || (id === "hotels" && !HOTELS_ENABLED)) && (
                 <span
                   className={`rounded-full px-1.5 py-px text-[9px] font-bold uppercase tracking-wide ${
