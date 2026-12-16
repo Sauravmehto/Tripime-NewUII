@@ -9,57 +9,24 @@ interface City {
   image: string;
 }
 
+/** Pexels photo (free licence). Each id was checked to load and to show the place named. */
+const pexels = (id: number) =>
+  `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=900`;
+
 const CITIES: City[] = [
-  {
-    title: "Paris",
-    image:
-      "https://media.istockphoto.com/id/949299844/it/foto/vista-prospettica-dellesterno-delledificio-contemporaneo.jpg?s=612x612&w=0&k=20&c=_DR1aRHuTEV3EYBJo1ZXq1pF4SgwB9EVWQLaBj4sC5g=",
-  },
-  {
-    title: "Warsaw",
-    image:
-      "https://media.istockphoto.com/id/1150545984/it/foto/palazzo-moderno-di-lusso-con-piscina.jpg?s=612x612&w=0&k=20&c=Pbrai_VGc9tUviMCF1UaBErdS1YGyIVWsD29jzMZwTY=",
-  },
-  {
-    title: "Madrid",
-    image:
-      "https://media.istockphoto.com/id/1214351345/it/foto/guardando-direttamente-lo-skyline-del-quartiere-finanziario-nel-centro-di-londra-immagine-di.jpg?s=612x612&w=0&k=20&c=oNNbPzPvcQ-4RA6AeatNIxHQIafBiXmDRtUUY0Ska-I=",
-  },
-  {
-    title: "Sydney",
-    image:
-      "https://media.istockphoto.com/id/904390980/it/foto/foto-di-architettura-contemporanea-astratta.jpg?s=612x612&w=0&k=20&c=_P4Wmx5nq5MeDuimpNklKCBlrLovmCyd9lfiMKeJZDs=",
-  },
-  {
-    title: "Istanbul",
-    image:
-      "https://media.istockphoto.com/id/130408311/it/foto/piscina-allesterno-della-casa-moderna-al-crepuscolo.jpg?s=612x612&w=0&k=20&c=ZoVjx7uDjoHKmpM1ayW6UR1SQOoYh_xx-QMG_qeOYs0=",
-  },
-  {
-    title: "Prague",
-    image:
-      "https://media.istockphoto.com/id/1299954175/it/foto/villa-cubica-moderna.jpg?s=612x612&w=0&k=20&c=DhGhb3c1E3DW_fbrWJ_R_Zh0Lbwu6syFeRLsKlZ9no8=",
-  },
-  {
-    title: "Munich",
-    image:
-      "https://media.istockphoto.com/id/926689776/it/foto/vista-ad-angolo-basso-dei-grattacieli-di-new-york.jpg?s=612x612&w=0&k=20&c=DmEB0Ty7ZwDnBoU5SuA8FNevOp4G1UcECw5aS4vA9A8=",
-  },
-  {
-    title: "Venice",
-    image:
-      "https://media.istockphoto.com/id/1191376167/it/foto/villa-dellisola.jpg?s=612x612&w=0&k=20&c=PKslWo4FdbjinohKQlK_oWL34jqAsnzMTdy2bxEAf-I=",
-  },
-  {
-    title: "Oslo",
-    image:
-      "https://media.istockphoto.com/id/184316397/it/foto/londra-edifici-aziendali.jpg?s=612x612&w=0&k=20&c=XqrRxEPzFnwRFk7PQrCiu9-FPfCTPyMe5BKKaxYXCs8=",
-  },
-  {
-    title: "London",
-    image:
-      "https://media.istockphoto.com/id/184619832/it/foto/distretto-finanziario-al-crepuscolo-londra.jpg?s=612x612&w=0&k=20&c=RAThrJOBY6vhlT6-kQpu9-9jLEzWToYfdw46S8B0Mu0=",
-  },
+  { title: "Paris", image: pexels(1461974) },
+  { title: "Spain", image: pexels(16643958) },
+  { title: "Portugal", image: pexels(34930518) },
+  { title: "Italy", image: pexels(532263) },
+  { title: "Greece", image: pexels(16511635) },
+  { title: "Croatia", image: pexels(30160278) },
+  { title: "Munich", image: pexels(33361059) },
+  { title: "Prague", image: pexels(29986005) },
+  { title: "Poland", image: pexels(11789838) },
+  { title: "Romania", image: pexels(18703670) },
+  { title: "Georgia", image: pexels(17286332) },
+  { title: "Armenia", image: pexels(34146317) },
+  { title: "Sydney", image: pexels(2434267) },
 ];
 
 const SPEED_WHEEL = 0.02;

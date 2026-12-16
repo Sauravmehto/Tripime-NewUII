@@ -6,25 +6,26 @@ import styles from "./ring-gallery.module.css";
 
 interface RingPhoto {
   title: string;
-  id: string;
+  src: string;
 }
 
-const photo = (id: string) =>
-  `https://images.unsplash.com/photo-${id}?w=500&h=750&q=70&auto=format&fit=crop`;
+/** Pexels photo (free licence). Each id was checked to load and to show the place named. */
+const pexels = (id: number) =>
+  `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=600`;
 
 const PHOTOS: RingPhoto[] = [
-  { title: "Pragser Wildsee, Italy", id: "1501785888041-af3ef285b470" },
-  { title: "Above the Clouds", id: "1506905925346-21bda4d32df4" },
-  { title: "Queenstown, New Zealand", id: "1469521669194-babb45599def" },
-  { title: "The Dolomites, Italy", id: "1508739773434-c26b3d09e071" },
-  { title: "Phi Phi, Thailand", id: "1589394815804-964ed0be2eb5" },
-  { title: "Railay Beach, Thailand", id: "1552465011-b4e21bf6e79a" },
-  { title: "Tuscany at Sunset", id: "1518098268026-4e89f1a2cd8e" },
-  { title: "Coastal Road Trip", id: "1531219432768-9f540ce91ef3" },
-  { title: "Sierra Nevada, USA", id: "1491555103944-7c647fd857e6" },
-  { title: "Ha Long Bay, Vietnam", id: "1528127269322-539801943592" },
-  { title: "Annapurna, Nepal", id: "1589802829985-817e51171b92" },
-  { title: "The Matterhorn", id: "1486870591958-9b9d0d1dda99" },
+  { title: "Kathmandu, Nepal", src: pexels(34457744) },
+  { title: "Kochi, Kerala", src: pexels(30741905) },
+  { title: "Kasauli, Himachal Pradesh", src: pexels(28933425) },
+  { title: "Majuli Island, Assam", src: pexels(34198409) },
+  { title: "Shillong, Meghalaya", src: pexels(17802739) },
+  { title: "Udaipur, Rajasthan", src: pexels(33779666) },
+  { title: "Valley of Flowers, Uttarakhand", src: pexels(17868257) },
+  { title: "Zanskar, Ladakh", src: pexels(18646445) },
+  { title: "Ooty & Kodaikanal, Tamil Nadu", src: pexels(16442049) },
+  { title: "Goa", src: pexels(35916766) },
+  { title: "Pondicherry", src: pexels(33836391) },
+  { title: "Sri Lanka", src: "/showcase/sri-lanka.jpg" },
 ];
 
 const COUNT = PHOTOS.length;
@@ -158,7 +159,7 @@ export function RingGallery() {
       >
         {PHOTOS.map((p, i) => (
           <button
-            key={p.id}
+            key={p.title}
             type="button"
             data-title={p.title}
             aria-label={p.title}
@@ -171,7 +172,7 @@ export function RingGallery() {
             }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element -- remote host isn't configured for next/image */}
-            <img className={styles.img} src={photo(p.id)} alt="" loading="lazy" draggable={false} />
+            <img className={styles.img} src={p.src} alt="" loading="lazy" draggable={false} />
           </button>
         ))}
       </div>
