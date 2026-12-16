@@ -2,11 +2,11 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
-import { ShieldCheck } from "lucide-react";
+import { Compass, Flower2, Heart, Search, Zap, type LucideIcon } from "lucide-react";
 import { Container } from "@/components/layout/container";
-import { Badge } from "@/components/ui/card";
+import { cn } from "@/lib/cn";
 import { HERO_IMAGE } from "@/lib/packages/package-landing-data";
-import { HolidaySearchWizard } from "@/components/packages/holiday-search-wizard";
+import { HolidaySearchBar } from "@/components/packages/holiday-search-bar";
 import type { HolidaySearch } from "@/lib/packages/search-options";
 
 interface PackagesHeroProps {
@@ -16,14 +16,16 @@ interface PackagesHeroProps {
 interface DiscoveryTab {
   label: string;
   href: string;
+  icon: LucideIcon;
   active?: boolean;
 }
 
 const DISCOVERY_TABS: DiscoveryTab[] = [
-  { label: "Search", href: "#top", active: true },
-  { label: "Quick Escapes", href: "#last-minute-row" },
-  { label: "Honeymoon", href: "#honeymoon-row" },
-  { label: "Pilgrimage", href: "#pilgrimage-row" },
+  { label: "Search", href: "#top", icon: Search, active: true },
+  { label: "Quick Escapes", href: "#last-minute-row", icon: Zap },
+  { label: "Honeymoon", href: "#honeymoon-row", icon: Heart },
+  { label: "Pilgrimage", href: "#pilgrimage-row", icon: Flower2 },
+  { label: "International", href: "#international-row", icon: Compass },
 ];
 
 export function PackagesHero({ onSearch }: PackagesHeroProps) {
@@ -39,74 +41,76 @@ export function PackagesHero({ onSearch }: PackagesHeroProps) {
         };
 
   return (
-    <section id="top" className="relative isolate overflow-hidden border-b border-neutral-200/70">
-      <div className="absolute inset-0">
-        <Image
-          src={HERO_IMAGE}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-linear-to-br from-ink/82 via-ink/70 to-primary-900/65" />
-      </div>
+    <section id="top" className="relative pb-6 sm:pb-8">
+      <Container className="pt-3 sm:pt-4">
+        {/* Rounded photo banner */}
+        <div className="relative isolate h-60 overflow-hidden rounded-[1.75rem] sm:h-72 sm:rounded-[2.5rem] lg:h-80">
+          <Image src={HERO_IMAGE} alt="" fill priority sizes="100vw" className="object-cover" />
+          <div className="absolute inset-0 bg-linear-to-b from-ink/35 via-ink/25 to-ink/45" />
+          <div className="absolute inset-x-0 top-0 flex justify-center px-6 pt-9 text-center sm:pt-12">
+            <div>
+              <motion.h1
+                {...fade(0.05)}
+                className="text-3xl font-extrabold leading-tight tracking-tight text-[#ffd23f] [text-shadow:0_2px_14px_rgb(0_0_0/0.35)] sm:text-4xl lg:text-5xl"
+              >
+                Your holiday,
+                <br />
+                planned by experts
+              </motion.h1>
+              <motion.p
+                {...fade(0.12)}
+                className="mx-auto mt-2 max-w-md text-sm font-medium text-white/90 [text-shadow:0_1px_8px_rgb(0_0_0/0.4)] sm:text-base"
+              >
+                Compare curated packages. Final prices are confirmed by a real Tripime expert.
+              </motion.p>
+            </div>
+          </div>
+        </div>
 
-      <Container className="relative py-6 sm:py-8 lg:py-10">
-        <div className="mx-auto max-w-6xl">
-          <motion.div {...fade(0.05)}>
-            <Badge tone="accent" className="bg-white/15 text-white ring-1 ring-white/25">
-              Tripime Holidays
-            </Badge>
-          </motion.div>
-          <motion.h1
-            {...fade(0.1)}
-            className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl lg:leading-[1.1]"
-          >
-            Plan your perfect holiday package
-          </motion.h1>
-          <motion.p
-            {...fade(0.16)}
-            className="mt-2.5 max-w-2xl text-sm leading-relaxed text-white/85"
-          >
-            Compare destinations, offers, and curated itineraries in one place. Final pricing and
-            availability are always confirmed by a real Tripime expert.
-          </motion.p>
-          <motion.div
-            {...fade(0.22)}
-            className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-medium text-white/80"
-          >
-            <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="size-3.5 text-accent" aria-hidden />
-              No payment until the plan is final
-            </span>
-          </motion.div>
-
-          <motion.div {...fade(0.24)} className="mt-4">
-            <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1">
-              {DISCOVERY_TABS.map((item) => (
+        {/* Floating search card */}
+        <motion.div
+          {...fade(0.18)}
+          className="relative z-10 mx-auto -mt-14 max-w-5xl rounded-[1.75rem] border border-neutral-200/80 bg-white shadow-elevated sm:-mt-20 sm:rounded-[2rem]"
+        >
+          <nav aria-label="Holiday sections" className="no-scrollbar flex justify-start gap-1 overflow-x-auto border-b border-neutral-200 px-3 sm:justify-center sm:gap-3">
+            {DISCOVERY_TABS.map((item) => {
+              const Icon = item.icon;
+              return (
                 <a
                   key={item.label}
                   href={item.href}
-                  className={`inline-flex min-h-10 shrink-0 items-center rounded-full border px-3 text-xs font-semibold transition ${
-                    item.active
-                      ? "border-primary-200 bg-white text-primary-700"
-                      : "border-white/25 bg-white/10 text-white hover:bg-white/15"
-                  }`}
+                  aria-current={item.active ? "page" : undefined}
+                  className={cn(
+                    "group relative flex min-h-[4.25rem] shrink-0 flex-col items-center justify-center gap-1.5 px-3.5 text-xs font-semibold transition focus-visible:outline-none sm:px-5 sm:text-sm",
+                    item.active ? "text-ink" : "text-ink-muted hover:text-ink",
+                  )}
                 >
+                  <span
+                    className={cn(
+                      "flex size-8 items-center justify-center rounded-full transition",
+                      item.active ? "bg-[#ffd23f] text-ink" : "bg-neutral-100 text-ink-muted group-hover:bg-neutral-200",
+                    )}
+                    aria-hidden
+                  >
+                    <Icon className="size-4" />
+                  </span>
                   {item.label}
+                  <span
+                    className={cn(
+                      "absolute inset-x-2 bottom-0 h-0.5 rounded-full transition",
+                      item.active ? "bg-ink" : "bg-transparent group-hover:bg-neutral-300",
+                    )}
+                    aria-hidden
+                  />
                 </a>
-              ))}
-            </div>
-          </motion.div>
+              );
+            })}
+          </nav>
 
-          <motion.div
-            {...fade(0.28)}
-            className="mt-4 rounded-2xl border border-white/30 bg-white/72 p-3.5 shadow-elevated backdrop-blur-md sm:p-4"
-          >
-            <HolidaySearchWizard onSearch={onSearch} />
-          </motion.div>
-        </div>
+          <div className="p-3 sm:p-5">
+            <HolidaySearchBar onSearch={onSearch} />
+          </div>
+        </motion.div>
       </Container>
     </section>
   );
