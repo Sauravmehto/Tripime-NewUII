@@ -45,7 +45,10 @@ export function SpiritualPackages() {
         </Reveal>
 
         <Reveal delayMs={80}>
-          <ScrollRail label="Spiritual packages">
+          <ScrollRail
+            label="Spiritual packages"
+            trackClassName="touch-pan-x overscroll-x-contain [-webkit-overflow-scrolling:touch] px-0.5 pr-4 sm:pr-1"
+          >
             {SPIRITUAL_PACKAGES.map((pkg) => (
               <article
                 key={pkg.id + pkg.name}

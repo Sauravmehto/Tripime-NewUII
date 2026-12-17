@@ -64,6 +64,7 @@ export function ScrollRail({
         tabIndex={0}
         className={cn(
           "no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-2 sm:gap-4",
+          "touch-pan-x overscroll-x-contain [-webkit-overflow-scrolling:touch]",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2 rounded-lg",
           trackClassName,
         )}
