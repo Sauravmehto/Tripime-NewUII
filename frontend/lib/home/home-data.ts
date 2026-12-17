@@ -434,29 +434,6 @@ export const POPULAR_ROUTES = [
   },
 ] as const;
 
-export const WHY_CHOOSE_US = [
-  {
-    title: "Travel expertise",
-    body: "Experienced travel specialists curate practical itineraries and destination advice for your dates and budget.",
-  },
-  {
-    title: "Customized itineraries",
-    body: "From quick escapes to multi-country holidays, plans are tailored to your trip goals, pace, and preferences.",
-  },
-  {
-    title: "Dedicated support",
-    body: "Get direct support across call and WhatsApp before, during, and after your booking journey.",
-  },
-  {
-    title: "Trusted travel partners",
-    body: "Packages are designed with vetted partners and clear inclusions so you can book with confidence.",
-  },
-  {
-    title: "Hassle-free planning",
-    body: "Transparent pricing and clear communication keep your planning simple from shortlisting to confirmation.",
-  },
-] as const;
-
 export const POPULAR_AIRLINES = [
   "Air India",
   "IndiGo",

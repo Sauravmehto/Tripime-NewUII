@@ -35,6 +35,7 @@ function Ornament({ className, color, line }: { className: string; color: string
 export function FestivePackages() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(Math.floor(FESTIVE_PACKAGES.length / 2));
+  const [isPaused, setIsPaused] = useState(false);
   const frame = useRef(0);
 
   const centreOf = useCallback((i: number) => {
@@ -75,11 +76,27 @@ export function FestivePackages() {
     });
   }
 
+  // Auto-advance carousel for festive ambience; pause on user interaction and reduced-motion setups.
+  useEffect(() => {
+    if (isPaused) return;
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const timer = window.setInterval(() => {
+      setActive((current) => {
+        const next = (current + 1) % FESTIVE_PACKAGES.length;
+        scrollToCard(next);
+        return next;
+      });
+    }, 3200);
+
+    return () => window.clearInterval(timer);
+  }, [isPaused, scrollToCard]);
+
   return (
-    <section className="py-10 sm:py-14" aria-labelledby="festive-title">
+    <section className="py-8 sm:py-14" aria-labelledby="festive-title">
       <Container>
         <Reveal>
-          <div className="relative isolate overflow-hidden rounded-3xl bg-linear-to-b from-[#1d3f9e] via-[#18348a] to-[#132a73] pb-16 pt-10 shadow-elevated sm:pt-12">
+          <div className="relative isolate overflow-hidden rounded-2xl bg-linear-to-b from-[#1d3f9e] via-[#18348a] to-[#132a73] pb-14 pt-8 shadow-elevated sm:rounded-3xl sm:pb-16 sm:pt-12">
             {/* Snowfall */}
             <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
               {FLAKES.map((f, i) => (
@@ -103,35 +120,43 @@ export function FestivePackages() {
               <div className="absolute -right-16 bottom-10 size-72 rounded-full bg-fuchsia-400/10 blur-3xl" />
             </div>
 
-            <Ornament className="left-[5%]" color="bg-red-500" line="h-10 sm:h-14" />
-            <Ornament className="left-[10%] [animation-delay:-1.2s]" color="bg-amber-400" line="h-6 sm:h-9" />
-            <Ornament className="right-[10%] [animation-delay:-0.6s]" color="bg-red-500" line="h-7 sm:h-10" />
-            <Ornament className="right-[5%] [animation-delay:-1.8s]" color="bg-sky-400" line="h-12 sm:h-16" />
+            <div className="hidden sm:block">
+              <Ornament className="left-[5%]" color="bg-red-500" line="h-10 sm:h-14" />
+              <Ornament className="left-[10%] [animation-delay:-1.2s]" color="bg-amber-400" line="h-6 sm:h-9" />
+              <Ornament className="right-[10%] [animation-delay:-0.6s]" color="bg-red-500" line="h-7 sm:h-10" />
+              <Ornament className="right-[5%] [animation-delay:-1.8s]" color="bg-sky-400" line="h-12 sm:h-16" />
+            </div>
 
-            <div className="px-4 text-center">
-              <p className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-sky-100 ring-1 ring-white/20 backdrop-blur">
+            <div className="px-3 text-center sm:px-4">
+              <p className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-sky-100 ring-1 ring-white/20 backdrop-blur sm:px-3 sm:text-[11px] sm:tracking-[0.18em]">
                 <Plane className="size-3.5" aria-hidden /> Festive season 2026
               </p>
               <h2
                 id="festive-title"
-                className="mt-3 text-3xl font-black italic leading-none tracking-tight text-white drop-shadow-[0_3px_0_rgb(127_29_29/0.6)] sm:text-5xl"
+                className="mt-3 text-[clamp(1.9rem,9vw,3rem)] font-black italic leading-[0.95] tracking-tight text-white drop-shadow-[0_3px_0_rgb(127_29_29/0.6)]"
               >
                 <span className={styles.shimmer}>Christmas</span>{" "}
                 <span className="text-red-400">&amp;</span>{" "}
                 <span className={styles.shimmer}>New Year</span>
               </h2>
-              <p className="mt-3 inline-flex items-center gap-1.5 rounded-md bg-red-600 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white shadow-medium sm:text-sm">
+              <p className="mt-3 inline-flex items-center gap-1.5 rounded-md bg-red-600 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow-medium sm:px-3 sm:text-sm">
                 <Gift className="size-4" aria-hidden /> Travel packages
               </p>
             </div>
 
-            <div className="relative mt-6">
+            <div className="relative mt-5 sm:mt-6">
               <div
                 ref={trackRef}
                 onScroll={onScroll}
+                onMouseEnter={() => setIsPaused(true)}
+                onMouseLeave={() => setIsPaused(false)}
+                onFocusCapture={() => setIsPaused(true)}
+                onBlurCapture={() => setIsPaused(false)}
+                onTouchStart={() => setIsPaused(true)}
+                onTouchEnd={() => setIsPaused(false)}
                 role="region"
                 aria-label="Christmas and New Year packages"
-                className="no-scrollbar flex snap-x snap-mandatory items-center gap-3 overflow-x-auto px-[calc(50%-4.5rem)] py-8 sm:gap-4 sm:px-[calc(50%-5rem)] lg:px-[calc(50%-5.5rem)]"
+                className="no-scrollbar flex snap-x snap-mandatory items-center gap-2.5 overflow-x-auto px-4 py-7 sm:gap-4 sm:px-[calc(50%-5rem)] sm:py-8 lg:px-[calc(50%-5.5rem)]"
               >
                 {FESTIVE_PACKAGES.map((pkg, i) => {
                   const isActive = i === active;
@@ -141,9 +166,9 @@ export function FestivePackages() {
                       href={pkg.href}
                       onFocus={() => scrollToCard(i)}
                       className={cn(
-                        "relative aspect-[3/4] w-36 shrink-0 snap-center overflow-hidden rounded-xl border-2 transition-all duration-500 sm:w-40 lg:w-44",
+                        "relative aspect-[3/4] w-32 shrink-0 snap-center overflow-hidden rounded-xl border-2 transition-all duration-500 sm:w-40 lg:w-44",
                         isActive
-                          ? "z-10 scale-[1.15] border-white shadow-[0_18px_40px_-10px_rgb(0_0_0/0.6)]"
+                          ? "z-10 scale-[1.08] border-white shadow-[0_18px_40px_-10px_rgb(0_0_0/0.6)] sm:scale-[1.15]"
                           : "scale-95 border-white/40 opacity-85 hover:opacity-100",
                       )}
                     >
@@ -156,9 +181,9 @@ export function FestivePackages() {
                       />
                       <div className="absolute inset-0 bg-linear-to-t from-[#0c1f5c]/95 via-[#0c1f5c]/20 to-transparent" />
                       <div className="absolute inset-x-0 bottom-0 p-2.5 text-white sm:p-3">
-                        <p className="text-sm font-bold leading-tight sm:text-base">{pkg.name}</p>
+                        <p className="text-xs font-bold leading-tight sm:text-base">{pkg.name}</p>
                         <p className="mt-0.5 text-[10px] text-white/75">Starting from</p>
-                        <p className="text-sm font-extrabold sm:text-base">{pkg.price}</p>
+                        <p className="text-xs font-extrabold sm:text-base">{pkg.price}</p>
                       </div>
                     </Link>
                   );
@@ -168,21 +193,50 @@ export function FestivePackages() {
               <button
                 type="button"
                 aria-label="Previous package"
-                onClick={() => scrollToCard(active - 1)}
+                onClick={() => {
+                  setIsPaused(true);
+                  scrollToCard(active - 1);
+                }}
                 disabled={active === 0}
-                className="absolute left-2 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-primary-800 shadow-elevated transition hover:scale-105 disabled:opacity-40 sm:left-4"
+                className="absolute left-4 top-1/2 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-primary-800 shadow-elevated transition hover:scale-105 disabled:opacity-40 sm:flex"
               >
                 <ArrowLeft className="size-5" aria-hidden />
               </button>
               <button
                 type="button"
                 aria-label="Next package"
-                onClick={() => scrollToCard(active + 1)}
+                onClick={() => {
+                  setIsPaused(true);
+                  scrollToCard(active + 1);
+                }}
                 disabled={active === FESTIVE_PACKAGES.length - 1}
-                className="absolute right-2 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-primary-800 shadow-elevated transition hover:scale-105 disabled:opacity-40 sm:right-4"
+                className="absolute right-4 top-1/2 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-primary-800 shadow-elevated transition hover:scale-105 disabled:opacity-40 sm:flex"
               >
                 <ArrowRight className="size-5" aria-hidden />
               </button>
+
+              <div className="mt-1 flex items-center justify-center gap-1.5 pb-2">
+                {FESTIVE_PACKAGES.map((pkg, i) => (
+                  <button
+                    key={pkg.id}
+                    type="button"
+                    aria-label={`Go to ${pkg.name}`}
+                    aria-current={i === active}
+                    onClick={() => {
+                      setIsPaused(true);
+                      scrollToCard(i);
+                    }}
+                    className="flex size-11 items-center justify-center"
+                  >
+                    <span
+                      className={cn(
+                        "h-1.5 rounded-full transition-all",
+                        i === active ? "w-6 bg-white" : "w-2 bg-white/45 hover:bg-white/75",
+                      )}
+                    />
+                  </button>
+                ))}
+              </div>
             </div>
 
             {/* Snowdrift along the bottom edge */}
