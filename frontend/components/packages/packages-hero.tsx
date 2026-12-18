@@ -51,11 +51,11 @@ export function PackagesHero({ onSearch }: PackagesHeroProps) {
             <div>
               <motion.h1
                 {...fade(0.05)}
-                className="text-3xl font-extrabold leading-tight tracking-tight text-[#ffd23f] [text-shadow:0_2px_14px_rgb(0_0_0/0.35)] sm:text-4xl lg:text-5xl"
+                className="text-3xl font-extrabold leading-tight tracking-tight [text-shadow:0_2px_14px_rgb(0_0_0/0.35)] sm:text-4xl lg:text-5xl"
               >
-                Your holiday,
+                <span className="text-[#357bbd]">Your holiday,</span>
                 <br />
-                planned by experts
+                <span className="text-[#E14D55]">planned by experts</span>
               </motion.h1>
               <motion.p
                 {...fade(0.12)}
@@ -82,13 +82,13 @@ export function PackagesHero({ onSearch }: PackagesHeroProps) {
                   aria-current={item.active ? "page" : undefined}
                   className={cn(
                     "group relative flex min-h-[4.25rem] shrink-0 flex-col items-center justify-center gap-1.5 px-3.5 text-xs font-semibold transition focus-visible:outline-none sm:px-5 sm:text-sm",
-                    item.active ? "text-ink" : "text-ink-muted hover:text-ink",
+                    item.active ? "text-[#1A1A3E]" : "text-ink-muted hover:text-ink",
                   )}
                 >
                   <span
                     className={cn(
                       "flex size-8 items-center justify-center rounded-full transition",
-                      item.active ? "bg-[#ffd23f] text-ink" : "bg-neutral-100 text-ink-muted group-hover:bg-neutral-200",
+                      item.active ? "bg-[#E14D55] text-white" : "bg-neutral-100 text-ink-muted group-hover:bg-neutral-200",
                     )}
                     aria-hidden
                   >
@@ -98,7 +98,7 @@ export function PackagesHero({ onSearch }: PackagesHeroProps) {
                   <span
                     className={cn(
                       "absolute inset-x-2 bottom-0 h-0.5 rounded-full transition",
-                      item.active ? "bg-ink" : "bg-transparent group-hover:bg-neutral-300",
+                      item.active ? "bg-[#E14D55]" : "bg-transparent group-hover:bg-neutral-300",
                     )}
                     aria-hidden
                   />

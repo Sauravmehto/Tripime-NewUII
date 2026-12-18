@@ -411,7 +411,7 @@ export function HolidaySearchBar({ onSearch }: HolidaySearchBarProps) {
           <button
             type="button"
             onClick={submit}
-            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1a1a3e] px-7 text-sm font-semibold text-white transition hover:bg-[#2a2a55] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 sm:w-auto"
+            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#4B57EA] px-7 text-sm font-semibold text-white transition hover:bg-[#3D47CC] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 sm:w-auto"
           >
             <Search className="size-4 sm:hidden" aria-hidden />
             Search

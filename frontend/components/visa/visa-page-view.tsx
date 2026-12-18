@@ -1,8 +1,14 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import {
+  BadgeCheck,
+  CalendarDays,
   ChevronDown,
+  Clock3,
+  FileText,
+  type LucideIcon,
   Map,
   LayoutGrid,
 } from "lucide-react";
@@ -26,40 +32,77 @@ export function VisaPageView() {
   const [filters, setFilters] = useState<VisaFiltersState>(VISA_FILTER_DEFAULTS);
   const [view, setView] = useState<GridMapView>("grid");
   const items = filterVisaProducts(filters);
+  const filterCells: FilterCellConfig[] = [
+    {
+      id: "visa-delivery",
+      label: "VISA DELIVERY",
+      value: filters.delivery,
+      options: VISA_DELIVERY_OPTIONS,
+      icon: Clock3,
+      onChange: (next) => setFilters((prev) => ({ ...prev, delivery: next as VisaDeliveryFilter })),
+    },
+    {
+      id: "visa-type",
+      label: "TYPE",
+      value: filters.type,
+      options: VISA_TYPE_OPTIONS,
+      icon: BadgeCheck,
+      onChange: (next) => setFilters((prev) => ({ ...prev, type: next as VisaTypeFilter })),
+    },
+    {
+      id: "visa-documents",
+      label: "DOCUMENTS",
+      value: filters.documents,
+      options: VISA_DOCUMENT_OPTIONS,
+      icon: FileText,
+      onChange: (next) => setFilters((prev) => ({ ...prev, documents: next as VisaDocumentFilter })),
+    },
+    {
+      id: "visa-holidays",
+      label: "HOLIDAYS",
+      value: filters.holidays,
+      options: VISA_HOLIDAY_OPTIONS,
+      icon: CalendarDays,
+      onChange: (next) => setFilters((prev) => ({ ...prev, holidays: next as VisaHolidayFilter })),
+    },
+  ];
 
   return (
     <div className="min-h-screen overflow-x-clip bg-[#FCFCFD] pb-24">
-      <section className="mx-auto max-w-[1400px] px-4 sm:px-7 lg:px-10">
-        <div className="mx-auto mt-4 grid w-full max-w-[760px] grid-cols-1 overflow-hidden rounded-[24px] border border-[#E5E7EB] bg-white px-2 py-2 shadow-[0_6px_20px_rgba(0,0,0,0.06)] sm:mt-6 sm:grid-cols-2 sm:rounded-[28px] sm:px-3 md:grid-cols-4 md:rounded-[32px] md:px-4 md:py-2.5">
-          <FilterSelect
-            label="Visa delivery:"
-            value={filters.delivery}
-            options={VISA_DELIVERY_OPTIONS}
-            onChange={(next) => setFilters((prev) => ({ ...prev, delivery: next as VisaDeliveryFilter }))}
-            colorDot="bg-[#39C27A]"
-          />
-          <FilterSelect
-            label="Type:"
-            value={filters.type}
-            options={VISA_TYPE_OPTIONS}
-            onChange={(next) => setFilters((prev) => ({ ...prev, type: next as VisaTypeFilter }))}
-            colorDot="bg-[#5C7CFA]"
-          />
-          <FilterSelect
-            label="Documents:"
-            value={filters.documents}
-            options={VISA_DOCUMENT_OPTIONS}
-            onChange={(next) => setFilters((prev) => ({ ...prev, documents: next as VisaDocumentFilter }))}
-            colorDot="bg-[#F2B75D]"
-          />
-          <FilterSelect
-            label="Holidays:"
-            value={filters.holidays}
-            options={VISA_HOLIDAY_OPTIONS}
-            onChange={(next) => setFilters((prev) => ({ ...prev, holidays: next as VisaHolidayFilter }))}
-            colorDot="bg-[#EF5DA8]"
-            isLast
-          />
+      <section id="top" className="relative pb-6 sm:pb-8">
+        <div className="mx-auto w-full max-w-7xl px-4 pt-3 sm:px-6 sm:pt-4 lg:px-8">
+          <div className="relative isolate h-60 overflow-hidden rounded-[1.75rem] sm:h-72 sm:rounded-[2.5rem] lg:h-80">
+            <Image
+              src="https://images.pexels.com/photos/3581368/pexels-photo-3581368.jpeg?auto=compress&cs=tinysrgb&w=1920"
+              alt=""
+              fill
+              sizes="100vw"
+              className="object-cover"
+              unoptimized
+              priority
+            />
+            <div className="absolute inset-0 bg-linear-to-b from-ink/35 via-ink/25 to-ink/45" />
+            <div className="absolute inset-x-0 top-0 flex justify-center px-6 pt-9 text-center sm:pt-12">
+              <div>
+                <h1 className="text-3xl font-extrabold leading-tight tracking-tight [text-shadow:0_2px_14px_rgb(0_0_0/0.35)] sm:text-4xl lg:text-5xl">
+                  <span className="text-[#357bbd]">Your holiday,</span>
+                  <br />
+                  <span className="text-[#E14D55]">planned by experts</span>
+                </h1>
+                <p className="mx-auto mt-2 max-w-md text-sm font-medium text-white/90 [text-shadow:0_1px_8px_rgb(0_0_0/0.4)] sm:text-base">
+                  Compare curated packages. Final prices are confirmed by a real Tripime expert.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="relative z-10 mx-auto -mt-14 max-w-5xl rounded-[1.75rem] border border-neutral-200/80 bg-white p-3 shadow-elevated sm:-mt-20 sm:rounded-[2rem] sm:p-5">
+            <div className="mx-auto grid w-full max-w-[760px] grid-cols-2 overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white px-2 py-2 shadow-[0_6px_20px_rgba(0,0,0,0.06)] sm:mt-1 sm:rounded-[28px] sm:px-3 sm:py-2 md:flex md:items-stretch md:rounded-full md:px-4 md:py-2.5">
+              {filterCells.map((cell, index) => (
+                <FilterCell key={cell.id} {...cell} index={index} />
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -98,35 +141,49 @@ export function VisaPageView() {
   );
 }
 
-function FilterSelect({
-  label,
-  value,
-  options,
-  onChange,
-  colorDot,
-  isLast = false,
-}: {
+interface FilterCellConfig {
+  id: string;
   label: string;
   value: string;
   options: { id: string; label: string }[];
   onChange: (value: string) => void;
-  colorDot: string;
-  isLast?: boolean;
-}) {
+  icon: LucideIcon;
+}
+
+function FilterCell({
+  id,
+  label,
+  value,
+  options,
+  onChange,
+  icon: Icon,
+  index,
+}: FilterCellConfig & { index: number }) {
+  const mobileBorders = cn(
+    index === 0 && "border-b border-r",
+    index === 1 && "border-b",
+    index === 2 && "border-r",
+  );
+
   return (
     <div
       className={cn(
-        "flex min-w-0 items-center gap-2 px-2 py-1.5 md:flex-1 md:py-0",
-        !isLast && "border-b border-[#E8E8E8] md:border-b-0 md:border-r",
+        "relative flex min-w-0 flex-col justify-center border-[#E8E8E8] px-2.5 py-2.5 focus-within:z-[1] focus-within:ring-2 focus-within:ring-primary-400/60 focus-within:ring-inset sm:px-3 sm:py-2.5 md:flex-1 md:py-2",
+        mobileBorders,
+        index < 3 && "md:border-r md:border-b-0",
       )}
     >
-      <span className={cn("size-2.5 shrink-0 rounded-full sm:size-3", colorDot)} />
-      <div className="min-w-0 flex-1">
-        <p className="text-[10px] leading-none text-[#8A9099]">{label}</p>
+      <label htmlFor={id} className="pl-[26px] text-[10px] font-semibold uppercase tracking-wide text-[#8A9099] sm:text-[10px] md:text-[11px]">
+        {label}
+      </label>
+      <div className="relative mt-0.5 flex items-center gap-2">
+        <Icon className="size-[18px] shrink-0 text-[#4B5563]" aria-hidden />
         <select
+          id={id}
           value={value}
           onChange={(event) => onChange(event.target.value)}
-          className="mt-1 min-h-11 w-full truncate bg-transparent pr-5 text-xs font-semibold text-[#1A1D1F] outline-none sm:min-h-10"
+          className="min-h-[40px] min-w-0 flex-1 truncate appearance-none bg-transparent pr-6 text-base font-semibold text-[#1A1D1F] outline-none sm:min-h-[36px] sm:text-sm md:text-sm"
+          aria-label={label}
         >
           {options.map((option) => (
             <option key={option.id} value={option.id}>
@@ -134,8 +191,9 @@ function FilterSelect({
             </option>
           ))}
         </select>
+        <ChevronDown className="pointer-events-none absolute right-0.5 top-1/2 size-3.5 -translate-y-1/2 text-[#69727B]" aria-hidden />
       </div>
-      <ChevronDown className="size-3 shrink-0 text-[#69727B]" />
     </div>
   );
 }
+

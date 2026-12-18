@@ -133,7 +133,7 @@ export function FestivePackages() {
               </p>
               <h2
                 id="festive-title"
-                className="mt-3 text-[clamp(1.9rem,9vw,3rem)] font-black italic leading-[0.95] tracking-tight text-white drop-shadow-[0_3px_0_rgb(127_29_29/0.6)]"
+                className="mt-4 px-2 text-[clamp(1.25rem,6vw,1.75rem)] font-black italic leading-[1.05] tracking-[-0.01em] text-white drop-shadow-[0_3px_0_rgb(127_29_29/0.6)] sm:px-1 sm:text-[clamp(1.5rem,7vw,2.35rem)]"
               >
                 <span className={styles.shimmer}>Christmas</span>{" "}
                 <span className="text-red-400">&amp;</span>{" "}
