@@ -172,29 +172,29 @@ function DestinationCard({
         <Heart className={cn("size-5", saved && "fill-[#ff4d5e] text-[#ff4d5e]")} aria-hidden />
       </button>
 
-      <div className="flex flex-1 flex-col px-2 pb-2 pt-3">
-        <h3 className="line-clamp-2 min-h-[2.5rem] text-[15px] font-bold leading-snug text-ink">{title}</h3>
-        <p className="mt-0.5 truncate text-sm text-ink-muted">{pkg ? pkg.destination : "Custom trip, planned with you"}</p>
+      <div className="flex flex-1 flex-col px-1.5 pb-1 pt-2 sm:px-2 sm:pb-2 sm:pt-3">
+        <h3 className="line-clamp-2 min-h-0 text-sm font-bold leading-snug text-ink sm:min-h-[2.5rem] sm:text-[15px]">{title}</h3>
+        <p className="mt-0.5 truncate text-xs text-ink-muted sm:text-sm">{pkg ? pkg.destination : "Custom trip, planned with you"}</p>
 
-        <div className="mt-2 min-h-7">
+        <div className="mt-1.5 min-h-0 sm:mt-2 sm:min-h-7">
           {pkg ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#c9f1d4] px-2.5 py-1 text-xs font-bold text-[#14532d]">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#c9f1d4] px-2 py-0.5 text-[11px] font-bold text-[#14532d] sm:px-2.5 sm:py-1 sm:text-xs">
               <Clock className="size-3" aria-hidden />
               {durationLabel(pkg.duration)}
             </span>
           ) : (
-            <span className="inline-flex items-center rounded-full bg-white px-2.5 py-1 text-xs font-bold text-ink-muted ring-1 ring-neutral-200">
+            <span className="inline-flex items-center rounded-full bg-white px-2 py-0.5 text-[11px] font-bold text-ink-muted ring-1 ring-neutral-200 sm:px-2.5 sm:py-1 sm:text-xs">
               Plan with an expert
             </span>
           )}
         </div>
 
-        <div className="mt-3 flex items-end justify-between gap-2">
+        <div className="mt-2 flex items-end justify-between gap-2 sm:mt-3">
           {pkg ? (
             <p className="min-w-0 text-ink">
-              <span className="text-lg font-bold tabular-nums">{formatINR(pkg.price)}</span>
+              <span className="text-base font-bold tabular-nums sm:text-lg">{formatINR(pkg.price)}</span>
               {pkg.priceNote ? (
-                <span className="ml-1.5 text-xs text-ink-muted">· {pkg.priceNote}</span>
+                <span className="ml-1.5 text-[11px] text-ink-muted sm:text-xs">· {pkg.priceNote}</span>
               ) : null}
             </p>
           ) : (
@@ -202,14 +202,14 @@ function DestinationCard({
               href={ask}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white px-4 text-sm font-semibold text-success-700 ring-1 ring-neutral-200 transition hover:bg-success-50"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white px-3.5 text-[13px] font-semibold text-success-700 ring-1 ring-neutral-200 transition hover:bg-success-50 sm:min-h-11 sm:px-4 sm:text-sm"
             >
               <MessageCircle className="size-4" aria-hidden />
               Ask an expert
             </a>
           )}
         </div>
-        {pkg ? <p className="mt-1 text-xs text-ink-subtle">Final price confirmed by an expert</p> : null}
+        {pkg ? <p className="mt-0.5 text-[11px] text-ink-subtle sm:mt-1 sm:text-xs">Final price confirmed by an expert</p> : null}
       </div>
     </article>
   );
