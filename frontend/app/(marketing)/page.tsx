@@ -22,7 +22,6 @@ import { RingGallery } from "@/components/home/ring-gallery";
 import { FinalCta } from "@/components/home/final-cta";
 
 export const metadata: Metadata = {
-  title: "Discover More. Travel Better.",
   description:
     "Explore premium destinations, curated holiday packages, and expert-led travel planning on Tripime.",
 };

@@ -13,12 +13,17 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "Tripime — Holiday Packages & Travel",
+    default: "Tripime",
     template: "%s | Tripime",
   },
   description:
     "Book curated holiday packages with Tripime — a premium travel platform with real experts on call.",
   metadataBase: new URL("https://tripime.com"),
+  icons: {
+    icon: "/brand/tripime_logo.png",
+    shortcut: "/brand/tripime_logo.png",
+    apple: "/brand/tripime_logo.png",
+  },
 };
 
 export const viewport: Viewport = {
