@@ -6,6 +6,7 @@ import { Bus, Hotel, Landmark, LayoutGrid, Luggage, Plane, Ticket, type LucideIc
 import { Container } from "@/components/layout/container";
 import { Chip } from "@/components/ui/pill";
 import { VISIBLE_OFFER_CATEGORIES, type OfferCategory, type OfferItem } from "@/lib/offers/offers";
+import type { WebsiteOfferCategoryLabels } from "@/types";
 
 const ICONS: Record<OfferCategory, LucideIcon> = {
   all: LayoutGrid,
@@ -22,12 +23,24 @@ interface OffersFilterBarProps {
   category: OfferCategory;
   counts: Map<OfferCategory, number>;
   onSelect: (category: OfferCategory) => void;
+  labels?: WebsiteOfferCategoryLabels;
 }
 
 /** The single, sticky category filter. Once offers load, categories with nothing in them are left out. */
-export function OffersFilterBar({ offers, category, counts, onSelect }: OffersFilterBarProps) {
+export function OffersFilterBar({ offers, category, counts, onSelect, labels }: OffersFilterBarProps) {
   const reduceMotion = !!useReducedMotion();
   const rowRef = useRef<HTMLDivElement | null>(null);
+  const labelFor = (id: OfferCategory, fallback: string) => {
+    if (!labels) return fallback;
+    if (id === "all") return labels.all || fallback;
+    if (id === "holidays") return labels.holidays || fallback;
+    if (id === "hotels") return labels.hotels || fallback;
+    if (id === "flights") return labels.flights || fallback;
+    if (id === "bus") return labels.bus || fallback;
+    if (id === "bank-offers") return labels.bankOffers || fallback;
+    if (id === "activities") return labels.activities || fallback;
+    return fallback;
+  };
   const items = VISIBLE_OFFER_CATEGORIES.filter(
     // keep the selected one, so a deep link to an empty category still shows which filter is on
     (item) => !offers || item.id === "all" || item.id === category || (counts.get(item.id) ?? 0) > 0,
@@ -76,7 +89,7 @@ export function OffersFilterBar({ offers, category, counts, onSelect }: OffersFi
                   />
                 ) : null}
                 <Icon className="size-3.5 shrink-0" aria-hidden />
-                <span className="whitespace-nowrap">{item.label}</span>
+                <span className="whitespace-nowrap">{labelFor(item.id, item.label)}</span>
                 {offers && count > 0 ? <span className="text-[11px] font-bold opacity-70">{count}</span> : null}
               </Chip>
             );

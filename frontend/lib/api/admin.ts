@@ -17,6 +17,7 @@ import type {
   AgencyProfile,
   AgencyProfileInput,
   WebsiteAbout,
+  WebsiteAboutPage,
   WebsiteAirlines,
   WebsiteBanners,
   WebsiteBlogs,
@@ -38,11 +39,17 @@ import type {
   WebsiteVideoBlogs,
   WebsiteVisa,
   WebsiteWhy,
+  WebsiteHomepage,
+  WebsitePackagesPage,
+  WebsiteOffersPage,
+  WebsiteVisaPage,
   CustomTheme,
   CustomerLogin,
   FlightSearchLog,
   MarketingBanner,
   MarketingVideo,
+  AdminManagedUser,
+  AdminPermissionDefinition,
 } from "@/types";
 
 /** The session cookie is sent by the browser; writes also need the CSRF token held in memory. */
@@ -379,6 +386,15 @@ export async function updateAdminWebsiteAbout(payload: WebsiteAbout): Promise<We
   return data;
 }
 
+export async function updateAdminWebsiteAboutPage(payload: WebsiteAboutPage): Promise<WebsiteCms> {
+  const { data } = await apiClient.put<WebsiteCms>(
+    "/api/admin/website/about-page",
+    payload,
+    { headers: authHeaders() },
+  );
+  return data;
+}
+
 export async function updateAdminWebsiteBanners(payload: WebsiteBanners): Promise<WebsiteCms> {
   const { data } = await apiClient.put<WebsiteCms>(
     "/api/admin/website/banners",
@@ -513,6 +529,50 @@ export async function updateAdminWebsiteSocial(payload: WebsiteSocial): Promise<
   return data;
 }
 
+export async function updateAdminWebsiteHomepage(
+  payload: WebsiteHomepage,
+): Promise<WebsiteCms> {
+  const { data } = await apiClient.put<WebsiteCms>(
+    "/api/admin/website/homepage",
+    payload,
+    { headers: authHeaders() },
+  );
+  return data;
+}
+
+export async function updateAdminWebsitePackagesPage(
+  payload: WebsitePackagesPage,
+): Promise<WebsiteCms> {
+  const { data } = await apiClient.put<WebsiteCms>(
+    "/api/admin/website/packages-page",
+    payload,
+    { headers: authHeaders() },
+  );
+  return data;
+}
+
+export async function updateAdminWebsiteOffersPage(
+  payload: WebsiteOffersPage,
+): Promise<WebsiteCms> {
+  const { data } = await apiClient.put<WebsiteCms>(
+    "/api/admin/website/offers-page",
+    payload,
+    { headers: authHeaders() },
+  );
+  return data;
+}
+
+export async function updateAdminWebsiteVisaPage(
+  payload: WebsiteVisaPage,
+): Promise<WebsiteCms> {
+  const { data } = await apiClient.put<WebsiteCms>(
+    "/api/admin/website/visa-page",
+    payload,
+    { headers: authHeaders() },
+  );
+  return data;
+}
+
 export async function getAdminThemes(): Promise<CustomTheme[]> {
   const { data } = await apiClient.get<CustomTheme[]>("/api/admin/themes", {
     headers: authHeaders(),
@@ -594,4 +654,63 @@ export async function getAdminFlightSearches(): Promise<FlightSearchLog[]> {
     headers: authHeaders(),
   });
   return data;
+}
+
+export interface AdminCreateUserInput {
+  username: string;
+  displayName: string;
+  position: string;
+  password: string;
+  active?: boolean;
+  permissions?: string[];
+}
+
+export interface AdminUpdateUserInput {
+  displayName?: string;
+  position?: string;
+  password?: string;
+  active?: boolean;
+}
+
+export async function listAdminUsers(): Promise<AdminManagedUser[]> {
+  const { data } = await apiClient.get<AdminManagedUser[]>("/api/admin/users", {
+    headers: authHeaders(),
+  });
+  return data;
+}
+
+export async function createAdminUser(payload: AdminCreateUserInput): Promise<AdminManagedUser> {
+  const { data } = await apiClient.post<AdminManagedUser>("/api/admin/users", payload, {
+    headers: authHeaders(),
+  });
+  return data;
+}
+
+export async function updateAdminUser(userId: string, payload: AdminUpdateUserInput): Promise<AdminManagedUser> {
+  const { data } = await apiClient.patch<AdminManagedUser>(
+    `/api/admin/users/${encodeURIComponent(userId)}`,
+    payload,
+    { headers: authHeaders() },
+  );
+  return data;
+}
+
+export async function updateAdminUserPermissions(
+  userId: string,
+  permissions: string[],
+): Promise<AdminManagedUser> {
+  const { data } = await apiClient.put<AdminManagedUser>(
+    `/api/admin/users/${encodeURIComponent(userId)}/permissions`,
+    { permissions },
+    { headers: authHeaders() },
+  );
+  return data;
+}
+
+export async function listAdminPermissions(): Promise<AdminPermissionDefinition[]> {
+  const { data } = await apiClient.get<{ pages: AdminPermissionDefinition[] }>(
+    "/api/admin/permissions",
+    { headers: authHeaders() },
+  );
+  return data.pages;
 }

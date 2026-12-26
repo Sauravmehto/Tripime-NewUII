@@ -34,6 +34,11 @@ from app.models.website_cms import (
     WebsiteWhy,
     WebsiteAirlines,
     WebsiteBusRoutes,
+    WebsiteHomepage,
+    WebsitePackagesPage,
+    WebsiteOffersPage,
+    WebsiteVisaPage,
+    WebsiteAboutPage,
 )
 
 from app.paths import DATA_DIR  # noqa: E402  (honours the DATA_DIR environment variable)
@@ -147,6 +152,7 @@ class WebsiteCmsService:
                 "seoMore",
                 "servicePages",
                 "about",
+                "aboutPage",
                 "banners",
                 "deals",
                 "visa",
@@ -161,6 +167,10 @@ class WebsiteCmsService:
                 "airlines",
                 "busRoutes",
                 "social",
+                "homepage",
+                "packagesPage",
+                "offersPage",
+                "visaPage",
             )
             if key not in raw
         ]
@@ -228,6 +238,9 @@ class WebsiteCmsService:
             self._save(current)
         return self.get_cms()
 
+    def update_about_page(self, payload: WebsiteAboutPage) -> WebsiteCms:
+        return self._set("aboutPage", payload)
+
     def update_banners(self, payload: WebsiteBanners) -> WebsiteCms:
         with self._lock:
             current = self._cms.model_copy(deep=True)
@@ -291,6 +304,18 @@ class WebsiteCmsService:
 
     def update_social(self, payload: WebsiteSocial) -> WebsiteCms:
         return self._set("social", payload)
+
+    def update_homepage(self, payload: WebsiteHomepage) -> WebsiteCms:
+        return self._set("homepage", payload)
+
+    def update_packages_page(self, payload: WebsitePackagesPage) -> WebsiteCms:
+        return self._set("packagesPage", payload)
+
+    def update_offers_page(self, payload: WebsiteOffersPage) -> WebsiteCms:
+        return self._set("offersPage", payload)
+
+    def update_visa_page(self, payload: WebsiteVisaPage) -> WebsiteCms:
+        return self._set("visaPage", payload)
 
     def _set(self, field: str, payload: object) -> WebsiteCms:
         with self._lock:

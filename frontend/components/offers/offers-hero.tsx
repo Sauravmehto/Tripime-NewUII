@@ -12,15 +12,21 @@ import { ExpiryBadge } from "@/components/offers/offer-parts";
 import { cn } from "@/lib/cn";
 import { whatsappLink } from "@/lib/contact";
 import { categoryLabel, type OfferItem } from "@/lib/offers/offers";
+import type { WebsiteOffersHero } from "@/types";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const SLIDE_MS = 7000;
 
-/** Decorative backdrop photos from the project. They carry no offer text, price or caption. */
-const BACKDROPS = ["/destinations/maldives.jpg", "/destinations/bali.jpg", "/destinations/dubai.jpg"];
-
 /** Slow crossfade with a push-in, plus a gentle scroll parallax. Reduced motion gets one still photo. */
-function Backdrop({ reduceMotion, overhang }: { reduceMotion: boolean; overhang: boolean }) {
+function Backdrop({
+  reduceMotion,
+  overhang,
+  backdrops,
+}: {
+  reduceMotion: boolean;
+  overhang: boolean;
+  backdrops: string[];
+}) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [active, setActive] = useState(0);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -31,10 +37,10 @@ function Backdrop({ reduceMotion, overhang }: { reduceMotion: boolean; overhang:
   useEffect(() => {
     if (reduceMotion) return;
     const id = window.setInterval(() => {
-      if (!document.hidden) setActive((i) => (i + 1) % BACKDROPS.length);
+      if (!document.hidden) setActive((i) => (i + 1) % backdrops.length);
     }, SLIDE_MS);
     return () => window.clearInterval(id);
-  }, [reduceMotion]);
+  }, [backdrops.length, reduceMotion]);
 
   const shown = reduceMotion ? 0 : active;
 
@@ -46,7 +52,7 @@ function Backdrop({ reduceMotion, overhang }: { reduceMotion: boolean; overhang:
       className={cn("absolute inset-0 -z-10 overflow-hidden bg-primary-900", overhang && "lg:bottom-[3.25rem]")}
     >
       <motion.div className="absolute inset-0" style={{ y }}>
-        {BACKDROPS.map((src, i) => (
+        {backdrops.map((src, i) => (
           <div
             key={src}
             data-backdrop={i === shown ? "active" : "idle"}
@@ -113,12 +119,16 @@ interface OffersHeroProps {
   offers: OfferItem[] | null;
   loading: boolean;
   onBrowse: () => void;
+  content?: WebsiteOffersHero;
 }
 
-export function OffersHero({ offers, loading, onBrowse }: OffersHeroProps) {
+export function OffersHero({ offers, loading, onBrowse, content }: OffersHeroProps) {
   const reduceMotion = !!useReducedMotion();
   const spotlight = offers?.find((offer) => offer.category !== "bank-offers" && offer.imageUrl);
   const live = offers?.length ?? 0;
+  const backdrops = content?.backdropImages?.length
+    ? content.backdropImages
+    : ["/destinations/maldives.jpg", "/destinations/bali.jpg", "/destinations/dubai.jpg"];
 
   // Same props for everyone: the page's MotionConfig drops the movement for reduced-motion visitors.
   const rise = (delay: number) => ({
@@ -130,7 +140,7 @@ export function OffersHero({ offers, loading, onBrowse }: OffersHeroProps) {
   return (
     // on large screens the extra 40px of canvas below the photo is what the spotlight card overlaps into
     <section className="relative isolate bg-canvas text-white">
-      <Backdrop reduceMotion={reduceMotion} overhang={loading || !!spotlight} />
+      <Backdrop reduceMotion={reduceMotion} overhang={loading || !!spotlight} backdrops={backdrops} />
 
       <Container className="grid items-center gap-8 pb-20 pt-10 sm:pt-14 lg:min-h-[35rem] lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-12 lg:pb-0 lg:pt-0">
         <div className="min-w-0 lg:pb-24 lg:pt-14">
@@ -139,16 +149,17 @@ export function OffersHero({ offers, loading, onBrowse }: OffersHeroProps) {
             className="inline-flex w-fit items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] ring-1 ring-white/30 backdrop-blur-sm"
           >
             <Sparkles className="size-3.5" aria-hidden />
-            Offers Zone
+            {content?.badge || "Offers Zone"}
           </motion.p>
           <motion.h1
             {...rise(0.12)}
             className="mt-4 max-w-2xl text-balance text-4xl font-extrabold leading-[1.05] tracking-tight [text-shadow:0_4px_24px_rgb(0_0_0/0.3)] sm:text-5xl lg:text-6xl"
           >
-            Travel offers, all in one place
+            {content?.title || "Travel offers, all in one place"}
           </motion.h1>
           <motion.p {...rise(0.2)} className="mt-4 max-w-md text-body leading-relaxed text-white/90 sm:text-body-lg">
-            Current deals on holidays, stays and more. See what&apos;s included, then book with a Tripime expert.
+            {content?.subtitle ||
+              "Current deals on holidays, stays and more. See what's included, then book with a Tripime expert."}
           </motion.p>
 
           <motion.div {...rise(0.28)} className="mt-7 flex flex-col gap-3 sm:flex-row">
@@ -161,7 +172,7 @@ export function OffersHero({ offers, loading, onBrowse }: OffersHeroProps) {
                 className: "bg-accent-dark shadow-elevated hover:brightness-110 focus-visible:ring-white focus-visible:ring-offset-primary-900 active:scale-[0.98]",
               })}
             >
-              Browse offers
+              {content?.browseLabel || "Browse offers"}
               <ArrowDown className="size-4" aria-hidden />
             </button>
             <a
@@ -171,7 +182,7 @@ export function OffersHero({ offers, loading, onBrowse }: OffersHeroProps) {
               className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-white/45 bg-white/10 px-5 text-base font-semibold backdrop-blur-md transition hover:bg-white/20 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               <MessageCircle className="size-4" aria-hidden />
-              WhatsApp an expert
+              {content?.whatsappLabel || "WhatsApp an expert"}
             </a>
           </motion.div>
 
@@ -189,7 +200,7 @@ export function OffersHero({ offers, loading, onBrowse }: OffersHeroProps) {
             </p>
             <p className="flex items-start gap-2">
               <ShieldCheck className="size-4 shrink-0" aria-hidden />
-              Nothing is charged online here · Price confirmed by a travel expert
+              {content?.trustNote || "Nothing is charged online here · Price confirmed by a travel expert"}
             </p>
           </motion.div>
         </div>

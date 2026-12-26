@@ -20,6 +20,7 @@ import { cn } from "@/lib/cn";
 import { formatINR } from "@/lib/format";
 import { INFLUENCER_TRIPS, type InfluencerTrip } from "@/lib/packages/influencer-trips";
 import { InfluencerReels } from "./influencer-reels";
+import type { WebsitePackagesSectionHeading } from "@/types";
 
 const AUTOPLAY_MS = 5000;
 
@@ -48,7 +49,7 @@ function TripAvatar({ trip, className }: { trip: InfluencerTrip; className?: str
   );
 }
 
-export function InfluencerTrips() {
+export function InfluencerTrips({ heading }: { heading?: WebsitePackagesSectionHeading }) {
   const trips = INFLUENCER_TRIPS;
   const count = trips.length;
   const reduceMotion = useReducedMotion();
@@ -57,7 +58,13 @@ export function InfluencerTrips() {
   const autoplay = !reduceMotion && !paused && count > 1;
   // Creator wording only once a real, approved creator partnership exists.
   const hasCreators = trips.some((trip) => trip.creator);
-  const sectionTitle = hasCreators ? "Upcoming influencer trips" : "Upcoming group trips";
+  const sectionTitle = heading?.title || (hasCreators ? "Upcoming influencer trips" : "Upcoming group trips");
+  const sectionBadge = heading?.eyebrow || (hasCreators ? "Tripime × creators" : "Small-group departures");
+  const sectionSubtitle =
+    heading?.subtitle ||
+    (hasCreators
+      ? "Creators we partner with travel on Tripime packages and share the whole journey. Join their next departure: same stays, same route, planned end to end by Tripime."
+      : "Small-group holidays with stays, transfers and experiences planned end to end by Tripime. Ask about dates and seats for any trip.");
 
   // Advance every AUTOPLAY_MS. Depending on `active` and `autoplay` restarts
   // the timer after any manual change or when the pointer/focus leaves.
@@ -90,16 +97,12 @@ export function InfluencerTrips() {
         <div>
           <span className="inline-flex items-center gap-1 rounded-full bg-primary-50 px-2.5 py-1 text-[11px] font-semibold text-primary-800 ring-1 ring-primary-100">
             <Sparkles className="size-3" aria-hidden />
-            {hasCreators ? "Tripime × creators" : "Small-group departures"}
+            {sectionBadge}
           </span>
           <h2 className="mt-2 text-lg font-bold tracking-tight text-ink sm:text-xl">
             {sectionTitle}
           </h2>
-          <p className="mt-1 max-w-xl text-sm text-ink-muted">
-            {hasCreators
-              ? "Creators we partner with travel on Tripime packages and share the whole journey. Join their next departure: same stays, same route, planned end to end by Tripime."
-              : "Small-group holidays with stays, transfers and experiences planned end to end by Tripime. Ask about dates and seats for any trip."}
-          </p>
+          <p className="mt-1 max-w-xl text-sm text-ink-muted">{sectionSubtitle}</p>
         </div>
         <div className="flex shrink-0 items-center gap-1.5">
           <button

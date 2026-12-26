@@ -13,12 +13,14 @@ import {
   type OfferCategory,
   type OfferItem,
 } from "@/lib/offers/offers";
+import type { WebsitePackagesOffersSection } from "@/types";
 
 interface PackagesOffersShowcaseProps {
   offers: OfferItem[];
+  content?: WebsitePackagesOffersSection;
 }
 
-export function PackagesOffersShowcase({ offers }: PackagesOffersShowcaseProps) {
+export function PackagesOffersShowcase({ offers, content }: PackagesOffersShowcaseProps) {
   const [category, setCategory] = useState<OfferCategory>("holidays");
   const visible = useMemo(() => filterOffersByCategory(offers, category).slice(0, 6), [offers, category]);
 
@@ -30,7 +32,7 @@ export function PackagesOffersShowcase({ offers }: PackagesOffersShowcaseProps) 
         <div className="rounded-2xl border border-neutral-200 bg-white p-4 shadow-soft sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2">
-              <h2 className="text-2xl font-extrabold tracking-tight text-ink">Offers</h2>
+              <h2 className="text-2xl font-extrabold tracking-tight text-ink">{content?.title || "Offers"}</h2>
               <div className="no-scrollbar flex min-w-0 flex-1 items-center gap-1 overflow-x-auto">
                 {VISIBLE_OFFER_CATEGORIES.map((item) => (
                   <Chip
@@ -48,14 +50,14 @@ export function PackagesOffersShowcase({ offers }: PackagesOffersShowcaseProps) 
               href={offersHref(category)}
               className="inline-flex items-center gap-1 text-sm font-bold uppercase tracking-wide text-primary-700 hover:text-primary-800"
             >
-              View all
+              {content?.viewAllLabel || "View all"}
               <ArrowRight className="size-3.5" aria-hidden />
             </Link>
           </div>
 
           {visible.length === 0 ? (
             <div className="mt-4 rounded-xl border border-dashed border-neutral-300 bg-neutral-50 p-5 text-center text-sm text-ink-muted">
-              No live offers in this category right now.
+              {content?.emptyState || "No live offers in this category right now."}
             </div>
           ) : (
             <div className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3">

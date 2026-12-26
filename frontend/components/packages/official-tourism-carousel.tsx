@@ -16,6 +16,7 @@ import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 import type { TourismState } from "@/lib/packages/tourism-states";
+import type { WebsitePackagesSectionHeading } from "@/types";
 
 const AUTOPLAY_MS = 5500;
 const TRANSITION_MS = 800;
@@ -34,6 +35,7 @@ const DEFAULT_GAP = 24;
 interface OfficialTourismCarouselProps {
   states: TourismState[];
   onExploreState: (state: string) => void;
+  heading?: WebsitePackagesSectionHeading;
 }
 
 function mod(i: number, n: number): number {
@@ -123,9 +125,12 @@ function TourismCardMedia({
   );
 }
 
-export function OfficialTourismCarousel({ states, onExploreState }: OfficialTourismCarouselProps) {
+export function OfficialTourismCarousel({ states, onExploreState, heading }: OfficialTourismCarouselProps) {
   const reduceMotion = useReducedMotion();
   const count = states.length;
+  const label = heading?.eyebrow || "Official Travel & Tourism";
+  const title = heading?.title || "Official state tourism";
+  const subtitle = heading?.subtitle || "Official portals and ticketing resources by state.";
 
   const [activeIndex, setActiveIndex] = useState(0);
   const active = states[activeIndex] ?? states[0];
@@ -140,10 +145,12 @@ export function OfficialTourismCarousel({ states, onExploreState }: OfficialTour
           <div className="mb-3 flex items-center justify-between">
             <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-primary-700">
               <Landmark className="size-3.5" aria-hidden />
-              Official Travel &amp; Tourism
+              {label}
             </p>
             <span className="text-[11px] font-semibold text-ink-subtle">{counter}</span>
           </div>
+          <h2 className="mb-1 text-xl font-bold tracking-tight text-ink sm:text-2xl">{title}</h2>
+          <p className="mb-3 max-w-2xl text-sm text-ink-muted">{subtitle}</p>
           <div
             role="region"
             aria-roledescription="carousel"
@@ -178,13 +185,20 @@ export function OfficialTourismCarousel({ states, onExploreState }: OfficialTour
   }
 
   return (
-    <CoverflowCarousel states={states} onExploreState={onExploreState} activeIndex={activeIndex} setActiveIndex={setActiveIndex} />
+    <CoverflowCarousel
+      states={states}
+      onExploreState={onExploreState}
+      heading={heading}
+      activeIndex={activeIndex}
+      setActiveIndex={setActiveIndex}
+    />
   );
 }
 
 function CoverflowCarousel({
   states,
   onExploreState,
+  heading,
   activeIndex,
   setActiveIndex,
 }: OfficialTourismCarouselProps & {
@@ -192,6 +206,9 @@ function CoverflowCarousel({
   setActiveIndex: (updater: number | ((prev: number) => number)) => void;
 }) {
   const count = states.length;
+  const label = heading?.eyebrow || "Official Travel & Tourism";
+  const title = heading?.title || "Official state tourism";
+  const subtitle = heading?.subtitle || "Official portals and ticketing resources by state.";
   const viewportRef = useRef<HTMLDivElement>(null);
   const slideRefs = useRef<Array<HTMLElement | null>>([]);
   const progressRef = useRef<HTMLDivElement>(null);
@@ -399,12 +416,14 @@ function CoverflowCarousel({
         <div className="mb-2 flex items-center justify-between">
           <p className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-primary-700 sm:text-[11px]">
             <Landmark className="size-3.5" aria-hidden />
-            Official Travel &amp; Tourism
+            {label}
           </p>
           <span aria-hidden className="font-mono text-[11px] font-semibold text-ink-subtle">
             {counter}
           </span>
         </div>
+        <h2 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">{title}</h2>
+        <p className="mt-1 max-w-2xl text-sm text-ink-muted">{subtitle}</p>
 
         <div
           role="region"

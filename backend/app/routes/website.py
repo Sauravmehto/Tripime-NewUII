@@ -2,7 +2,14 @@
 
 from fastapi import APIRouter, Query
 
-from app.models.website_cms import WebsitePromoItem, promo_is_expired
+from app.models.website_cms import (
+    WebsiteAboutPage,
+    WebsiteOffersPage,
+    WebsitePackagesPage,
+    WebsitePromoItem,
+    WebsiteVisaPage,
+    promo_is_expired,
+)
 from app.services.website_cms_service import get_website_cms_service
 
 router = APIRouter()
@@ -29,3 +36,27 @@ def list_deals(category: str | None = Query(None, max_length=40)) -> list[Websit
         and (category is None or d.category == category)
     ]
     return sorted(live, key=lambda d: d.sortOrder)
+
+
+@router.get("/packages-page", response_model=WebsitePackagesPage)
+def get_packages_page_content() -> WebsitePackagesPage:
+    """Public packages page content managed in Admin → Websites → General setting → Packages page."""
+    return get_website_cms_service().get_cms().packagesPage
+
+
+@router.get("/offers-page", response_model=WebsiteOffersPage)
+def get_offers_page_content() -> WebsiteOffersPage:
+    """Public offers page content managed in Admin → Websites → General setting → Offers page."""
+    return get_website_cms_service().get_cms().offersPage
+
+
+@router.get("/visa-page", response_model=WebsiteVisaPage)
+def get_visa_page_content() -> WebsiteVisaPage:
+    """Public visa page content managed in Admin → Websites → General setting → Visa page."""
+    return get_website_cms_service().get_cms().visaPage
+
+
+@router.get("/about-page", response_model=WebsiteAboutPage)
+def get_about_page_content() -> WebsiteAboutPage:
+    """Public about page content managed in Admin → Websites → About."""
+    return get_website_cms_service().get_cms().aboutPage

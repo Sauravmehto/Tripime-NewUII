@@ -142,7 +142,7 @@ class ServiceOnDatabaseTests(Base):
         original = json.loads(self.seed_path.read_text(encoding="utf-8-sig"))
         self.assertEqual([d["id"] for d in original["deals"]["items"]], [d.id for d in svc.get_cms().deals.items])
         stored = SqlCmsStore(self.url).read()
-        self.assertEqual(len(stored), len(original))
+        self.assertTrue(set(original).issubset(set(stored)))
 
     def test_edits_survive_a_restart(self):
         svc = self.service()
@@ -174,6 +174,8 @@ class ServiceOnDatabaseTests(Base):
     def test_unreadable_database_keeps_serving_the_last_good_copy(self):
         svc = self.service()
         before = svc.get_cms().deals.items[0].title
+        # Force the cache staleness branch so _refresh() attempts a store read.
+        svc._loaded_at = 0
         with mock.patch.object(cms_module, "CMS_CACHE_SECONDS", 0.0), mock.patch.object(svc._store, "read", side_effect=RuntimeError("db down")):
             with self.assertLogs(cms_module.log, "ERROR"):
                 self.assertEqual(svc.get_cms().deals.items[0].title, before)

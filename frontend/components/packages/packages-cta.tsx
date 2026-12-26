@@ -8,8 +8,9 @@ import { Container } from "@/components/layout/container";
 import { Reveal } from "@/components/motion/reveal";
 import { buttonClasses } from "@/components/ui/button";
 import { HELPLINE_DISPLAY, telLink, whatsappLink } from "@/lib/contact";
+import type { WebsitePackagesFinalCta } from "@/types";
 
-export function PackagesCta() {
+export function PackagesCta({ content }: { content?: WebsitePackagesFinalCta }) {
   const pathname = usePathname();
 
   // Already on /packages the link would go nowhere, so take the visitor back
@@ -28,14 +29,14 @@ export function PackagesCta() {
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-xl">
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary-300">
-                Still deciding?
+                {content?.eyebrow || "Still deciding?"}
               </p>
               <h2 className="mt-1.5 text-xl font-bold tracking-tight sm:text-2xl">
-                Talk it through with a Tripime expert
+                {content?.title || "Talk it through with a Tripime expert"}
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-white/70">
-                Share budget, dates, and who&apos;s travelling — get an itinerary you can react to.
-                No obligation. Packages are enquiry-based so pricing fits your group.
+                {content?.subtitle ||
+                  "Share budget, dates, and who's travelling — get an itinerary you can react to. No obligation. Packages are enquiry-based so pricing fits your group."}
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -48,7 +49,7 @@ export function PackagesCta() {
                 })}
               >
                 <Phone className="size-4" aria-hidden />
-                {HELPLINE_DISPLAY}
+                {content?.callLabel || HELPLINE_DISPLAY}
               </a>
               <a
                 href={whatsappLink("Hi Tripime, I'd like help planning a holiday package.")}
@@ -61,14 +62,14 @@ export function PackagesCta() {
                 })}
               >
                 <MessageCircle className="size-4" aria-hidden />
-                WhatsApp
+                {content?.whatsappLabel || "WhatsApp"}
               </a>
               <Link
                 href="/packages"
                 onClick={handleExplore}
                 className={buttonClasses({ variant: "accent", size: "lg" })}
               >
-                Explore packages
+                {content?.exploreLabel || "Explore packages"}
               </Link>
             </div>
           </div>

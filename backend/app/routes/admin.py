@@ -1,4 +1,3 @@
-import secrets
 from datetime import datetime, timezone
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Request
@@ -6,7 +5,19 @@ from fastapi.responses import Response
 from pydantic import BaseModel, Field
 
 from app import config
-from app.models.admin import AdminLoginRequest, AdminLoginResponse, AdminSessionResponse, AdminStats
+from app.models.admin import (
+    AdminCreateUserRequest,
+    AdminLoginRequest,
+    AdminLoginResponse,
+    AdminManagedUser,
+    AdminPermissionCatalogResponse,
+    AdminPermissionDefinition,
+    AdminSessionResponse,
+    AdminSessionUser,
+    AdminStats,
+    AdminUpdateUserPermissionsRequest,
+    AdminUpdateUserRequest,
+)
 from app.models.agency_profile import AgencyProfileResponse, AgencyProfileUpdate
 from app.models.booking import (
     AirlineConfirmationRequest,
@@ -31,6 +42,7 @@ from app.models.admin_ops import (
 )
 from app.models.website_cms import (
     WebsiteAbout,
+    WebsiteAboutPage,
     WebsiteBanners,
     WebsiteBlogs,
     WebsiteCms,
@@ -53,16 +65,24 @@ from app.models.website_cms import (
     WebsiteWhy,
     WebsiteAirlines,
     WebsiteBusRoutes,
+    WebsiteHomepage,
+    WebsitePackagesPage,
+    WebsiteOffersPage,
+    WebsiteVisaPage,
 )
 from app.services.admin_auth import (
+    ADMIN_PERMISSION_CATALOG,
     admin_claims,
     clear_admin_cookie,
     create_admin_token,
+    is_super_admin_claims,
     require_admin,
+    require_super_admin,
     set_admin_cookie,
 )
 from app.services.login_throttle import login_throttle
 from app.services.rate_limit import client_ip
+from app.services.admin_user_service import get_admin_user_service
 from app.services.agency_profile_service import get_agency_profile_service
 from app.services.customer_account_service import get_customer_account_service
 from app.services.booking_service import get_booking_service
@@ -93,15 +113,13 @@ def admin_login(payload: AdminLoginRequest, request: Request, response: Response
             headers={"Retry-After": str(locked)},
         )
 
-    # Both comparisons always run and the error is identical, so nothing reveals which part was wrong.
-    valid_username = secrets.compare_digest(payload.username.encode(), config.ADMIN_USERNAME.encode())
-    valid_password = secrets.compare_digest(payload.password.encode(), config.ADMIN_PASSWORD.encode())
-    if not (valid_username and valid_password):
+    principal = get_admin_user_service().authenticate(payload.username.strip(), payload.password)
+    if principal is None:
         login_throttle.record_failure(ip, payload.username)
         raise HTTPException(status_code=401, detail=LOGIN_FAILED)
 
     login_throttle.record_success(ip, payload.username)
-    token, expires_at, csrf = create_admin_token()
+    token, expires_at, csrf = create_admin_token(principal)
     set_admin_cookie(response, token)
     return AdminLoginResponse(
         token=token if config.ADMIN_RETURN_TOKEN else None,
@@ -118,12 +136,70 @@ def admin_session(request: Request) -> AdminSessionResponse:
     except HTTPException:
         return AdminSessionResponse(authenticated=False)
     expires = datetime.fromtimestamp(claims["exp"], tz=timezone.utc).isoformat()
-    return AdminSessionResponse(authenticated=True, csrfToken=claims.get("csrf"), expiresAt=expires)
+    return AdminSessionResponse(
+        authenticated=True,
+        csrfToken=claims.get("csrf"),
+        expiresAt=expires,
+        user=AdminSessionUser(
+            userId=str(claims.get("sub", "")),
+            username=str(claims.get("username") or config.ADMIN_USERNAME),
+            displayName=str(claims.get("displayName") or claims.get("username") or config.ADMIN_USERNAME),
+            position=str(claims.get("position") or "Employee"),
+            active=bool(claims.get("active", True)),
+            isSuperAdmin=is_super_admin_claims(claims),
+            permissions=[str(item) for item in (claims.get("permissions") or [])],
+        ),
+    )
 
 
 @router.post("/logout", status_code=204)
 def admin_logout(response: Response) -> None:
     clear_admin_cookie(response)
+
+
+@router.get(
+    "/permissions",
+    response_model=AdminPermissionCatalogResponse,
+    dependencies=[Depends(require_super_admin)],
+)
+def list_admin_permissions() -> AdminPermissionCatalogResponse:
+    return AdminPermissionCatalogResponse(
+        pages=[AdminPermissionDefinition(**row) for row in ADMIN_PERMISSION_CATALOG]
+    )
+
+
+@router.get("/users", response_model=list[AdminManagedUser], dependencies=[Depends(require_super_admin)])
+def list_admin_users() -> list[AdminManagedUser]:
+    return get_admin_user_service().list_users()
+
+
+@router.post("/users", response_model=AdminManagedUser, dependencies=[Depends(require_super_admin)])
+def create_admin_user(payload: AdminCreateUserRequest) -> AdminManagedUser:
+    return get_admin_user_service().create_user(payload)
+
+
+@router.patch(
+    "/users/{user_id}",
+    response_model=AdminManagedUser,
+    dependencies=[Depends(require_super_admin)],
+)
+def update_admin_user(user_id: str, payload: AdminUpdateUserRequest) -> AdminManagedUser:
+    if user_id == "admin":
+        raise HTTPException(status_code=400, detail="Primary admin cannot be edited from panel.")
+    return get_admin_user_service().update_user(user_id, payload)
+
+
+@router.put(
+    "/users/{user_id}/permissions",
+    response_model=AdminManagedUser,
+    dependencies=[Depends(require_super_admin)],
+)
+def update_admin_user_permissions(
+    user_id: str, payload: AdminUpdateUserPermissionsRequest
+) -> AdminManagedUser:
+    if user_id == "admin":
+        raise HTTPException(status_code=400, detail="Primary admin permissions are fixed.")
+    return get_admin_user_service().update_user_permissions(user_id, payload)
 
 
 @router.get("/profile", response_model=AgencyProfileResponse, dependencies=[Depends(require_admin)])
@@ -178,6 +254,10 @@ def update_website_service_pages(payload: WebsiteServicePages) -> WebsiteCms:
 @router.put("/website/about", response_model=WebsiteCms, dependencies=[Depends(require_admin)])
 def update_website_about(payload: WebsiteAbout) -> WebsiteCms:
     return get_website_cms_service().update_about(payload)
+
+@router.put("/website/about-page", response_model=WebsiteCms, dependencies=[Depends(require_admin)])
+def update_website_about_page(payload: WebsiteAboutPage) -> WebsiteCms:
+    return get_website_cms_service().update_about_page(payload)
 
 
 @router.put("/website/banners", response_model=WebsiteCms, dependencies=[Depends(require_admin)])
@@ -254,6 +334,22 @@ def update_website_bus_routes(payload: WebsiteBusRoutes) -> WebsiteCms:
 @router.put("/website/social", response_model=WebsiteCms, dependencies=[Depends(require_admin)])
 def update_website_social(payload: WebsiteSocial) -> WebsiteCms:
     return get_website_cms_service().update_social(payload)
+
+@router.put("/website/homepage", response_model=WebsiteCms, dependencies=[Depends(require_admin)])
+def update_website_homepage(payload: WebsiteHomepage) -> WebsiteCms:
+    return get_website_cms_service().update_homepage(payload)
+
+@router.put("/website/packages-page", response_model=WebsiteCms, dependencies=[Depends(require_admin)])
+def update_website_packages_page(payload: WebsitePackagesPage) -> WebsiteCms:
+    return get_website_cms_service().update_packages_page(payload)
+
+@router.put("/website/offers-page", response_model=WebsiteCms, dependencies=[Depends(require_admin)])
+def update_website_offers_page(payload: WebsiteOffersPage) -> WebsiteCms:
+    return get_website_cms_service().update_offers_page(payload)
+
+@router.put("/website/visa-page", response_model=WebsiteCms, dependencies=[Depends(require_admin)])
+def update_website_visa_page(payload: WebsiteVisaPage) -> WebsiteCms:
+    return get_website_cms_service().update_visa_page(payload)
 
 
 @router.get("/themes", response_model=list[CustomTheme], dependencies=[Depends(require_admin)])

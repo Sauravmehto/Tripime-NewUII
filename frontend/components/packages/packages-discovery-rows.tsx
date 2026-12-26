@@ -9,18 +9,20 @@ import { cn } from "@/lib/cn";
 import { whatsappLink } from "@/lib/contact";
 import { formatINR } from "@/lib/format";
 import { durationLabel } from "@/lib/packages/package-display";
-import type { TravelPackage } from "@/types";
+import type { TravelPackage, WebsitePackagesRow } from "@/types";
 
 interface PackagesDiscoveryRowsProps {
   packages: TravelPackage[];
   /** Kept for the parent's API; cards now link to a package or WhatsApp instead of filtering. */
   onExplore?: (term: string) => void;
+  rowsContent?: WebsitePackagesRow[];
 }
 
 interface DiscoveryRow {
   id: string;
   title: string;
   subtitle: string;
+  ctaLabel: string;
   destinations: string[];
 }
 
@@ -34,30 +36,35 @@ const ROWS: DiscoveryRow[] = [
     id: "deals-strip",
     title: "Popular getaways",
     subtitle: "Handpicked destinations travellers ask us about most",
+    ctaLabel: "See all packages",
     destinations: ["Goa", "Thailand", "Andaman", "Kerala", "Maldives", "Rajasthan", "Himachal"],
   },
   {
     id: "last-minute-row",
     title: "Quick escapes",
     subtitle: "Short breaks you can plan at short notice",
+    ctaLabel: "See all packages",
     destinations: ["South India", "Kerala", "Kashmir", "Shimla", "Goa", "Sikkim", "Thailand", "Andaman"],
   },
   {
     id: "honeymoon-row",
     title: "Honeymoon escapes",
     subtitle: "Stays and private experiences for couples",
+    ctaLabel: "See all packages",
     destinations: ["Maldives", "Bali", "Thailand", "Sri Lanka", "Goa", "Kerala", "Andaman"],
   },
   {
     id: "pilgrimage-row",
     title: "Spiritual journeys",
     subtitle: "Pilgrimage packages and culture-led trips",
+    ctaLabel: "See all packages",
     destinations: ["Char Dham", "Varanasi", "Puri", "Madurai", "Dwarka", "Ujjain", "Tirupati", "Shirdi"],
   },
   {
     id: "international-row",
     title: "International destinations",
     subtitle: "From bucket list to boarding pass",
+    ctaLabel: "See all packages",
     destinations: ["Thailand", "Maldives", "Bali", "Sri Lanka", "Vietnam", "Europe", "Australia", "Dubai"],
   },
 ];
@@ -279,7 +286,7 @@ function RowRail({
           href="#all-packages"
           className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-[#f4f2f0] px-5 text-sm font-semibold text-ink transition hover:bg-[#e9e6e3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
         >
-          See all packages
+          {row.ctaLabel}
         </a>
       </div>
 
@@ -313,8 +320,21 @@ function RowRail({
   );
 }
 
-export function PackagesDiscoveryRows({ packages }: PackagesDiscoveryRowsProps) {
+export function PackagesDiscoveryRows({ packages, rowsContent = [] }: PackagesDiscoveryRowsProps) {
   const [saved, setSaved] = useState<Set<string>>(new Set());
+  const rows = useMemo(
+    () =>
+      ROWS.map((row) => {
+        const override = rowsContent.find((item) => item.id === row.id);
+        return {
+          ...row,
+          title: override?.title || row.title,
+          subtitle: override?.subtitle || row.subtitle,
+          ctaLabel: override?.ctaLabel || row.ctaLabel,
+        };
+      }),
+    [rowsContent],
+  );
 
   useEffect(() => {
     try {
@@ -345,7 +365,7 @@ export function PackagesDiscoveryRows({ packages }: PackagesDiscoveryRowsProps) 
   return (
     <section className="bg-canvas py-6 sm:py-8">
       <Container className="max-w-6xl space-y-10 sm:space-y-12">
-        {ROWS.map((row) => (
+        {rows.map((row) => (
           <RowRail key={row.id} row={row} packages={packages} saved={saved} toggleSaved={toggleSaved} />
         ))}
       </Container>

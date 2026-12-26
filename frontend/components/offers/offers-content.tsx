@@ -8,6 +8,7 @@ import { ChevronDown, ClipboardCheck, Copy, MessageCircle, Phone, Search, Shield
 import { Container } from "@/components/layout/container";
 import { cn } from "@/lib/cn";
 import { HELPLINE_DISPLAY, telLink, whatsappLink } from "@/lib/contact";
+import type { WebsiteOffersContactBand, WebsiteOffersFaqSection, WebsiteOffersHowSection } from "@/types";
 
 const STEPS = [
   { icon: Search, title: "Pick an offer", body: "Browse by category or scroll the list. Open Details to see everything that is included." },
@@ -40,15 +41,26 @@ const FAQS = [
 ];
 
 export function HowOffersWork() {
+  return <HowOffersWorkSection />;
+}
+
+export function HowOffersWorkSection({ content }: { content?: WebsiteOffersHowSection }) {
+  const steps = content?.steps?.length ? content.steps : STEPS.map((step, i) => ({
+    stepLabel: `Step ${i + 1}`,
+    title: step.title,
+    body: step.body,
+  }));
   return (
     <section aria-labelledby="how-offers-title" className="mt-10">
       <h2 id="how-offers-title" className="text-lg font-bold text-ink sm:text-xl">
-        How offers work
+        {content?.title || "How offers work"}
       </h2>
       <ol className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {STEPS.map(({ icon: Icon, title, body }, i) => (
+        {steps.map(({ stepLabel, title, body }, i) => {
+          const Icon = STEPS[i]?.icon ?? Ticket;
+          return (
           <motion.li
-            key={title}
+            key={`${title}-${i}`}
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
@@ -80,31 +92,40 @@ export function HowOffersWork() {
               </span>
             </span>
             <div className="min-w-0 sm:mt-3">
-              <p className="text-xs font-semibold text-ink-subtle">Step {i + 1}</p>
+              <p className="text-xs font-semibold text-ink-subtle">{stepLabel || `Step ${i + 1}`}</p>
               <h3 className="text-sm font-bold text-ink">{title}</h3>
               <p className="mt-1 text-xs leading-relaxed text-ink-muted">{body}</p>
             </div>
           </motion.li>
-        ))}
+          );
+        })}
       </ol>
       <p className="mt-6 flex items-start gap-2 rounded-xl bg-primary-50 px-3 py-2.5 text-xs text-primary-800">
         <ShieldCheck className="mt-0.5 size-4 shrink-0" aria-hidden />
-        Nothing is charged online here. A Tripime expert confirms the final price and availability first.
+        {content?.trustNote ||
+          "Nothing is charged online here. A Tripime expert confirms the final price and availability first."}
       </p>
     </section>
   );
 }
 
 export function OffersFaq() {
+  return <OffersFaqSection />;
+}
+
+export function OffersFaqSection({ content }: { content?: WebsiteOffersFaqSection }) {
   const reduceMotion = !!useReducedMotion();
   const [open, setOpen] = useState<number | null>(0);
+  const items = content?.items?.length
+    ? content.items.map((item) => ({ q: item.question, a: item.answer }))
+    : FAQS;
   return (
     <section aria-labelledby="offers-faq-title" className="mt-10">
       <h2 id="offers-faq-title" className="text-lg font-bold text-ink sm:text-xl">
-        Questions about offers
+        {content?.title || "Questions about offers"}
       </h2>
       <div className="mt-3 divide-y divide-neutral-200 overflow-hidden rounded-2xl border border-neutral-200 bg-white">
-        {FAQS.map(({ q, a }, i) => {
+        {items.map(({ q, a }, i) => {
           const isOpen = open === i;
           return (
             <div key={q}>
@@ -146,6 +167,16 @@ export function OffersFaq() {
 }
 
 export function OffersContactBand({ className }: { className?: string }) {
+  return <OffersContactBandSection className={className} />;
+}
+
+export function OffersContactBandSection({
+  className,
+  content,
+}: {
+  className?: string;
+  content?: WebsiteOffersContactBand;
+}) {
   return (
     <section
       aria-label="Ask an expert about offers"
@@ -155,13 +186,19 @@ export function OffersContactBand({ className }: { className?: string }) {
       )}
     >
       {/* decorative photo behind the brand overlay */}
-      <Image src="/showcase/andaman.jpg" alt="" fill sizes="(min-width: 1280px) 1216px, 100vw" className="-z-20 object-cover" />
+      <Image
+        src={content?.backgroundImageUrl || "/showcase/andaman.jpg"}
+        alt=""
+        fill
+        sizes="(min-width: 1280px) 1216px, 100vw"
+        className="-z-20 object-cover"
+      />
       <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-r from-primary-900/95 via-primary-900/80 to-primary-800/55" />
       <div>
-        <h2 className="text-lg font-bold sm:text-xl">Not sure which offer fits?</h2>
+        <h2 className="text-lg font-bold sm:text-xl">{content?.title || "Not sure which offer fits?"}</h2>
         <p className="mt-1 max-w-xl text-sm text-white/85">
-          Tell us where you want to go and when. A Tripime expert will share the best current price and any offer that
-          applies.
+          {content?.subtitle ||
+            "Tell us where you want to go and when. A Tripime expert will share the best current price and any offer that applies."}
         </p>
       </div>
       <div className="mt-4 flex flex-wrap gap-2 lg:mt-0 lg:shrink-0">
@@ -172,20 +209,20 @@ export function OffersContactBand({ className }: { className?: string }) {
           className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent-dark px-5 text-sm font-semibold text-white transition hover:brightness-110 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
           <MessageCircle className="size-4" aria-hidden />
-          WhatsApp us
+          {content?.whatsappLabel || "WhatsApp us"}
         </a>
         <a
           href={telLink()}
           className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/40 px-5 text-sm font-semibold text-white transition hover:bg-white/10 active:scale-95"
         >
           <Phone className="size-4" aria-hidden />
-          {HELPLINE_DISPLAY}
+          {content?.callLabel || HELPLINE_DISPLAY}
         </a>
         <Link
           href="/packages"
           className="inline-flex min-h-11 items-center rounded-full border border-white/40 px-5 text-sm font-semibold text-white transition hover:bg-white/10 active:scale-95"
         >
-          Browse packages
+          {content?.browsePackagesLabel || "Browse packages"}
         </Link>
       </div>
     </section>
@@ -193,12 +230,20 @@ export function OffersContactBand({ className }: { className?: string }) {
 }
 
 /** Used by the page so the content sections are never missing, even with no live offers. */
-export function OffersContent() {
+export function OffersContent({
+  how,
+  faq,
+  contactBand,
+}: {
+  how?: WebsiteOffersHowSection;
+  faq?: WebsiteOffersFaqSection;
+  contactBand?: WebsiteOffersContactBand;
+}) {
   return (
     <Container className="pb-10">
-      <HowOffersWork />
-      <OffersFaq />
-      <OffersContactBand className="mt-10" />
+      <HowOffersWorkSection content={how} />
+      <OffersFaqSection content={faq} />
+      <OffersContactBandSection className="mt-10" content={contactBand} />
     </Container>
   );
 }

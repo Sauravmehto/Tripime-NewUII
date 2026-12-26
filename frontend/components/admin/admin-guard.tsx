@@ -2,7 +2,8 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { loadAdminSession, purgeLegacyAdminToken } from "@/lib/admin-auth";
+import { canAccessAdminPage, getAdminUser, loadAdminSession, purgeLegacyAdminToken } from "@/lib/admin-auth";
+import { permissionForAdminPath } from "@/lib/admin/permissions";
 import { Skeleton } from "@/components/ui/card";
 
 /** Redirects unauthenticated users away from protected admin routes. */
@@ -17,12 +18,28 @@ export function AdminGuard({ children }: { children: ReactNode }) {
       setReady(true);
       return;
     }
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- protected routes must wait for a fresh session check
+    setReady(false);
     let cancelled = false;
     purgeLegacyAdminToken();
-    void loadAdminSession().then((ok) => {
+    void loadAdminSession().then((session) => {
       if (cancelled) return;
-      if (ok) setReady(true);
-      else router.replace("/admin/login");
+      if (!session.authenticated) {
+        router.replace("/admin/login");
+        return;
+      }
+      if (pathname.startsWith("/admin/access") && !session.user?.isSuperAdmin) {
+        router.replace("/admin/profile");
+        return;
+      }
+      const required = permissionForAdminPath(pathname);
+      if (required && !canAccessAdminPage(required)) {
+        const user = getAdminUser();
+        if (user?.isSuperAdmin) setReady(true);
+        else router.replace("/admin/profile");
+        return;
+      }
+      setReady(true);
     });
     return () => {
       cancelled = true;

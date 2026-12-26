@@ -1,0 +1,18 @@
+{
+  "users": [
+    {
+      "userId": "user-employee1",
+      "username": "employee1",
+      "displayName": "Employee 1",
+      "position": "Employee",
+      "passwordHash": "e39b4483398149a0b8a8f27f8a9913eb5eb506a777477a5ee68a3dd834bf4fcb",
+      "passwordSalt": "zbiYgAzCwb3EcQfuUytXkA",
+      "active": true,
+      "isSuperAdmin": false,
+      "permissions": [],
+      "createdAt": "2026-12-26T11:55:49.776067+00:00",
+      "updatedAt": "2026-12-26T12:14:12.259252+00:00",
+      "lastLoginAt": "2026-12-26T12:14:12.259252+00:00"
+    }
+  ]
+}

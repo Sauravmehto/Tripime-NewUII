@@ -8,7 +8,7 @@ import { SectionHeading } from "@/components/home/section-heading";
 import { Skeleton } from "@/components/ui/card";
 import { HERO_QUICK_PICKS } from "@/lib/packages/package-landing-data";
 import type { CatalogFilter } from "./packages-filters";
-import type { TravelPackage } from "@/types";
+import type { TravelPackage, WebsitePackagesSectionHeading } from "@/types";
 
 interface PackagesGridProps {
   packages: TravelPackage[];
@@ -19,6 +19,7 @@ interface PackagesGridProps {
   onQueryChange: (q: string) => void;
   onFilterChange: (f: CatalogFilter) => void;
   themeNames?: Record<string, string>;
+  heading?: WebsitePackagesSectionHeading;
 }
 
 export function PackagesGrid({
@@ -30,6 +31,7 @@ export function PackagesGrid({
   onQueryChange,
   onFilterChange,
   themeNames = {},
+  heading,
 }: PackagesGridProps) {
   const trimmed = query.trim();
   const filtered = trimmed.length > 0 || filter !== "all";
@@ -37,14 +39,14 @@ export function PackagesGrid({
   return (
     <section id="all-packages" className="scroll-mt-24 py-7 sm:py-9">
       <SectionHeading
-        eyebrow="Ready to enquire"
-        title="All holiday packages"
+        eyebrow={heading?.eyebrow || "Ready to enquire"}
+        title={heading?.title || "All holiday packages"}
         subtitle={
           loading
             ? "Loading the latest packages…"
             : trimmed
               ? `Showing matches for “${trimmed}”`
-              : "Indicative prices — your expert confirms the final cost for your dates."
+              : heading?.subtitle || "Indicative prices — your expert confirms the final cost for your dates."
         }
       />
 

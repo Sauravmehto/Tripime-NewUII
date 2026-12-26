@@ -248,6 +248,165 @@ class WebsiteAbout(BaseModel):
     blocks: list[WebsiteAboutBlock] = Field(default_factory=default_about_blocks)
 
 
+class WebsiteAboutPageCta(BaseModel):
+    label: str = Field("", max_length=80)
+    href: str = Field("", max_length=500)
+
+
+class WebsiteAboutPageHero(BaseModel):
+    badge: str = Field("About Tripime", max_length=80)
+    title: str = Field("Travel planned by real people", max_length=180)
+    subtitle: str = Field(
+        "Tripime is a travel platform designed to make holiday planning simple, transparent and affordable. "
+        "Tell us where you want to go and a real travel expert takes it from there.",
+        max_length=700,
+    )
+    tagline: str = Field("Tripime — Book Smart. Travel Better.", max_length=120)
+    primaryCta: WebsiteAboutPageCta = Field(
+        default_factory=lambda: WebsiteAboutPageCta(label="Explore packages", href="/packages")
+    )
+    secondaryCta: WebsiteAboutPageCta = Field(
+        default_factory=lambda: WebsiteAboutPageCta(label="Talk to an expert", href="https://wa.me/919899644177")
+    )
+
+
+class WebsiteAboutPageCard(BaseModel):
+    title: str = Field("", max_length=140)
+    body: str = Field("", max_length=500)
+    ctaLabel: str = Field("", max_length=80)
+    ctaHref: str = Field("", max_length=500)
+
+
+class WebsiteAboutPageStep(BaseModel):
+    title: str = Field("", max_length=140)
+    body: str = Field("", max_length=400)
+
+
+class WebsiteAboutPageChannel(BaseModel):
+    title: str = Field("", max_length=80)
+    body: str = Field("", max_length=160)
+    href: str = Field("", max_length=500)
+    external: bool = False
+
+
+class WebsiteAboutPageWhatWeDo(BaseModel):
+    eyebrow: str = Field("What we do", max_length=80)
+    title: str = Field("Help with the trip, from first idea to final plan", max_length=200)
+    subtitle: str = Field(
+        "We focus on what we can do well today, and tell you plainly what is still on its way.",
+        max_length=400,
+    )
+    cards: list[WebsiteAboutPageCard] = Field(
+        default_factory=lambda: [
+            WebsiteAboutPageCard(
+                title="Holiday packages",
+                body=(
+                    "Curated domestic and international packages for couples, families and groups, "
+                    "with itineraries you can customise."
+                ),
+                ctaLabel="Browse packages",
+                ctaHref="/packages",
+            ),
+            WebsiteAboutPageCard(
+                title="Visa assistance",
+                body="Share your destination and dates and our experts help you with your visa enquiry.",
+                ctaLabel="Get visa help",
+                ctaHref="/visa",
+            ),
+            WebsiteAboutPageCard(
+                title="Hotels and buses on request",
+                body=(
+                    "Stays and intercity coaches can be added to any holiday plan. Online booking is coming soon, "
+                    "so for now send us an enquiry and we arrange it with you."
+                ),
+                ctaLabel="Send an enquiry",
+                ctaHref="/contact",
+            ),
+        ]
+    )
+
+
+class WebsiteAboutPageHowItWorks(BaseModel):
+    eyebrow: str = Field("How it works", max_length=80)
+    title: str = Field("Four simple steps, no surprises", max_length=180)
+    subtitle: str = Field(
+        "Your trip is not confirmed until you approve the quote. Here is what happens next.",
+        max_length=400,
+    )
+    steps: list[WebsiteAboutPageStep] = Field(
+        default_factory=lambda: [
+            WebsiteAboutPageStep(
+                title="Tell us your plan",
+                body="Send a booking request or enquiry with your dates and how many people are travelling. It is free.",
+            ),
+            WebsiteAboutPageStep(
+                title="An expert gets in touch",
+                body="A Tripime travel expert calls or WhatsApps you to check dates and availability.",
+            ),
+            WebsiteAboutPageStep(
+                title="Approve your quote",
+                body="You get a final quote for your group. Nothing is charged before you approve it.",
+            ),
+            WebsiteAboutPageStep(
+                title="Booking confirmed",
+                body="Your booking is confirmed once you accept the quote and payment is received.",
+            ),
+        ]
+    )
+
+
+class WebsiteAboutPageWhy(BaseModel):
+    eyebrow: str = Field("Why plan with Tripime", max_length=80)
+    title: str = Field("What you can count on", max_length=180)
+    cards: list[WebsiteAboutPageCard] = Field(
+        default_factory=lambda: [
+            WebsiteAboutPageCard(
+                title="Nothing charged upfront",
+                body="Booking requests are free. You pay only after an expert confirms availability and the final price.",
+            ),
+            WebsiteAboutPageCard(
+                title="Real human support",
+                body="Call or WhatsApp a real travel expert, not a chatbot.",
+            ),
+            WebsiteAboutPageCard(
+                title="Honest about what is live",
+                body="We tell you what is bookable today and what is enquiry-only, instead of overpromising.",
+            ),
+        ]
+    )
+
+
+class WebsiteAboutPageContact(BaseModel):
+    title: str = Field("Ready to plan your trip?", max_length=180)
+    subtitle: str = Field(
+        "Share your trip idea and a Tripime expert will get back to you on call or WhatsApp.",
+        max_length=300,
+    )
+    channels: list[WebsiteAboutPageChannel] = Field(
+        default_factory=lambda: [
+            WebsiteAboutPageChannel(title="Call us", body="+91 98996 44177", href="tel:+919899644177"),
+            WebsiteAboutPageChannel(
+                title="WhatsApp",
+                body="Chat with a travel expert",
+                href="https://wa.me/919899644177?text=Hi%20Tripime%2C%20I'd%20like%20to%20plan%20a%20trip.",
+                external=True,
+            ),
+            WebsiteAboutPageChannel(title="Email", body="info@tripime.com", href="mailto:info@tripime.com"),
+        ]
+    )
+    footerCta: WebsiteAboutPageCta = Field(
+        default_factory=lambda: WebsiteAboutPageCta(label="Or send us a message", href="/contact")
+    )
+
+
+class WebsiteAboutPage(BaseModel):
+    hero: WebsiteAboutPageHero = Field(default_factory=WebsiteAboutPageHero)
+    whatWeDo: WebsiteAboutPageWhatWeDo = Field(default_factory=WebsiteAboutPageWhatWeDo)
+    howItWorks: WebsiteAboutPageHowItWorks = Field(default_factory=WebsiteAboutPageHowItWorks)
+    why: WebsiteAboutPageWhy = Field(default_factory=WebsiteAboutPageWhy)
+    contact: WebsiteAboutPageContact = Field(default_factory=WebsiteAboutPageContact)
+
+
 PEXELS = "https://images.pexels.com/photos/{id}/pexels-photo-{id}.jpeg?auto=compress&cs=tinysrgb&w=1200"
 
 
@@ -813,6 +972,449 @@ class WebsiteSocial(BaseModel):
     whatsapp: str = Field("9899644177", max_length=20)
 
 
+class WebsiteHomepageSection(BaseModel):
+    id: str = Field(..., min_length=1, max_length=80)
+    label: str = Field(..., min_length=1, max_length=120)
+    heading: str = Field("", max_length=300)
+    subheading: str = Field("", max_length=1000)
+    ctaLabel: str = Field("", max_length=80)
+    ctaLink: str = Field("", max_length=500)
+    imageUrl: str = Field("", max_length=500)
+
+
+def default_homepage_sections() -> list[WebsiteHomepageSection]:
+    return [
+        WebsiteHomepageSection(
+            id="hero",
+            label="Hero section",
+            heading="Discover More. Travel Better. Experience Everything.",
+            subheading=(
+                "Explore extraordinary destinations, thoughtfully curated holidays and "
+                "unforgettable travel experiences."
+            ),
+            ctaLabel="WhatsApp an expert",
+            ctaLink="https://wa.me/919899644177",
+            imageUrl="/destinations/thailand.jpg",
+        ),
+        WebsiteHomepageSection(
+            id="search",
+            label="Search card",
+            heading="Find your next package",
+            subheading="Goa, Kashmir, Bali, Dubai and more.",
+            ctaLabel="Find packages",
+            ctaLink="/packages",
+            imageUrl="/destinations/kashmir.jpg",
+        ),
+        WebsiteHomepageSection(
+            id="trending",
+            label="Top trending destinations",
+            heading="Top Trending Destinations",
+            subheading="Explore the hottest travel spots around the globe.",
+            ctaLabel="Explore destinations",
+            ctaLink="/packages",
+            imageUrl="/destinations/bali.jpg",
+        ),
+        WebsiteHomepageSection(
+            id="promo",
+            label="Featured promo carousel",
+            heading="Limited-time featured offers",
+            subheading="Curated seasonal picks with transparent pricing.",
+            ctaLabel="See offers",
+            ctaLink="/packages",
+            imageUrl="/destinations/dubai.jpg",
+        ),
+        WebsiteHomepageSection(
+            id="domestic",
+            label="Domestic destinations",
+            heading="Experience Domestic Destinations",
+            subheading="Discover top places across India by region.",
+            ctaLabel="View domestic packages",
+            ctaLink="/packages?q=India",
+            imageUrl="/destinations/kashmir.jpg",
+        ),
+        WebsiteHomepageSection(
+            id="international",
+            label="International destinations",
+            heading="Experience International Destinations",
+            subheading="Explore popular international picks by region.",
+            ctaLabel="View international packages",
+            ctaLink="/packages",
+            imageUrl="/destinations/maldives.jpg",
+        ),
+        WebsiteHomepageSection(
+            id="spiritual",
+            label="Spiritual section",
+            heading="Spiritual Packages",
+            subheading="Darshan, stays and transfers arranged end to end.",
+            ctaLabel="View all packages",
+            ctaLink="/packages?q=Spiritual",
+            imageUrl="/showcase/sri-lanka.jpg",
+        ),
+        WebsiteHomepageSection(
+            id="destinations",
+            label="Destination showcase",
+            heading="Discover destinations by travel intent",
+            subheading="Domestic getaways and international holidays, planned by experts.",
+            ctaLabel="Explore all destinations",
+            ctaLink="/packages",
+            imageUrl="/destinations/thailand.jpg",
+        ),
+        WebsiteHomepageSection(
+            id="faq",
+            label="FAQ section",
+            heading="Frequently asked questions",
+            subheading="Quick, honest answers — call us if you need more.",
+            ctaLabel="Read policies",
+            ctaLink="/privacy",
+            imageUrl="/destinations/goa.jpg",
+        ),
+        WebsiteHomepageSection(
+            id="cta",
+            label="Final CTA",
+            heading="Ready to plan your next trip?",
+            subheading="Tell us where you want to go — a travel expert will help on call or WhatsApp.",
+            ctaLabel="WhatsApp Tripime",
+            ctaLink="https://wa.me/919899644177",
+            imageUrl="/brand/tripime_logo.png",
+        ),
+    ]
+
+
+class WebsiteHomepage(BaseModel):
+    sections: list[WebsiteHomepageSection] = Field(default_factory=default_homepage_sections)
+
+
+class WebsitePackagesHero(BaseModel):
+    titleLine1: str = Field("Your holiday,", max_length=160)
+    titleLine2: str = Field("planned by experts", max_length=160)
+    subtitle: str = Field(
+        "Compare curated packages. Final prices are confirmed by a real Tripime expert.",
+        max_length=500,
+    )
+    imageUrl: str = Field(
+        "https://images.pexels.com/photos/3581368/pexels-photo-3581368.jpeg?auto=compress&cs=tinysrgb&w=1920",
+        max_length=500,
+    )
+
+
+class WebsitePackagesHeroTab(BaseModel):
+    id: str = Field(..., min_length=1, max_length=80)
+    label: str = Field(..., min_length=1, max_length=80)
+
+
+def default_packages_hero_tabs() -> list[WebsitePackagesHeroTab]:
+    return [
+        WebsitePackagesHeroTab(id="top", label="Search"),
+        WebsitePackagesHeroTab(id="last-minute-row", label="Quick Escapes"),
+        WebsitePackagesHeroTab(id="honeymoon-row", label="Honeymoon"),
+        WebsitePackagesHeroTab(id="pilgrimage-row", label="Pilgrimage"),
+        WebsitePackagesHeroTab(id="international-row", label="International"),
+    ]
+
+
+class WebsitePackagesRow(BaseModel):
+    id: str = Field(..., min_length=1, max_length=80)
+    title: str = Field("", max_length=140)
+    subtitle: str = Field("", max_length=240)
+    ctaLabel: str = Field("See all packages", max_length=80)
+
+
+def default_packages_rows() -> list[WebsitePackagesRow]:
+    return [
+        WebsitePackagesRow(
+            id="deals-strip",
+            title="Popular getaways",
+            subtitle="Handpicked destinations travellers ask us about most",
+        ),
+        WebsitePackagesRow(
+            id="last-minute-row",
+            title="Quick escapes",
+            subtitle="Short breaks you can plan at short notice",
+        ),
+        WebsitePackagesRow(
+            id="honeymoon-row",
+            title="Honeymoon escapes",
+            subtitle="Stays and private experiences for couples",
+        ),
+        WebsitePackagesRow(
+            id="pilgrimage-row",
+            title="Spiritual journeys",
+            subtitle="Pilgrimage packages and culture-led trips",
+        ),
+        WebsitePackagesRow(
+            id="international-row",
+            title="International destinations",
+            subtitle="From bucket list to boarding pass",
+        ),
+    ]
+
+
+class WebsitePackagesOffersSection(BaseModel):
+    title: str = Field("Offers", max_length=80)
+    viewAllLabel: str = Field("View all", max_length=80)
+    emptyState: str = Field("No live offers in this category right now.", max_length=200)
+
+
+class WebsitePackagesSectionHeading(BaseModel):
+    eyebrow: str = Field("", max_length=80)
+    title: str = Field("", max_length=160)
+    subtitle: str = Field("", max_length=500)
+
+
+class WebsitePackagesFinalCta(BaseModel):
+    eyebrow: str = Field("Still deciding?", max_length=120)
+    title: str = Field("Talk it through with a Tripime expert", max_length=180)
+    subtitle: str = Field(
+        "Share budget, dates, and who's travelling — get an itinerary you can react to. "
+        "No obligation. Packages are enquiry-based so pricing fits your group.",
+        max_length=600,
+    )
+    callLabel: str = Field("+91 98996 44177", max_length=80)
+    whatsappLabel: str = Field("WhatsApp", max_length=80)
+    exploreLabel: str = Field("Explore packages", max_length=80)
+
+
+class WebsitePackagesPage(BaseModel):
+    hero: WebsitePackagesHero = Field(default_factory=WebsitePackagesHero)
+    heroTabs: list[WebsitePackagesHeroTab] = Field(default_factory=default_packages_hero_tabs)
+    rows: list[WebsitePackagesRow] = Field(default_factory=default_packages_rows)
+    offers: WebsitePackagesOffersSection = Field(default_factory=WebsitePackagesOffersSection)
+    tourism: WebsitePackagesSectionHeading = Field(
+        default_factory=lambda: WebsitePackagesSectionHeading(
+            eyebrow="Official Travel & Tourism",
+            title="Official state tourism",
+            subtitle="Official portals and ticketing resources by state.",
+        )
+    )
+    featured: WebsitePackagesSectionHeading = Field(
+        default_factory=lambda: WebsitePackagesSectionHeading(
+            eyebrow="Handpicked",
+            title="Featured packages",
+            subtitle="Expert-curated trips — enquire for live dates and pricing.",
+        )
+    )
+    allPackages: WebsitePackagesSectionHeading = Field(
+        default_factory=lambda: WebsitePackagesSectionHeading(
+            eyebrow="Ready to enquire",
+            title="All holiday packages",
+            subtitle="Indicative prices — your expert confirms the final cost for your dates.",
+        )
+    )
+    groupTrips: WebsitePackagesSectionHeading = Field(
+        default_factory=lambda: WebsitePackagesSectionHeading(
+            eyebrow="Small-group departures",
+            title="Upcoming group trips",
+            subtitle=(
+                "Small-group holidays with stays, transfers and experiences planned end to end by Tripime. "
+                "Ask about dates and seats for any trip."
+            ),
+        )
+    )
+    exploreStateLabel: str = Field("Explore Rajasthan journeys", max_length=120)
+    finalCta: WebsitePackagesFinalCta = Field(default_factory=WebsitePackagesFinalCta)
+
+
+class WebsiteOfferCategoryLabels(BaseModel):
+    all: str = Field("All Offers", max_length=80)
+    holidays: str = Field("Holidays", max_length=80)
+    hotels: str = Field("Hotels", max_length=80)
+    flights: str = Field("Flights", max_length=80)
+    bus: str = Field("Bus", max_length=80)
+    bankOffers: str = Field("Bank Offers", max_length=80)
+    activities: str = Field("Activities", max_length=80)
+
+
+class WebsiteOffersHero(BaseModel):
+    badge: str = Field("Offers Zone", max_length=80)
+    title: str = Field("Travel offers, all in one place", max_length=180)
+    subtitle: str = Field(
+        "Current deals on holidays, stays and more. See what's included, then book with a Tripime expert.",
+        max_length=600,
+    )
+    browseLabel: str = Field("Browse offers", max_length=80)
+    whatsappLabel: str = Field("WhatsApp an expert", max_length=80)
+    trustNote: str = Field(
+        "Nothing is charged online here · Price confirmed by a travel expert",
+        max_length=300,
+    )
+    backdropImages: list[str] = Field(
+        default_factory=lambda: ["/destinations/maldives.jpg", "/destinations/bali.jpg", "/destinations/dubai.jpg"]
+    )
+
+
+class WebsiteOffersHowStep(BaseModel):
+    stepLabel: str = Field("", max_length=40)
+    title: str = Field("", max_length=120)
+    body: str = Field("", max_length=300)
+
+
+def default_offers_how_steps() -> list[WebsiteOffersHowStep]:
+    return [
+        WebsiteOffersHowStep(
+            stepLabel="Step 1",
+            title="Pick an offer",
+            body="Browse by category or scroll the list. Open Details to see everything that is included.",
+        ),
+        WebsiteOffersHowStep(
+            stepLabel="Step 2",
+            title="Check the terms",
+            body="Look at the validity date, any minimum booking amount and the terms before you decide.",
+        ),
+        WebsiteOffersHowStep(
+            stepLabel="Step 3",
+            title="Copy the code",
+            body="If an offer has a coupon code, copy it with one tap and keep it ready for booking.",
+        ),
+        WebsiteOffersHowStep(
+            stepLabel="Step 4",
+            title="Book or ask us",
+            body="Use the offer's button, or message a Tripime expert to confirm price and availability.",
+        ),
+    ]
+
+
+class WebsiteOffersHowSection(BaseModel):
+    title: str = Field("How offers work", max_length=120)
+    trustNote: str = Field(
+        "Nothing is charged online here. A Tripime expert confirms the final price and availability first.",
+        max_length=300,
+    )
+    steps: list[WebsiteOffersHowStep] = Field(default_factory=default_offers_how_steps)
+
+
+class WebsiteOffersFaqItem(BaseModel):
+    question: str = Field("", max_length=200)
+    answer: str = Field("", max_length=500)
+
+
+def default_offers_faq_items() -> list[WebsiteOffersFaqItem]:
+    return [
+        WebsiteOffersFaqItem(
+            question="How do I use a coupon code?",
+            answer="Copy the code from the offer card and share it with the Tripime expert when you book or enquire. Only offers that show a code need one.",
+        ),
+        WebsiteOffersFaqItem(
+            question="Can I combine two offers?",
+            answer="It depends on the offer. The terms on each offer say whether it can be combined. If it is not mentioned, ask us before you book.",
+        ),
+        WebsiteOffersFaqItem(
+            question="What happens when an offer expires?",
+            answer="Offers are shown only while they are valid, and the end date is on the card. If one has just ended, ask an expert whether a similar deal is available.",
+        ),
+        WebsiteOffersFaqItem(
+            question="How do bank offers work?",
+            answer="Bank offers apply to the cards or accounts named on the offer, often with a minimum booking value. Check the terms on the offer for the details.",
+        ),
+        WebsiteOffersFaqItem(
+            question="Is the price final?",
+            answer="Prices on packages are starting prices. A Tripime travel expert confirms the final price and availability before you pay anything.",
+        ),
+    ]
+
+
+class WebsiteOffersFaqSection(BaseModel):
+    title: str = Field("Questions about offers", max_length=120)
+    items: list[WebsiteOffersFaqItem] = Field(default_factory=default_offers_faq_items)
+
+
+class WebsiteOffersContactBand(BaseModel):
+    title: str = Field("Not sure which offer fits?", max_length=140)
+    subtitle: str = Field(
+        "Tell us where you want to go and when. A Tripime expert will share the best current price and any offer that applies.",
+        max_length=500,
+    )
+    whatsappLabel: str = Field("WhatsApp us", max_length=80)
+    callLabel: str = Field("+91 98996 44177", max_length=80)
+    browsePackagesLabel: str = Field("Browse packages", max_length=80)
+    backgroundImageUrl: str = Field("/showcase/andaman.jpg", max_length=500)
+
+
+class WebsiteOffersList(BaseModel):
+    moreOffersTitle: str = Field("More offers", max_length=120)
+    viewAllAsGridLabel: str = Field("View all as grid", max_length=120)
+    viewAsSliderLabel: str = Field("View as slider", max_length=120)
+    emptyAllTitle: str = Field("No offers are live right now", max_length=160)
+    emptyCategorySuffix: str = Field("right now", max_length=80)
+    emptyDescription: str = Field(
+        "We add new offers regularly. Meanwhile, explore our holiday packages or ask an expert for the best current price.",
+        max_length=400,
+    )
+    viewAllButtonLabel: str = Field("View all offers", max_length=80)
+    listCountSuffix: str = Field("you can use or ask about today", max_length=120)
+
+
+class WebsiteOffersPage(BaseModel):
+    hero: WebsiteOffersHero = Field(default_factory=WebsiteOffersHero)
+    categoryLabels: WebsiteOfferCategoryLabels = Field(default_factory=WebsiteOfferCategoryLabels)
+    list: WebsiteOffersList = Field(default_factory=WebsiteOffersList)
+    how: WebsiteOffersHowSection = Field(default_factory=WebsiteOffersHowSection)
+    faq: WebsiteOffersFaqSection = Field(default_factory=WebsiteOffersFaqSection)
+    contactBand: WebsiteOffersContactBand = Field(default_factory=WebsiteOffersContactBand)
+
+
+class WebsiteVisaPageHero(BaseModel):
+    titleLine1: str = Field("Your holiday,", max_length=160)
+    titleLine2: str = Field("planned by experts", max_length=160)
+    subtitle: str = Field(
+        "Compare curated packages. Final prices are confirmed by a real Tripime expert.",
+        max_length=500,
+    )
+    imageUrl: str = Field(
+        "https://images.pexels.com/photos/3581368/pexels-photo-3581368.jpeg?auto=compress&cs=tinysrgb&w=1920",
+        max_length=500,
+    )
+
+
+class WebsiteVisaPageFilters(BaseModel):
+    deliveryLabel: str = Field("VISA DELIVERY", max_length=80)
+    typeLabel: str = Field("TYPE", max_length=80)
+    documentsLabel: str = Field("DOCUMENTS", max_length=80)
+    holidaysLabel: str = Field("HOLIDAYS", max_length=80)
+    deliveryAnyTime: str = Field("Any Time", max_length=80)
+    deliveryWithin7Days: str = Field("Within 7 Days", max_length=80)
+    deliveryWithin30Days: str = Field("Within 30 Days", max_length=80)
+    typeAll: str = Field("All Visa Types", max_length=80)
+    typeEVisa: str = Field("E-Visa", max_length=80)
+    typeSticker: str = Field("Sticker", max_length=80)
+    typeDac: str = Field("DAC", max_length=80)
+    typeEta: str = Field("ETA", max_length=80)
+    documentsAny: str = Field("Any Documents", max_length=80)
+    documentsPassportPhoto: str = Field("Passport + Photo", max_length=80)
+    documentsExpertChecked: str = Field("Expert Checked", max_length=80)
+    holidaysAny: str = Field("Select Dates", max_length=80)
+    holidaysDecember: str = Field("December", max_length=80)
+    holidaysJanuary: str = Field("January", max_length=80)
+
+
+class WebsiteVisaPageGrid(BaseModel):
+    sectionId: str = Field("destinations", max_length=80)
+    typeHeader: str = Field("Type", max_length=40)
+    validHeader: str = Field("Valid", max_length=40)
+    feesHeader: str = Field("Fees", max_length=40)
+    visaByPrefix: str = Field("Visa by", max_length=40)
+
+
+class WebsiteVisaPageMap(BaseModel):
+    title: str = Field("Map view coming soon", max_length=120)
+    subtitle: str = Field(
+        "Grid view is fully available now. Switch back to continue browsing visa cards.",
+        max_length=300,
+    )
+
+
+class WebsiteVisaPageSwitcher(BaseModel):
+    gridAriaLabel: str = Field("Grid view", max_length=80)
+    mapAriaLabel: str = Field("Map view", max_length=80)
+
+
+class WebsiteVisaPage(BaseModel):
+    hero: WebsiteVisaPageHero = Field(default_factory=WebsiteVisaPageHero)
+    filters: WebsiteVisaPageFilters = Field(default_factory=WebsiteVisaPageFilters)
+    grid: WebsiteVisaPageGrid = Field(default_factory=WebsiteVisaPageGrid)
+    map: WebsiteVisaPageMap = Field(default_factory=WebsiteVisaPageMap)
+    switcher: WebsiteVisaPageSwitcher = Field(default_factory=WebsiteVisaPageSwitcher)
+
+
 class WebsiteCms(BaseModel):
     general: WebsiteGeneral
     website: WebsiteSetting = Field(default_factory=WebsiteSetting)
@@ -820,6 +1422,7 @@ class WebsiteCms(BaseModel):
     seoMore: WebsiteSeoMore = Field(default_factory=WebsiteSeoMore)
     servicePages: WebsiteServicePages = Field(default_factory=WebsiteServicePages)
     about: WebsiteAbout = Field(default_factory=WebsiteAbout)
+    aboutPage: WebsiteAboutPage = Field(default_factory=WebsiteAboutPage)
     banners: WebsiteBanners = Field(default_factory=WebsiteBanners)
     deals: WebsiteDeals = Field(default_factory=WebsiteDeals)
     visa: WebsiteVisa = Field(default_factory=WebsiteVisa)
@@ -834,4 +1437,8 @@ class WebsiteCms(BaseModel):
     airlines: WebsiteAirlines = Field(default_factory=WebsiteAirlines)
     busRoutes: WebsiteBusRoutes = Field(default_factory=WebsiteBusRoutes)
     social: WebsiteSocial = Field(default_factory=WebsiteSocial)
+    homepage: WebsiteHomepage = Field(default_factory=WebsiteHomepage)
+    packagesPage: WebsitePackagesPage = Field(default_factory=WebsitePackagesPage)
+    offersPage: WebsiteOffersPage = Field(default_factory=WebsiteOffersPage)
+    visaPage: WebsiteVisaPage = Field(default_factory=WebsiteVisaPage)
     updatedAt: str = ""

@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import {
   ArrowRight,
   BedDouble,
@@ -17,12 +20,14 @@ import {
 import { Section } from "@/components/layout/section";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/home/section-heading";
+import { getAboutPageContent } from "@/lib/api/website";
 import { HELPLINE_DISPLAY, SUPPORT_EMAIL, mailLink, telLink, whatsappLink } from "@/lib/contact";
+import type { WebsiteAboutPage } from "@/types";
 
 // Every line on this page is taken from copy already used elsewhere on the site (booking sheet, CMS
 // "Home About" text, contact page). Do not add figures, years or names unless they are real and confirmed.
 
-const WHAT_WE_DO: { icon: LucideIcon; title: string; body: string; href: string; cta: string }[] = [
+const DEFAULT_WHAT_WE_DO: { icon: LucideIcon; title: string; body: string; href: string; cta: string }[] = [
   {
     icon: Palmtree,
     title: "Holiday packages",
@@ -46,7 +51,7 @@ const WHAT_WE_DO: { icon: LucideIcon; title: string; body: string; href: string;
   },
 ];
 
-const STEPS: { icon: LucideIcon; title: string; body: string }[] = [
+const DEFAULT_STEPS: { icon: LucideIcon; title: string; body: string }[] = [
   {
     icon: ClipboardList,
     title: "Tell us your plan",
@@ -69,7 +74,7 @@ const STEPS: { icon: LucideIcon; title: string; body: string }[] = [
   },
 ];
 
-const VALUES: { icon: LucideIcon; title: string; body: string }[] = [
+const DEFAULT_VALUES: { icon: LucideIcon; title: string; body: string }[] = [
   {
     icon: ShieldCheck,
     title: "Nothing charged upfront",
@@ -87,7 +92,7 @@ const VALUES: { icon: LucideIcon; title: string; body: string }[] = [
   },
 ];
 
-const CHANNELS: { icon: LucideIcon; title: string; body: string; href: string; external?: boolean }[] = [
+const DEFAULT_CHANNELS: { icon: LucideIcon; title: string; body: string; href: string; external?: boolean }[] = [
   { icon: PhoneCall, title: "Call us", body: HELPLINE_DISPLAY, href: telLink() },
   {
     icon: MessageCircle,
@@ -103,6 +108,44 @@ const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2";
 
 export function AboutPageView() {
+  const [cms, setCms] = useState<WebsiteAboutPage | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    async function load() {
+      const data = await getAboutPageContent().catch(() => null);
+      if (!cancelled) setCms(data);
+    }
+    void load();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const whatWeDo = (cms?.whatWeDo.cards?.length ? cms.whatWeDo.cards : DEFAULT_WHAT_WE_DO).map((card, i) => ({
+    icon: DEFAULT_WHAT_WE_DO[i]?.icon ?? Palmtree,
+    title: card.title,
+    body: card.body,
+    href: "ctaHref" in card ? card.ctaHref : DEFAULT_WHAT_WE_DO[i]?.href || "/contact",
+    cta: "ctaLabel" in card ? card.ctaLabel : DEFAULT_WHAT_WE_DO[i]?.cta || "Learn more",
+  }));
+  const steps = (cms?.howItWorks.steps?.length ? cms.howItWorks.steps : DEFAULT_STEPS).map((step, i) => ({
+    icon: DEFAULT_STEPS[i]?.icon ?? ClipboardList,
+    title: step.title,
+    body: step.body,
+  }));
+  const values = (cms?.why.cards?.length ? cms.why.cards : DEFAULT_VALUES).map((card, i) => ({
+    icon: DEFAULT_VALUES[i]?.icon ?? ShieldCheck,
+    title: card.title,
+    body: card.body,
+  }));
+  const channels = (cms?.contact.channels?.length ? cms.contact.channels : DEFAULT_CHANNELS).map((channel, i) => ({
+    icon: DEFAULT_CHANNELS[i]?.icon ?? PhoneCall,
+    title: channel.title,
+    body: channel.body,
+    href: channel.href,
+    external: "external" in channel ? channel.external : DEFAULT_CHANNELS[i]?.external,
+  }));
+
   return (
     <div className="bg-canvas">
       {/* Hero */}
@@ -114,32 +157,34 @@ export function AboutPageView() {
         <div aria-hidden className="pointer-events-none absolute -bottom-32 left-1/3 -z-10 size-96 rounded-full bg-white/5" />
         <Section as="div" spacing="xl" className="py-14 sm:py-20">
           <p className="inline-flex w-fit rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide ring-1 ring-white/25">
-            About Tripime
+            {cms?.hero.badge || "About Tripime"}
           </p>
           <h1 id="about-title" className="mt-4 max-w-3xl text-3xl font-bold leading-tight sm:text-5xl">
-            Travel planned by real people
+            {cms?.hero.title || "Travel planned by real people"}
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
-            Tripime is a travel platform designed to make holiday planning simple, transparent and affordable. Tell us
-            where you want to go and a real travel expert takes it from there.
+            {cms?.hero.subtitle ||
+              "Tripime is a travel platform designed to make holiday planning simple, transparent and affordable. Tell us where you want to go and a real travel expert takes it from there."}
           </p>
-          <p className="mt-3 text-sm font-semibold text-white/90">Tripime — Book Smart. Travel Better.</p>
+          <p className="mt-3 text-sm font-semibold text-white/90">
+            {cms?.hero.tagline || "Tripime — Book Smart. Travel Better."}
+          </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Link
-              href="/packages"
+              href={cms?.hero.primaryCta.href || "/packages"}
               className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-white px-6 text-base font-semibold text-primary-800 transition hover:bg-primary-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary-800`}
             >
-              Explore packages
+              {cms?.hero.primaryCta.label || "Explore packages"}
               <ArrowRight className="size-4" aria-hidden />
             </Link>
             <a
-              href={whatsappLink("Hi Tripime, I'd like to plan a trip.")}
+              href={cms?.hero.secondaryCta.href || whatsappLink("Hi Tripime, I'd like to plan a trip.")}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/40 px-6 text-base font-semibold text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary-800"
             >
               <MessageCircle className="size-4" aria-hidden />
-              Talk to an expert
+              {cms?.hero.secondaryCta.label || "Talk to an expert"}
             </a>
           </div>
         </Section>
@@ -149,13 +194,16 @@ export function AboutPageView() {
       <Section id="what-we-do">
         <Reveal>
           <SectionHeading
-            eyebrow="What we do"
-            title="Help with the trip, from first idea to final plan"
-            subtitle="We focus on what we can do well today, and tell you plainly what is still on its way."
+            eyebrow={cms?.whatWeDo.eyebrow || "What we do"}
+            title={cms?.whatWeDo.title || "Help with the trip, from first idea to final plan"}
+            subtitle={
+              cms?.whatWeDo.subtitle ||
+              "We focus on what we can do well today, and tell you plainly what is still on its way."
+            }
           />
         </Reveal>
         <ul className="mt-8 grid gap-4 md:grid-cols-3">
-          {WHAT_WE_DO.map(({ icon: Icon, title, body, href, cta }, i) => (
+          {whatWeDo.map(({ icon: Icon, title, body, href, cta }, i) => (
             <li key={title}>
               <Reveal delayMs={i * 60} className="h-full">
                 <article className="flex h-full flex-col rounded-2xl border border-neutral-200 bg-white p-5 shadow-xs transition duration-300 hover:-translate-y-0.5 hover:border-primary-200 hover:shadow-medium sm:p-6">
@@ -183,13 +231,16 @@ export function AboutPageView() {
         <Section id="how-it-works">
           <Reveal>
             <SectionHeading
-              eyebrow="How it works"
-              title="Four simple steps, no surprises"
-              subtitle="Your trip is not confirmed until you approve the quote. Here is what happens next."
+              eyebrow={cms?.howItWorks.eyebrow || "How it works"}
+              title={cms?.howItWorks.title || "Four simple steps, no surprises"}
+              subtitle={
+                cms?.howItWorks.subtitle ||
+                "Your trip is not confirmed until you approve the quote. Here is what happens next."
+              }
             />
           </Reveal>
           <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-            {STEPS.map(({ icon: Icon, title, body }, i) => (
+            {steps.map(({ icon: Icon, title, body }, i) => (
               <li key={title}>
                 <Reveal delayMs={i * 70} className="h-full">
                   <div className="relative h-full rounded-2xl bg-canvas p-5 ring-1 ring-neutral-200">
@@ -218,12 +269,12 @@ export function AboutPageView() {
         <Reveal>
           <SectionHeading
             align="center"
-            eyebrow="Why plan with Tripime"
-            title="What you can count on"
+            eyebrow={cms?.why.eyebrow || "Why plan with Tripime"}
+            title={cms?.why.title || "What you can count on"}
           />
         </Reveal>
         <ul className="mt-8 grid gap-4 md:grid-cols-3">
-          {VALUES.map(({ icon: Icon, title, body }, i) => (
+          {values.map(({ icon: Icon, title, body }, i) => (
             <li key={title}>
               <Reveal delayMs={i * 60} className="h-full">
                 <div className="h-full rounded-2xl border border-neutral-200 bg-white p-5 text-center shadow-xs sm:p-6">
@@ -245,13 +296,14 @@ export function AboutPageView() {
           <Reveal>
             <div className="overflow-hidden rounded-3xl bg-linear-to-br from-primary-900 via-primary-800 to-primary-700 p-6 text-white shadow-soft sm:p-10">
               <h2 id="about-contact-title" className="text-2xl font-bold sm:text-3xl">
-                Ready to plan your trip?
+                {cms?.contact.title || "Ready to plan your trip?"}
               </h2>
               <p className="mt-2 max-w-xl text-sm text-white/90 sm:text-base">
-                Share your trip idea and a Tripime expert will get back to you on call or WhatsApp.
+                {cms?.contact.subtitle ||
+                  "Share your trip idea and a Tripime expert will get back to you on call or WhatsApp."}
               </p>
               <ul className="mt-6 grid gap-3 sm:grid-cols-3">
-                {CHANNELS.map(({ icon: Icon, title, body, href, external }) => (
+                {channels.map(({ icon: Icon, title, body, href, external }) => (
                   <li key={title}>
                     <a
                       href={href}
@@ -271,10 +323,10 @@ export function AboutPageView() {
                 ))}
               </ul>
               <Link
-                href="/contact"
+                href={cms?.contact.footerCta.href || "/contact"}
                 className={`mt-6 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-white underline underline-offset-4 hover:text-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white`}
               >
-                Or send us a message
+                {cms?.contact.footerCta.label || "Or send us a message"}
                 <ArrowRight className="size-4" aria-hidden />
               </Link>
             </div>

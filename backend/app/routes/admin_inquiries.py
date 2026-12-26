@@ -2,9 +2,8 @@
 
 from typing import Literal
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, Request
 
-from app import config
 from app.models.inquiry import (
     Inquiry,
     InquiryDetail,
@@ -17,15 +16,16 @@ from app.models.inquiry import (
     InquiryUpdate,
     TeamMembers,
 )
-from app.services.admin_auth import require_admin
+from app.services.admin_auth import admin_claims, require_admin
 from app.services.inquiry_service import get_inquiry_service
 
 router = APIRouter(dependencies=[Depends(require_admin)])
 
 
-def _admin_name() -> str:
-    # There is a single admin login; its username is the identity recorded in the audit trail.
-    return config.ADMIN_USERNAME or "admin"
+def _admin_name(request: Request) -> str:
+    claims = admin_claims(request)
+    username = str(claims.get("username") or "").strip()
+    return username or "admin"
 
 
 @router.get("", response_model=InquiryPage)
@@ -66,10 +66,10 @@ def inquiry_detail(inquiry_id: str) -> InquiryDetail:
 
 
 @router.patch("/{inquiry_id}", response_model=Inquiry)
-def update_inquiry(inquiry_id: str, payload: InquiryUpdate) -> Inquiry:
-    return get_inquiry_service().update(inquiry_id, payload, _admin_name())
+def update_inquiry(inquiry_id: str, payload: InquiryUpdate, request: Request) -> Inquiry:
+    return get_inquiry_service().update(inquiry_id, payload, _admin_name(request))
 
 
 @router.post("/{inquiry_id}/notes", response_model=Inquiry, status_code=201)
-def add_inquiry_note(inquiry_id: str, payload: InquiryNoteCreate) -> Inquiry:
-    return get_inquiry_service().add_note(inquiry_id, payload.note, _admin_name())
+def add_inquiry_note(inquiry_id: str, payload: InquiryNoteCreate, request: Request) -> Inquiry:
+    return get_inquiry_service().add_note(inquiry_id, payload.note, _admin_name(request))

@@ -4,24 +4,27 @@ import Image from "next/image";
 import { useState } from "react";
 import { formatINR } from "@/lib/visa/visa-flow";
 import { type VisaProduct } from "@/lib/visa/visa-data";
+import type { WebsiteVisaPageGrid } from "@/types";
 
 export function VisaPopularGrid({
   items,
+  labels,
 }: {
   items: VisaProduct[];
+  labels?: WebsiteVisaPageGrid;
 }) {
   return (
-    <section id="destinations" className="bg-white pb-28 pt-5 sm:pt-6">
+    <section id={labels?.sectionId || "destinations"} className="bg-white pb-28 pt-5 sm:pt-6">
       <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-7 lg:px-10">
         <div className="grid gap-x-3 gap-y-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
-          {items.map((item) => <VisaGridCard key={item.id} item={item} />)}
+          {items.map((item) => <VisaGridCard key={item.id} item={item} labels={labels} />)}
         </div>
       </div>
     </section>
   );
 }
 
-function VisaGridCard({ item }: { item: VisaProduct }) {
+function VisaGridCard({ item, labels }: { item: VisaProduct; labels?: WebsiteVisaPageGrid }) {
   const [imageSrc, setImageSrc] = useState(item.image);
   const fallback =
     "https://images.pexels.com/photos/3155666/pexels-photo-3155666.jpeg?auto=compress&cs=tinysrgb&w=900";
@@ -49,9 +52,9 @@ function VisaGridCard({ item }: { item: VisaProduct }) {
             </p>
             <div className="my-2 h-px bg-white/20" />
             <div className="grid grid-cols-3 gap-1 text-center text-[9px] uppercase tracking-wide text-white/70">
-              <span>Type</span>
-              <span>Valid</span>
-              <span>Fees</span>
+              <span>{labels?.typeHeader || "Type"}</span>
+              <span>{labels?.validHeader || "Valid"}</span>
+              <span>{labels?.feesHeader || "Fees"}</span>
             </div>
             <div className="mt-0.5 grid grid-cols-3 gap-1 text-center text-[11px] font-semibold uppercase text-white">
               <span>{item.typeLabel}</span>
@@ -66,7 +69,7 @@ function VisaGridCard({ item }: { item: VisaProduct }) {
           item.footerNote
         ) : (
           <>
-            <span className="text-ink-muted">Visa by </span>
+            <span className="text-ink-muted">{labels?.visaByPrefix || "Visa by"} </span>
             <span className="font-semibold text-ink">{item.visaByText.replace("Visa by ", "")}</span>
           </>
         )}

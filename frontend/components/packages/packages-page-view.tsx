@@ -19,6 +19,7 @@ import { PackagesPromoBanner } from "@/components/packages/packages-promo-banner
 import { PackagesCta } from "@/components/packages/packages-cta";
 import { InfluencerTrips } from "@/components/packages/influencer-trips";
 import { useOffers } from "@/lib/offers/use-offers";
+import { getPackagesPageContent } from "@/lib/api/website";
 import { whatsappLink } from "@/lib/contact";
 import {
   buildExpertMessage,
@@ -29,7 +30,7 @@ import {
 } from "@/lib/packages/search-options";
 // import { LeadEnquiryForm } from "@/components/enquiries/lead-enquiry-form";
 // import { Card } from "@/components/ui/card";
-import type { PackageTheme, TravelPackage } from "@/types";
+import type { PackageTheme, TravelPackage, WebsitePackagesPage } from "@/types";
 
 const DOMESTIC_PATTERN =
   /goa|kerala|rajasthan|varanasi|himachal|kashmir|spiti|gokarna|bundi|india/i;
@@ -63,6 +64,7 @@ export function PackagesPageView() {
   const searchParams = useSearchParams();
   const [packages, setPackages] = useState<TravelPackage[]>([]);
   const [themes, setThemes] = useState<PackageTheme[]>([]);
+  const [packagesPageCms, setPackagesPageCms] = useState<WebsitePackagesPage | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [query, setQuery] = useState("");
@@ -77,13 +79,15 @@ export function PackagesPageView() {
       setLoading(true);
       setError("");
       try {
-        const [data, themeList] = await Promise.all([
+        const [data, themeList, pageCms] = await Promise.all([
           listPackages(),
           listPackageThemes(),
+          getPackagesPageContent().catch(() => null),
         ]);
         if (!cancelled) {
           setPackages(data);
           setThemes(themeList);
+          setPackagesPageCms(pageCms);
         }
       } catch (err) {
         if (!cancelled) setError(getErrorMessage(err));
@@ -210,13 +214,17 @@ export function PackagesPageView() {
 
   return (
     <div className="bg-canvas">
-      <PackagesHero onSearch={handleSearch} />
+      <PackagesHero onSearch={handleSearch} hero={packagesPageCms?.hero} tabs={packagesPageCms?.heroTabs} />
 
-      <PackagesDiscoveryRows packages={packages} onExplore={handleExploreState} />
+      <PackagesDiscoveryRows
+        packages={packages}
+        onExplore={handleExploreState}
+        rowsContent={packagesPageCms?.rows}
+      />
 
-      <PackagesOffersShowcase offers={offers ?? []} />
+      <PackagesOffersShowcase offers={offers ?? []} content={packagesPageCms?.offers} />
 
-      <PackagesPromoBanner onExploreState={handleExploreState} />
+      <PackagesPromoBanner onExploreState={handleExploreState} heading={packagesPageCms?.tourism} />
 
       <Container className="pb-1">
         {search && (
@@ -268,7 +276,11 @@ export function PackagesPageView() {
         />
 
         {!loading && !error && packages.length > 0 && filter === "all" && !query.trim() && (
-          <PackagesFeatured packages={packages} themeNames={themeNames} />
+          <PackagesFeatured
+            packages={packages}
+            themeNames={themeNames}
+            heading={packagesPageCms?.featured}
+          />
         )}
 
         <PackagesGrid
@@ -280,6 +292,7 @@ export function PackagesPageView() {
           onQueryChange={setQuery}
           onFilterChange={setFilter}
           themeNames={themeNames}
+          heading={packagesPageCms?.allPackages}
         />
 
         {!loading && !error && (
@@ -288,11 +301,11 @@ export function PackagesPageView() {
             onClick={handleExploreRajasthan}
             className="mt-2 text-sm font-semibold text-primary-700 transition hover:text-primary-800"
           >
-            Explore Rajasthan journeys
+            {packagesPageCms?.exploreStateLabel || "Explore Rajasthan journeys"}
           </button>
         )}
 
-        <InfluencerTrips />
+        <InfluencerTrips heading={packagesPageCms?.groupTrips} />
 
         {/* Temporarily hidden: group trip / custom itinerary enquiry forms
         <section className="border-t border-neutral-200 py-8">
@@ -318,7 +331,7 @@ export function PackagesPageView() {
         */}
       </Container>
 
-      <PackagesCta />
+      <PackagesCta content={packagesPageCms?.finalCta} />
     </div>
   );
 }

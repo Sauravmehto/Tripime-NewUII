@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -30,6 +30,7 @@ import {
   Settings,
   Share2,
   Star,
+  ShieldCheck,
   Ticket,
   TrendingUp,
   Type,
@@ -41,6 +42,8 @@ import {
 import type { LucideIcon } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { adminLogout } from "@/lib/api/admin";
+import { getAdminUser } from "@/lib/admin-auth";
+import { permissionForAdminPath } from "@/lib/admin/permissions";
 import { cn } from "@/lib/cn";
 import { WEBSITE_SECTIONS } from "@/lib/admin/website-sections";
 import { AdminNavItem } from "./ui/admin-nav-item";
@@ -121,6 +124,15 @@ const MAIN_NAV: NavItem[] = [
   },
   { href: "/admin/customers", label: "Customers", icon: Building2 },
   { href: "/admin/flight-search", label: "Flight search", icon: Search },
+  {
+    href: "/admin/access",
+    label: "Access control",
+    icon: ShieldCheck,
+    children: [
+      { href: "/admin/access/users", label: "Add users", icon: Users, exact: true },
+      { href: "/admin/access/permissions", label: "Permissions", icon: ShieldCheck, exact: true },
+    ],
+  },
 ];
 
 function isActive(pathname: string, href: string, exact = false) {
@@ -140,16 +152,37 @@ function isActive(pathname: string, href: string, exact = false) {
 function NavList({
   pathname,
   collapsed,
+  isSuperAdmin,
+  permissions,
   onNavigate,
 }: {
   pathname: string;
   collapsed: boolean;
+  isSuperAdmin: boolean;
+  permissions: string[];
   onNavigate?: () => void;
 }) {
   const [openIds, setOpenIds] = useState<string[]>([]);
+  const permissionSet = useMemo(() => new Set(permissions), [permissions]);
+
+  const visibleNav = useMemo(() => {
+    const canSee = (href: string) => {
+      if (href.startsWith("/admin/access/")) return isSuperAdmin;
+      const key = permissionForAdminPath(href);
+      if (!key) return true;
+      return isSuperAdmin || permissionSet.has(key);
+    };
+
+    return MAIN_NAV.map((item) => {
+      if (!item.children) return canSee(item.href) ? item : null;
+      const children = item.children.filter((child) => canSee(child.href));
+      if (children.length > 0) return { ...item, children };
+      return canSee(item.href) ? { ...item, children: undefined } : null;
+    }).filter((item): item is NavItem => Boolean(item));
+  }, [isSuperAdmin, permissionSet]);
 
   useEffect(() => {
-    const activeParents = MAIN_NAV.filter(
+    const activeParents = visibleNav.filter(
       (item) => item.children && isActive(pathname, item.href),
     ).map((item) => item.href);
     if (activeParents.length === 0) return;
@@ -159,7 +192,7 @@ function NavList({
       activeParents.forEach((id) => next.add(id));
       return [...next];
     });
-  }, [pathname]);
+  }, [pathname, visibleNav]);
 
   function toggle(href: string) {
     setOpenIds((prev) => (prev.includes(href) ? prev.filter((id) => id !== href) : [...prev, href]));
@@ -167,7 +200,7 @@ function NavList({
 
   return (
     <nav className="flex-1 space-y-0.5 overflow-y-auto px-2 py-2">
-      {MAIN_NAV.map((item) => {
+      {visibleNav.map((item) => {
         const childActive = item.children?.some((child) =>
           isActive(pathname, child.href, child.exact),
         );
@@ -213,6 +246,9 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const user = getAdminUser();
+  const isSuperAdmin = user?.isSuperAdmin ?? false;
+  const permissions = user?.permissions ?? [];
 
   useEffect(() => {
     try {
@@ -279,7 +315,13 @@ export function AdminShell({ children }: { children: ReactNode }) {
           <X className="size-4" />
         </button>
       </div>
-      <NavList pathname={pathname} collapsed={navCollapsed} onNavigate={() => setMobileOpen(false)} />
+      <NavList
+        pathname={pathname}
+        collapsed={navCollapsed}
+        isSuperAdmin={isSuperAdmin}
+        permissions={permissions}
+        onNavigate={() => setMobileOpen(false)}
+      />
       <div className="border-t border-white/40 p-2">
         <button
           type="button"

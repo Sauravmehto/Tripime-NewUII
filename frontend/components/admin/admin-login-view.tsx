@@ -19,8 +19,8 @@ export function AdminLoginView() {
 
   useEffect(() => {
     purgeLegacyAdminToken();
-    void loadAdminSession().then((ok) => {
-      if (ok) router.replace("/admin/profile");
+    void loadAdminSession().then((session) => {
+      if (session.authenticated) router.replace("/admin/profile");
     });
   }, [router]);
 
@@ -30,6 +30,7 @@ export function AdminLoginView() {
     setSubmitting(true);
     try {
       await adminLogin(username.trim(), password);
+      await loadAdminSession();
       router.replace("/admin/profile");
     } catch (err) {
       setError(getErrorMessage(err));

@@ -343,6 +343,42 @@ export interface AdminLoginResponse {
   expiresAt: string;
 }
 
+export interface AdminSessionUser {
+  userId: string;
+  username: string;
+  displayName: string;
+  position: string;
+  active: boolean;
+  isSuperAdmin: boolean;
+  permissions: string[];
+}
+
+export interface AdminSessionResponse {
+  authenticated: boolean;
+  csrfToken: string | null;
+  expiresAt: string | null;
+  user: AdminSessionUser | null;
+}
+
+export interface AdminManagedUser {
+  userId: string;
+  username: string;
+  displayName: string;
+  position: string;
+  active: boolean;
+  isSuperAdmin: boolean;
+  permissions: string[];
+  createdAt: string;
+  updatedAt: string;
+  lastLoginAt: string | null;
+}
+
+export interface AdminPermissionDefinition {
+  key: string;
+  label: string;
+  group: string;
+}
+
 export interface AdminStats {
   totalBookings: number;
   confirmedBookings: number;
@@ -605,6 +641,74 @@ export interface WebsiteAbout {
   blocks: WebsiteAboutBlock[];
 }
 
+export interface WebsiteAboutPageCta {
+  label: string;
+  href: string;
+}
+
+export interface WebsiteAboutPageHero {
+  badge: string;
+  title: string;
+  subtitle: string;
+  tagline: string;
+  primaryCta: WebsiteAboutPageCta;
+  secondaryCta: WebsiteAboutPageCta;
+}
+
+export interface WebsiteAboutPageCard {
+  title: string;
+  body: string;
+  ctaLabel: string;
+  ctaHref: string;
+}
+
+export interface WebsiteAboutPageStep {
+  title: string;
+  body: string;
+}
+
+export interface WebsiteAboutPageChannel {
+  title: string;
+  body: string;
+  href: string;
+  external: boolean;
+}
+
+export interface WebsiteAboutPageWhatWeDo {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  cards: WebsiteAboutPageCard[];
+}
+
+export interface WebsiteAboutPageHowItWorks {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  steps: WebsiteAboutPageStep[];
+}
+
+export interface WebsiteAboutPageWhy {
+  eyebrow: string;
+  title: string;
+  cards: WebsiteAboutPageCard[];
+}
+
+export interface WebsiteAboutPageContact {
+  title: string;
+  subtitle: string;
+  channels: WebsiteAboutPageChannel[];
+  footerCta: WebsiteAboutPageCta;
+}
+
+export interface WebsiteAboutPage {
+  hero: WebsiteAboutPageHero;
+  whatWeDo: WebsiteAboutPageWhatWeDo;
+  howItWorks: WebsiteAboutPageHowItWorks;
+  why: WebsiteAboutPageWhy;
+  contact: WebsiteAboutPageContact;
+}
+
 export type PromoLinkType = "page" | "package" | "external";
 
 export interface WebsitePromoItem {
@@ -778,6 +882,198 @@ export interface WebsiteSocial {
   whatsapp: string;
 }
 
+export interface WebsiteHomepageSection {
+  id: string;
+  label: string;
+  heading: string;
+  subheading: string;
+  ctaLabel: string;
+  ctaLink: string;
+  imageUrl: string;
+}
+
+export interface WebsiteHomepage {
+  sections: WebsiteHomepageSection[];
+}
+
+export interface WebsitePackagesHero {
+  titleLine1: string;
+  titleLine2: string;
+  subtitle: string;
+  imageUrl: string;
+}
+
+export interface WebsitePackagesHeroTab {
+  id: string;
+  label: string;
+}
+
+export interface WebsitePackagesRow {
+  id: string;
+  title: string;
+  subtitle: string;
+  ctaLabel: string;
+}
+
+export interface WebsitePackagesOffersSection {
+  title: string;
+  viewAllLabel: string;
+  emptyState: string;
+}
+
+export interface WebsitePackagesSectionHeading {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+}
+
+export interface WebsitePackagesFinalCta {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  callLabel: string;
+  whatsappLabel: string;
+  exploreLabel: string;
+}
+
+export interface WebsitePackagesPage {
+  hero: WebsitePackagesHero;
+  heroTabs: WebsitePackagesHeroTab[];
+  rows: WebsitePackagesRow[];
+  offers: WebsitePackagesOffersSection;
+  tourism: WebsitePackagesSectionHeading;
+  featured: WebsitePackagesSectionHeading;
+  allPackages: WebsitePackagesSectionHeading;
+  groupTrips: WebsitePackagesSectionHeading;
+  exploreStateLabel: string;
+  finalCta: WebsitePackagesFinalCta;
+}
+
+export interface WebsiteOfferCategoryLabels {
+  all: string;
+  holidays: string;
+  hotels: string;
+  flights: string;
+  bus: string;
+  bankOffers: string;
+  activities: string;
+}
+
+export interface WebsiteOffersHero {
+  badge: string;
+  title: string;
+  subtitle: string;
+  browseLabel: string;
+  whatsappLabel: string;
+  trustNote: string;
+  backdropImages: string[];
+}
+
+export interface WebsiteOffersHowStep {
+  stepLabel: string;
+  title: string;
+  body: string;
+}
+
+export interface WebsiteOffersHowSection {
+  title: string;
+  trustNote: string;
+  steps: WebsiteOffersHowStep[];
+}
+
+export interface WebsiteOffersFaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface WebsiteOffersFaqSection {
+  title: string;
+  items: WebsiteOffersFaqItem[];
+}
+
+export interface WebsiteOffersContactBand {
+  title: string;
+  subtitle: string;
+  whatsappLabel: string;
+  callLabel: string;
+  browsePackagesLabel: string;
+  backgroundImageUrl: string;
+}
+
+export interface WebsiteOffersList {
+  moreOffersTitle: string;
+  viewAllAsGridLabel: string;
+  viewAsSliderLabel: string;
+  emptyAllTitle: string;
+  emptyCategorySuffix: string;
+  emptyDescription: string;
+  viewAllButtonLabel: string;
+  listCountSuffix: string;
+}
+
+export interface WebsiteOffersPage {
+  hero: WebsiteOffersHero;
+  categoryLabels: WebsiteOfferCategoryLabels;
+  list: WebsiteOffersList;
+  how: WebsiteOffersHowSection;
+  faq: WebsiteOffersFaqSection;
+  contactBand: WebsiteOffersContactBand;
+}
+
+export interface WebsiteVisaPageHero {
+  titleLine1: string;
+  titleLine2: string;
+  subtitle: string;
+  imageUrl: string;
+}
+
+export interface WebsiteVisaPageFilters {
+  deliveryLabel: string;
+  typeLabel: string;
+  documentsLabel: string;
+  holidaysLabel: string;
+  deliveryAnyTime: string;
+  deliveryWithin7Days: string;
+  deliveryWithin30Days: string;
+  typeAll: string;
+  typeEVisa: string;
+  typeSticker: string;
+  typeDac: string;
+  typeEta: string;
+  documentsAny: string;
+  documentsPassportPhoto: string;
+  documentsExpertChecked: string;
+  holidaysAny: string;
+  holidaysDecember: string;
+  holidaysJanuary: string;
+}
+
+export interface WebsiteVisaPageGrid {
+  sectionId: string;
+  typeHeader: string;
+  validHeader: string;
+  feesHeader: string;
+  visaByPrefix: string;
+}
+
+export interface WebsiteVisaPageMap {
+  title: string;
+  subtitle: string;
+}
+
+export interface WebsiteVisaPageSwitcher {
+  gridAriaLabel: string;
+  mapAriaLabel: string;
+}
+
+export interface WebsiteVisaPage {
+  hero: WebsiteVisaPageHero;
+  filters: WebsiteVisaPageFilters;
+  grid: WebsiteVisaPageGrid;
+  map: WebsiteVisaPageMap;
+  switcher: WebsiteVisaPageSwitcher;
+}
+
 export interface WebsiteCms {
   general: WebsiteGeneral;
   website: WebsiteSetting;
@@ -785,6 +1081,7 @@ export interface WebsiteCms {
   seoMore: WebsiteSeoMore;
   servicePages: WebsiteServicePages;
   about: WebsiteAbout;
+  aboutPage: WebsiteAboutPage;
   banners: WebsiteBanners;
   deals: WebsiteDeals;
   visa: WebsiteVisa;
@@ -799,6 +1096,10 @@ export interface WebsiteCms {
   airlines: WebsiteAirlines;
   busRoutes: WebsiteBusRoutes;
   social: WebsiteSocial;
+  homepage: WebsiteHomepage;
+  packagesPage: WebsitePackagesPage;
+  offersPage: WebsiteOffersPage;
+  visaPage: WebsiteVisaPage;
   updatedAt: string;
 }
 

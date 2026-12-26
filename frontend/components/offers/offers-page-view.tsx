@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion, MotionConfig, useReducedMotion } from "motion/react";
 import { LayoutGrid, MessageCircle, RotateCw, Rows3 } from "lucide-react";
@@ -13,6 +13,7 @@ import { OffersCarousel } from "@/components/offers/offers-carousel";
 import { OffersFilterBar } from "@/components/offers/offers-filter-bar";
 import { OffersHero } from "@/components/offers/offers-hero";
 import { OffersContent } from "@/components/offers/offers-content";
+import { getOffersPageContent } from "@/lib/api/website";
 import {
   categoryLabel,
   filterOffersByCategory,
@@ -25,6 +26,7 @@ import {
 import { useOffers } from "@/lib/offers/use-offers";
 import { cn } from "@/lib/cn";
 import { whatsappLink } from "@/lib/contact";
+import type { WebsiteOfferCategoryLabels, WebsiteOffersPage } from "@/types";
 
 const LOAD_ERROR = "We couldn’t load offers right now. Please try again.";
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -46,20 +48,51 @@ function HelpLinks({ message }: { message: string }) {
   );
 }
 
-function EmptyState({ category, onShowAll }: { category: OfferCategory; onShowAll: () => void }) {
-  const label = categoryLabel(category).toLowerCase();
+function categoryTitle(category: OfferCategory, labels?: WebsiteOfferCategoryLabels): string {
+  if (!labels) return categoryLabel(category);
+  if (category === "all") return labels.all || "All Offers";
+  if (category === "holidays") return labels.holidays || "Holidays";
+  if (category === "hotels") return labels.hotels || "Hotels";
+  if (category === "flights") return labels.flights || "Flights";
+  if (category === "bus") return labels.bus || "Bus";
+  if (category === "bank-offers") return labels.bankOffers || "Bank Offers";
+  if (category === "activities") return labels.activities || "Activities";
+  return categoryLabel(category);
+}
+
+function EmptyState({
+  category,
+  onShowAll,
+  labels,
+  emptyTitle,
+  emptyCategorySuffix,
+  emptyDescription,
+  viewAllButtonLabel,
+}: {
+  category: OfferCategory;
+  onShowAll: () => void;
+  labels?: WebsiteOfferCategoryLabels;
+  emptyTitle?: string;
+  emptyCategorySuffix?: string;
+  emptyDescription?: string;
+  viewAllButtonLabel?: string;
+}) {
+  const label = categoryTitle(category, labels).toLowerCase();
   return (
     <div className="rounded-2xl border border-dashed border-neutral-300 bg-white px-5 py-10 text-center">
       <h2 className="text-h4 font-bold text-ink">
-        {category === "all" ? "No offers are live right now" : `No ${label}${label.endsWith("offers") ? "" : " offers"} right now`}
+        {category === "all"
+          ? emptyTitle || "No offers are live right now"
+          : `No ${label}${label.endsWith("offers") ? "" : " offers"} ${emptyCategorySuffix || "right now"}`}
       </h2>
       <p className="mx-auto mt-1 max-w-md text-sm text-ink-muted">
-        We add new offers regularly. Meanwhile, explore our holiday packages or ask an expert for the best current price.
+        {emptyDescription ||
+          "We add new offers regularly. Meanwhile, explore our holiday packages or ask an expert for the best current price."}
       </p>
       <div className="mt-5 flex flex-col justify-center gap-2 sm:flex-row sm:flex-wrap">
         {category !== "all" ? (
           <Button variant="outline" size="lg" className="h-11" onClick={onShowAll}>
-            View all offers
+            {viewAllButtonLabel || "View all offers"}
           </Button>
         ) : null}
         <HelpLinks message="Hi Tripime, which travel offers are live right now? I'd like the best current price." />
@@ -86,12 +119,22 @@ function LoadingList() {
   );
 }
 
-function ListHeading({ category, count }: { category: OfferCategory; count: number }) {
+function ListHeading({
+  category,
+  count,
+  labels,
+  countSuffix,
+}: {
+  category: OfferCategory;
+  count: number;
+  labels?: WebsiteOfferCategoryLabels;
+  countSuffix?: string;
+}) {
   return (
     <div>
-      <h2 className="text-xl font-bold text-ink sm:text-2xl">{categoryLabel(category)}</h2>
+      <h2 className="text-xl font-bold text-ink sm:text-2xl">{categoryTitle(category, labels)}</h2>
       <p className="mt-0.5 text-sm text-ink-muted">
-        {count} {count === 1 ? "offer" : "offers"} you can use or ask about today
+        {count} {count === 1 ? "offer" : "offers"} {countSuffix || "you can use or ask about today"}
       </p>
     </div>
   );
@@ -105,18 +148,28 @@ function bentoCell(count: number, index: number): string {
 }
 
 /** "More offers": the rest after the bento, as a slider or (on request) a grid. */
-function MoreOffers({ offers }: { offers: OfferItem[] }) {
+function MoreOffers({
+  offers,
+  title,
+  viewAsGridLabel,
+  viewAsSliderLabel,
+}: {
+  offers: OfferItem[];
+  title?: string;
+  viewAsGridLabel?: string;
+  viewAsSliderLabel?: string;
+}) {
   const [asGrid, setAsGrid] = useState(false);
   const header = (
     <div className="flex flex-wrap items-end gap-x-4 gap-y-1">
-      <h3 className="text-lg font-bold text-ink sm:text-xl">More offers</h3>
+      <h3 className="text-lg font-bold text-ink sm:text-xl">{title || "More offers"}</h3>
       <button
         type="button"
         onClick={() => setAsGrid((value) => !value)}
         className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-primary-700 transition hover:bg-primary-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
       >
         {asGrid ? <Rows3 className="size-4" aria-hidden /> : <LayoutGrid className="size-4" aria-hidden />}
-        {asGrid ? "View as slider" : "View all as grid"}
+        {asGrid ? viewAsSliderLabel || "View as slider" : viewAsGridLabel || "View all as grid"}
       </button>
     </div>
   );
@@ -142,13 +195,29 @@ function MoreOffers({ offers }: { offers: OfferItem[] }) {
  * Bento of up to three lead offers (first in admin order is the large one), then the rest in a slider.
  * Cards keep their identity across filter changes, so they glide to their new places.
  */
-function OfferList({ offers, category }: { offers: OfferItem[]; category: OfferCategory }) {
+function OfferList({
+  offers,
+  category,
+  labels,
+  countSuffix,
+  moreOffersTitle,
+  viewAllAsGridLabel,
+  viewAsSliderLabel,
+}: {
+  offers: OfferItem[];
+  category: OfferCategory;
+  labels?: WebsiteOfferCategoryLabels;
+  countSuffix?: string;
+  moreOffersTitle?: string;
+  viewAllAsGridLabel?: string;
+  viewAsSliderLabel?: string;
+}) {
   const reduceMotion = !!useReducedMotion();
   const lead = offers.slice(0, 3);
   const more = offers.slice(3);
   return (
     <div>
-      <ListHeading category={category} count={offers.length} />
+      <ListHeading category={category} count={offers.length} labels={labels} countSuffix={countSuffix} />
       <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {lead.map((offer, i) => (
@@ -171,7 +240,14 @@ function OfferList({ offers, category }: { offers: OfferItem[]; category: OfferC
           ))}
         </AnimatePresence>
       </div>
-      {more.length > 0 ? <MoreOffers offers={more} /> : null}
+      {more.length > 0 ? (
+        <MoreOffers
+          offers={more}
+          title={moreOffersTitle}
+          viewAsGridLabel={viewAllAsGridLabel}
+          viewAsSliderLabel={viewAsSliderLabel}
+        />
+      ) : null}
     </div>
   );
 }
@@ -182,8 +258,20 @@ export function OffersPageView() {
   const category = parseOfferCategory(searchParams.get("category"));
   const reduceMotion = !!useReducedMotion();
   const listRef = useRef<HTMLDivElement | null>(null);
+  const [pageCms, setPageCms] = useState<WebsiteOffersPage | null>(null);
 
   const { offers, error, retry } = useOffers(LOAD_ERROR);
+  useEffect(() => {
+    let cancelled = false;
+    async function loadPageCms() {
+      const data = await getOffersPageContent().catch(() => null);
+      if (!cancelled) setPageCms(data);
+    }
+    void loadPageCms();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const selectCategory = useCallback(
     (next: OfferCategory) => router.replace(offersHref(next), { scroll: false }),
@@ -209,8 +297,14 @@ export function OffersPageView() {
     // reducedMotion="user": for those visitors every motion element on this page skips transform and layout animation
     <MotionConfig reducedMotion="user">
     <div className="bg-canvas">
-      <OffersHero offers={offers} loading={loading} onBrowse={browse} />
-      <OffersFilterBar offers={offers} category={category} counts={counts} onSelect={selectCategory} />
+      <OffersHero offers={offers} loading={loading} onBrowse={browse} content={pageCms?.hero} />
+      <OffersFilterBar
+        offers={offers}
+        category={category}
+        counts={counts}
+        onSelect={selectCategory}
+        labels={pageCms?.categoryLabels}
+      />
 
       {/* scroll margin clears the site header plus the sticky filter bar */}
       <div ref={listRef} className="scroll-mt-28">
@@ -240,14 +334,32 @@ export function OffersPageView() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, ease: EASE }}
             >
-              <EmptyState category={category} onShowAll={() => selectCategory("all")} />
+              <EmptyState
+                category={category}
+                onShowAll={() => selectCategory("all")}
+                labels={pageCms?.categoryLabels}
+                emptyTitle={pageCms?.list.emptyAllTitle}
+                emptyCategorySuffix={pageCms?.list.emptyCategorySuffix}
+                emptyDescription={pageCms?.list.emptyDescription}
+                viewAllButtonLabel={pageCms?.list.viewAllButtonLabel}
+              />
             </motion.div>
           ) : null}
-          {offers && filtered.length > 0 ? <OfferList offers={filtered} category={category} /> : null}
+          {offers && filtered.length > 0 ? (
+            <OfferList
+              offers={filtered}
+              category={category}
+              labels={pageCms?.categoryLabels}
+              countSuffix={pageCms?.list.listCountSuffix}
+              moreOffersTitle={pageCms?.list.moreOffersTitle}
+              viewAllAsGridLabel={pageCms?.list.viewAllAsGridLabel}
+              viewAsSliderLabel={pageCms?.list.viewAsSliderLabel}
+            />
+          ) : null}
         </Container>
       </div>
 
-      <OffersContent />
+      <OffersContent how={pageCms?.how} faq={pageCms?.faq} contactBand={pageCms?.contactBand} />
     </div>
     </MotionConfig>
   );
