@@ -26,6 +26,7 @@ import type {
   WebsiteCms,
   WebsiteGeneral,
   WebsiteHomepage,
+  WebsiteHomepageSection,
   WebsiteOffersPage,
   WebsitePackagesPage,
   WebsitePackagesSectionHeading,
@@ -48,28 +49,6 @@ const INDIAN_STATES = [
   "Uttar Pradesh",
   "West Bengal",
 ];
-
-type AdminSectionId =
-  | "hero"
-  | "search"
-  | "trending"
-  | "promo"
-  | "domestic"
-  | "international"
-  | "spiritual"
-  | "destinations"
-  | "faq"
-  | "cta";
-
-interface HomepageSectionDraft {
-  id: AdminSectionId;
-  label: string;
-  heading: string;
-  subheading: string;
-  ctaLabel: string;
-  ctaLink: string;
-  imageUrl: string;
-}
 
 const DEFAULT_HOMEPAGE_DRAFT: WebsiteHomepage = {
   sections: [
@@ -607,8 +586,8 @@ export function AdminWebsiteGeneralView() {
   }
 
   function patchHomepageSection(
-    sectionId: AdminSectionId,
-    patch: Partial<Pick<HomepageSectionDraft, "heading" | "subheading" | "ctaLabel" | "ctaLink" | "imageUrl">>,
+    sectionId: WebsiteHomepageSection["id"],
+    patch: Partial<Pick<WebsiteHomepageSection, "heading" | "subheading" | "ctaLabel" | "ctaLink" | "imageUrl">>,
   ) {
     setHomepageDraft((prev) => ({
       sections: prev.sections.map((section) =>
