@@ -20,9 +20,16 @@ export const metadata: Metadata = {
     "Book curated holiday packages with Tripime — a premium travel platform with real experts on call.",
   metadataBase: new URL("https://tripime.com"),
   icons: {
-    icon: "/brand/tripime_logo.png",
-    shortcut: "/brand/tripime_logo.png",
-    apple: "/brand/tripime_logo.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      ...[32, 48, 192, 512].map((size) => ({
+        url: `/brand/favicon/favicon-${size}.png`,
+        sizes: `${size}x${size}`,
+        type: "image/png",
+      })),
+    ],
+    shortcut: "/favicon.ico",
+    apple: { url: "/brand/favicon/favicon-180.png", sizes: "180x180", type: "image/png" },
   },
 };
 
