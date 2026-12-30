@@ -23,7 +23,7 @@
 #    ADMIN_JWT_SECRET=...long-random (32+ chars)...
 #    CUSTOMER_JWT_SECRET=...a DIFFERENT long-random (32+ chars)...
 #    APP_ENV=production   (app refuses to start with default/weak/identical secrets;
-#                          ADMIN_PASSWORD must be 12+ chars)
+#                          ADMIN_PASSWORD must be 8+ chars)
 #    CORS_ORIGINS=https://YOUR-SITE.netlify.app
 #
 # 3) Netlify must set (frontend build):

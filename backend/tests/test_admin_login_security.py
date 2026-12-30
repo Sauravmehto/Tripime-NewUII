@@ -262,7 +262,7 @@ class SessionTests(Base):
         self.assertEqual(self.client.get("/api/admin/stats").status_code, 401)
         self.assertEqual(self.client.post(WRITE_URL).status_code, 401)
         s = self.client.get("/api/admin/session").json()
-        self.assertEqual(s, {"authenticated": False, "csrfToken": None, "expiresAt": None})
+        self.assertEqual(s, {"authenticated": False, "csrfToken": None, "expiresAt": None, "user": None})
 
     def test_logout_clears_session(self):
         self.login()

@@ -62,5 +62,5 @@ Record environment, commit SHA, date and tester for each section. Do not mark `P
 | `CORS_ORIGINS` | Must be the exact Netlify (or custom-domain) origin; default regex also allows any `*.netlify.app`. |
 | Cookie mode | `COOKIE_SAMESITE=none` + HTTPS if the browser calls Render directly from a different site; otherwise same-site custom domain. Decide with the real URLs. |
 | `TRUSTED_PROXY_HOPS` | Default 1 on Render. **Must be measured** on the real request path (browser → Render direct, or via a Netlify proxy). Not guessed. |
-| Staging secrets | `ADMIN_USERNAME`, `ADMIN_PASSWORD` (12+ chars), `ADMIN_JWT_SECRET` and `CUSTOMER_JWT_SECRET` (32+ chars, different), `APP_ENV=production` (or Render's `RENDER`). `render.yaml` generates the two JWT secrets; `ADMIN_PASSWORD`/`ADMIN_USERNAME`/`CORS_ORIGINS` are entered by hand. SMTP for real sign-in codes. Optional `REDIS_URL`. |
+| Staging secrets | `ADMIN_USERNAME`, `ADMIN_PASSWORD` (8+ chars), `ADMIN_JWT_SECRET` and `CUSTOMER_JWT_SECRET` (32+ chars, different), `APP_ENV=production` (or Render's `RENDER`). `render.yaml` generates the two JWT secrets; `ADMIN_PASSWORD`/`ADMIN_USERNAME`/`CORS_ORIGINS` are entered by hand. SMTP for real sign-in codes. Optional `REDIS_URL`. |
 | CSP mode | Stays **Report-Only** (`CSP_MODE` unset) until section 1 passes. |

@@ -159,7 +159,8 @@ def whatsapp_alerts_configured() -> bool:
 # --- Production startup validation -------------------------------------------------------
 
 MIN_SECRET_LENGTH = 32
-MIN_ADMIN_PASSWORD_LENGTH = 12
+# Same minimum as admin-created staff accounts (AdminCreateUserRequest).
+MIN_ADMIN_PASSWORD_LENGTH = 8
 _KNOWN_INSECURE = {
     "admin123",
     "change-this-password",

@@ -9,6 +9,7 @@ import jwt
 
 from app import config
 from app.services import admin_auth, customer_auth_service
+from app.services.admin_user_service import get_admin_user_service
 
 GOOD_PASSWORD = "Str0ng-unique-admin-password"
 ADMIN_KEY = "a" * 40
@@ -29,6 +30,14 @@ class ProductionConfigTests(unittest.TestCase):
 
     def test_short_admin_password_rejected(self):
         self.assertTrue(self.errors(admin_password="short"))
+        self.assertTrue(self.errors(admin_password="Abc@123"))
+
+    def test_eight_to_eleven_char_admin_password_accepted(self):
+        self.assertEqual(self.errors(admin_password="Abcd@123"), [])
+        self.assertEqual(self.errors(admin_password="Owner@1234"), [])
+
+    def test_example_admin_password_rejected(self):
+        self.assertTrue(self.errors(admin_password="change-this-password"))
 
     def test_default_and_short_secrets_rejected(self):
         self.assertTrue(self.errors(admin_secret="dev-only-insecure-secret-change-me"))
@@ -74,7 +83,7 @@ class SecretSeparationTests(unittest.TestCase):
             self.addCleanup(p.stop)
 
     def test_admin_token_cannot_be_verified_with_customer_secret(self):
-        token, _, _ = admin_auth.create_admin_token()
+        token, _, _ = admin_auth.create_admin_token(get_admin_user_service().super_admin_principal())
         with self.assertRaises(jwt.InvalidTokenError):
             jwt.decode(token, CUSTOMER_KEY, algorithms=["HS256"])
         self.assertEqual(jwt.decode(token, ADMIN_KEY, algorithms=["HS256"])["sub"], "admin")

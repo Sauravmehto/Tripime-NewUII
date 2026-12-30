@@ -47,7 +47,7 @@ npm run dev
 | `ADMIN_PASSWORD` | strong password |
 | `ADMIN_JWT_SECRET` | random, 32+ chars (or Generate) |
 | `CUSTOMER_JWT_SECRET` | random, 32+ chars, **different** from the admin secret |
-| `APP_ENV` | `production` (startup fails on default/weak secrets or `ADMIN_PASSWORD` under 12 chars) |
+| `APP_ENV` | `production` (startup fails on default/weak secrets or `ADMIN_PASSWORD` under 8 chars) |
 | `CORS_ORIGINS` | `https://YOUR-SITE.netlify.app` |
 
 After deploy, note the URL (e.g. `https://tripime-new.onrender.com`).
