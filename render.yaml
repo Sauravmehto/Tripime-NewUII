@@ -26,7 +26,8 @@ services:
         value: "12"
       - key: CORS_ORIGINS
         sync: false
-        # Set to your Netlify site, e.g. https://tripimee.netlify.app
+        # Set to the live site, e.g. https://tripime.com,https://www.tripime.com
+        # The API also allows those two origins even if this value is missing.
       # --- Persistence: NOT enabled (both options need a paid plan). See docs/PERSISTENCE.md ---
       # Until one is configured, admin edits and customer records are lost on every restart/redeploy.
       # Option A - persistent disk (single instance): add a disk below and the DATA_DIR variable.

@@ -49,11 +49,27 @@ SMTP_USE_TLS = _get_bool("SMTP_USE_TLS", True)
 
 # CORS — comma-separated production frontend origins (e.g. Netlify URL)
 # Example: https://tripime.netlify.app,https://my-custom-domain.com
-CORS_ORIGINS = [
-    origin.strip()
-    for origin in os.getenv("CORS_ORIGINS", "").split(",")
-    if origin.strip()
-]
+# The live site is always allowed, even if Render's CORS_ORIGINS still lists only a Netlify URL.
+_SITE_CORS_ORIGINS = (
+    "https://tripime.com",
+    "https://www.tripime.com",
+)
+
+
+def _cors_origins() -> list[str]:
+    configured = [
+        origin.strip().rstrip("/")
+        for origin in os.getenv("CORS_ORIGINS", "").split(",")
+        if origin.strip()
+    ]
+    merged: list[str] = []
+    for origin in (*_SITE_CORS_ORIGINS, *configured):
+        if origin not in merged:
+            merged.append(origin)
+    return merged
+
+
+CORS_ORIGINS = _cors_origins()
 
 # Localhost + Netlify preview/production default hosts
 CORS_ORIGIN_REGEX = os.getenv(
