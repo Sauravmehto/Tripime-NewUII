@@ -247,6 +247,7 @@ const DEFAULT_OFFERS_PAGE_DRAFT: WebsiteOffersPage = {
     hotels: "Hotels",
     flights: "Flights",
     bus: "Bus",
+    group: "Group Travel",
     bankOffers: "Bank Offers",
     activities: "Activities",
   },
@@ -303,7 +304,7 @@ const DEFAULT_OFFERS_PAGE_DRAFT: WebsiteOffersPage = {
       {
         question: "What happens when an offer expires?",
         answer:
-          "Offers are shown only while they are valid, and the end date is on the card. If one has just ended, ask an expert whether a similar deal is available.",
+          "Expired offers are marked as ended and can no longer be used. The end date is on the card. If one has just ended, ask an expert whether a similar deal is available.",
       },
       {
         question: "How do bank offers work?",
@@ -1515,6 +1516,7 @@ export function AdminWebsiteGeneralView() {
                     ["hotels", "Hotels"],
                     ["flights", "Flights"],
                     ["bus", "Bus"],
+                    ["group", "Group Travel"],
                     ["bankOffers", "Bank offers"],
                     ["activities", "Activities"],
                   ] as const

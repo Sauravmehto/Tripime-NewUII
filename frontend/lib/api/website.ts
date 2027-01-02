@@ -18,9 +18,9 @@ export async function getPromoBanners(category?: string): Promise<PromoBanner[]>
 }
 
 /** Active deals/offers managed in Admin → Websites → Deals & Offers. */
-export async function getPromoDeals(category?: string): Promise<PromoBanner[]> {
+export async function getPromoDeals(category?: string, includeExpired = false): Promise<PromoBanner[]> {
   const { data } = await apiClient.get<PromoBanner[]>("/api/website/deals", {
-    params: category ? { category } : undefined,
+    params: { category: category || undefined, includeExpired: includeExpired || undefined },
   });
   return data;
 }

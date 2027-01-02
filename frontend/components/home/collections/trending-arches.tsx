@@ -2,8 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/layout/container";
 import { Reveal } from "@/components/motion/reveal";
+import { cn } from "@/lib/cn";
 import { TRENDING_ARCHES } from "@/lib/home/home-collections";
 import { ScrollRail } from "./scroll-rail";
+
+/** Border colours alternate light blue, light red, across the row. */
+function archBorder(index: number): string {
+  return index % 2 === 0 ? "border-primary-300 ring-primary-100" : "border-[#f4a8ad] ring-[#fdecec]";
+}
 
 /** "Top Trending Destinations": arch-framed photos with the name underneath. */
 export function TrendingArches() {
@@ -21,13 +27,18 @@ export function TrendingArches() {
 
         <Reveal className="mt-6 sm:mt-8" delayMs={80}>
           <ScrollRail label="Top trending destinations">
-            {TRENDING_ARCHES.map((dest) => (
+            {TRENDING_ARCHES.map((dest, index) => (
               <Link
                 key={dest.id}
                 href={dest.href}
                 className="group w-[40vw] shrink-0 snap-start sm:w-[28vw] md:w-[22vw] lg:w-[calc((100%-5*1rem)/6)]"
               >
-                <div className="relative aspect-[3/4] overflow-hidden rounded-t-full border-4 border-white bg-neutral-100 shadow-medium ring-1 ring-orange-100 transition duration-500 group-hover:-translate-y-1.5 group-hover:shadow-elevated">
+                <div
+                  className={cn(
+                    "relative aspect-[3/4] overflow-hidden rounded-t-full border-4 bg-neutral-100 shadow-medium ring-1 transition duration-500 group-hover:-translate-y-1.5 group-hover:shadow-elevated",
+                    archBorder(index),
+                  )}
+                >
                   <Image
                     src={dest.image}
                     alt={dest.alt}

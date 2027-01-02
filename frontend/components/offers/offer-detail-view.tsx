@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo } from "react";
 import { useParams } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Clock } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import { Card, Skeleton } from "@/components/ui/card";
@@ -11,6 +11,7 @@ import { CopyCode } from "@/components/ui/copy-code";
 import {
   BankMark,
   DiscountBadge,
+  ExpiredBadge,
   ExpiryBadge,
   OfferCta,
   OfferFacts,
@@ -25,9 +26,12 @@ const LOAD_ERROR = "We couldn’t load this offer right now. Please try again.";
 export function OfferDetailView() {
   const params = useParams<{ offerId: string }>();
   const offerId = params.offerId;
-  const { offers, error, retry } = useOffers(LOAD_ERROR);
+  const { offers, expired, error, retry } = useOffers(LOAD_ERROR, true);
 
-  const offer = useMemo(() => offers?.find((item) => item.id === offerId) ?? null, [offers, offerId]);
+  const offer = useMemo(
+    () => [...(offers ?? []), ...expired].find((item) => item.id === offerId) ?? null,
+    [offers, expired, offerId],
+  );
 
   if (error) {
     return (
@@ -83,11 +87,11 @@ export function OfferDetailView() {
       </Link>
 
       <article className="mt-1 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-soft">
-        <OfferImage offer={offer} className="aspect-[16/9] sm:aspect-[16/6]">
+        <OfferImage offer={offer} className={`aspect-[16/9] sm:aspect-[16/6] ${offer.expired ? "[&>img]:grayscale" : ""}`}>
           <div className="absolute inset-0 bg-linear-to-t from-ink/70 via-ink/20 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
             <div className="flex flex-wrap items-center gap-2">
-              <DiscountBadge text={offer.discountText} />
+              {offer.expired ? <ExpiredBadge /> : <DiscountBadge text={offer.discountText} />}
               <ExpiryBadge validUntil={offer.validUntil} />
             </div>
             <h1 className="mt-3 text-2xl font-bold text-white sm:text-3xl">{offer.title}</h1>
@@ -131,12 +135,26 @@ export function OfferDetailView() {
           </div>
 
           <aside className="h-fit space-y-3 rounded-xl border border-neutral-200 p-4">
-            {offer.couponCode ? (
-              <CopyCode code={offer.couponCode} />
+            {offer.expired ? (
+              <div role="status" className="flex gap-2 rounded-lg bg-danger-50 p-3 text-sm text-danger-700">
+                <Clock className="mt-0.5 size-4 shrink-0" aria-hidden />
+                <p>
+                  <span className="font-semibold">This offer has expired.</span> It can no longer be used.
+                </p>
+              </div>
+            ) : offer.couponCode ? (
+              <CopyCode code={offer.couponCode} prominent />
             ) : (
               <p className="text-sm text-ink-muted">No coupon code is needed for this offer.</p>
             )}
-            {offer.ctaHref ? (
+            {offer.expired ? (
+              <Link
+                href="/offers"
+                className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-primary-700 px-3 text-sm font-semibold text-white transition hover:bg-primary-800"
+              >
+                See current offers
+              </Link>
+            ) : offer.ctaHref ? (
               <OfferCta offer={offer} className="w-full flex-none" />
             ) : (
               <Link

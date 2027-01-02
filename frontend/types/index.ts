@@ -955,6 +955,7 @@ export interface WebsiteOfferCategoryLabels {
   hotels: string;
   flights: string;
   bus: string;
+  group: string;
   bankOffers: string;
   activities: string;
 }

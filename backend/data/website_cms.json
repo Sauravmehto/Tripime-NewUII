@@ -184,7 +184,7 @@
           "Clear pricing with expert support when you need it",
           "Easy enquiry flow for groups and custom itineraries"
         ],
-        "tagline": "Tripime \u2014 Book Smart. Travel Better."
+        "tagline": "Tripime — Book Smart. Travel Better."
       },
       {
         "id": "hotel",
@@ -220,7 +220,7 @@
       "badge": "About Tripime",
       "title": "Travel planned by real people",
       "subtitle": "Tripime is a travel platform designed to make holiday planning simple, transparent and affordable. Tell us where you want to go and a real travel expert takes it from there.",
-      "tagline": "Tripime \u2014 Book Smart. Travel Better.",
+      "tagline": "Tripime — Book Smart. Travel Better.",
       "primaryCta": {
         "label": "Explore packages",
         "href": "/packages"
@@ -523,7 +523,7 @@
         "imageUrl": "https://images.pexels.com/photos/457882/pexels-photo-457882.jpeg?auto=compress&cs=tinysrgb&w=1200",
         "linkUrl": "/flights",
         "linkType": "page",
-        "title": "Zero convenience fee \u2014 UPI",
+        "title": "Zero convenience fee — UPI",
         "subtitle": "",
         "description": "",
         "discountText": "",
@@ -558,23 +558,83 @@
         "active": false
       },
       {
-        "id": "deal_hotel_1",
-        "category": "hotel",
-        "imageUrl": "https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=1200",
-        "linkUrl": "/hotels",
+        "id": "deal_first_1499",
+        "category": "holiday",
+        "imageUrl": "/destinations/bali.jpg",
+        "linkUrl": "/packages",
         "linkType": "page",
-        "title": "Stay offers",
-        "subtitle": "",
-        "description": "",
-        "discountText": "",
-        "couponCode": "",
+        "title": "Welcome to Tripime",
+        "subtitle": "First Booking · First-time customers · T&C apply",
+        "description": "On your first booking with Tripime.",
+        "discountText": "₹1,499 OFF",
+        "couponCode": "FIRST1499",
         "validUntil": "",
-        "terms": "",
+        "terms": "First-time customers. T&C apply. A Tripime expert confirms eligibility before booking.",
         "minBookingValue": 0.0,
-        "ctaLabel": "",
+        "ctaLabel": "Explore Holidays",
         "bankName": "",
         "bankLogoUrl": "",
-        "sortOrder": 0,
+        "sortOrder": 1,
+        "active": true
+      },
+      {
+        "id": "deal_travel_2499",
+        "category": "holiday",
+        "imageUrl": "/destinations/thailand.jpg",
+        "linkUrl": "/packages",
+        "linkType": "page",
+        "title": "Explore More, Save More",
+        "subtitle": "Domestic & International · Selected travel packages · T&C apply",
+        "description": "Save on your next domestic or international holiday.",
+        "discountText": "UP TO ₹2,499 OFF",
+        "couponCode": "TRAVEL2499",
+        "validUntil": "",
+        "terms": "Selected travel packages. T&C apply. A Tripime expert confirms eligibility before booking.",
+        "minBookingValue": 0.0,
+        "ctaLabel": "Explore Holidays",
+        "bankName": "",
+        "bankLogoUrl": "",
+        "sortOrder": 2,
+        "active": true
+      },
+      {
+        "id": "deal_hotel_deal",
+        "category": "hotel",
+        "imageUrl": "/destinations/maldives.jpg",
+        "linkUrl": "/hotels",
+        "linkType": "page",
+        "title": "Stay More, Spend Less",
+        "subtitle": "Hotel Deals · Selected hotels · T&C apply",
+        "description": "Exclusive savings on selected hotel stays and holiday resorts.",
+        "discountText": "SPECIAL HOTEL OFFERS",
+        "couponCode": "HOTELDEAL",
+        "validUntil": "",
+        "terms": "Selected hotels. T&C apply. A Tripime expert confirms eligibility before booking.",
+        "minBookingValue": 0.0,
+        "ctaLabel": "Explore Hotels",
+        "bankName": "",
+        "bankLogoUrl": "",
+        "sortOrder": 3,
+        "active": true
+      },
+      {
+        "id": "deal_group_trip",
+        "category": "group",
+        "imageUrl": "/showcase/rajasthan.jpg",
+        "linkUrl": "/packages",
+        "linkType": "page",
+        "title": "Travel Together, Save Together",
+        "subtitle": "Group Travel · Group bookings · T&C apply",
+        "description": "Special group pricing on selected domestic and international trips.",
+        "discountText": "EXCLUSIVE GROUP DEALS",
+        "couponCode": "GROUPTRIP",
+        "validUntil": "",
+        "terms": "Group bookings. T&C apply. A Tripime expert confirms eligibility before booking.",
+        "minBookingValue": 0.0,
+        "ctaLabel": "Explore Holidays",
+        "bankName": "",
+        "bankLogoUrl": "",
+        "sortOrder": 4,
         "active": true
       },
       {
@@ -1007,7 +1067,7 @@
         "id": "faq",
         "label": "FAQ section",
         "heading": "Frequently asked questions",
-        "subheading": "Quick, honest answers \u2014 call us if you need more.",
+        "subheading": "Quick, honest answers — call us if you need more.",
         "ctaLabel": "Read policies",
         "ctaLink": "/privacy",
         "imageUrl": "/destinations/goa.jpg"
@@ -1016,7 +1076,7 @@
         "id": "cta",
         "label": "Final CTA",
         "heading": "Ready to plan your next trip?",
-        "subheading": "Tell us where you want to go \u2014 a travel expert will help on call or WhatsApp.",
+        "subheading": "Tell us where you want to go — a travel expert will help on call or WhatsApp.",
         "ctaLabel": "WhatsApp Tripime",
         "ctaLink": "https://wa.me/919899644177",
         "imageUrl": "/brand/tripime_logo.png"
@@ -1097,12 +1157,12 @@
     "featured": {
       "eyebrow": "Handpicked",
       "title": "Featured packages",
-      "subtitle": "Expert-curated trips \u2014 enquire for live dates and pricing."
+      "subtitle": "Expert-curated trips — enquire for live dates and pricing."
     },
     "allPackages": {
       "eyebrow": "Ready to enquire",
       "title": "All holiday packages",
-      "subtitle": "Indicative prices \u2014 your expert confirms the final cost for your dates."
+      "subtitle": "Indicative prices — your expert confirms the final cost for your dates."
     },
     "groupTrips": {
       "eyebrow": "Small-group departures",
@@ -1113,7 +1173,7 @@
     "finalCta": {
       "eyebrow": "Still deciding?",
       "title": "Talk it through with a Tripime expert",
-      "subtitle": "Share budget, dates, and who's travelling \u2014 get an itinerary you can react to. No obligation. Packages are enquiry-based so pricing fits your group.",
+      "subtitle": "Share budget, dates, and who's travelling — get an itinerary you can react to. No obligation. Packages are enquiry-based so pricing fits your group.",
       "callLabel": "+91 98996 44177",
       "whatsappLabel": "WhatsApp",
       "exploreLabel": "Explore packages"
@@ -1126,7 +1186,7 @@
       "subtitle": "Current deals on holidays, stays and more. See what's included, then book with a Tripime expert.",
       "browseLabel": "Browse offers",
       "whatsappLabel": "WhatsApp an expert",
-      "trustNote": "Nothing is charged online here \u00b7 Price confirmed by a travel expert",
+      "trustNote": "Nothing is charged online here · Price confirmed by a travel expert",
       "backdropImages": [
         "/destinations/maldives.jpg",
         "/destinations/bali.jpg",
@@ -1140,7 +1200,8 @@
       "flights": "Flights",
       "bus": "Bus",
       "bankOffers": "Bank Offers",
-      "activities": "Activities"
+      "activities": "Activities",
+      "group": "Group Travel"
     },
     "list": {
       "moreOffersTitle": "More offers",

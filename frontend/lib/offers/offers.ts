@@ -1,5 +1,7 @@
 import { getPromoDeals, type PromoBanner } from "@/lib/api/website";
 import { listPackages } from "@/lib/api/packages";
+import { FLIGHTS_ENABLED } from "@/lib/features";
+import type { WebsiteOfferCategoryLabels } from "@/types";
 
 export type OfferCategory =
   | "all"
@@ -7,6 +9,7 @@ export type OfferCategory =
   | "hotels"
   | "flights"
   | "bus"
+  | "group"
   | "bank-offers"
   | "activities";
 
@@ -23,6 +26,7 @@ export const OFFER_CATEGORIES: OfferCategoryMeta[] = [
   { id: "hotels", label: "Hotels" },
   { id: "flights", label: "Flights", hidden: true }, // flights are not offered yet
   { id: "bus", label: "Bus" },
+  { id: "group", label: "Group Travel" },
   { id: "bank-offers", label: "Bank Offers" },
   { id: "activities", label: "Activities" },
 ];
@@ -35,6 +39,8 @@ const URL_ALIASES: Record<string, OfferCategory> = {
   hotel: "hotels",
   flight: "flights",
   buses: "bus",
+  group: "group",
+  "group-travel": "group",
   bank: "bank-offers",
   activity: "activities",
 };
@@ -53,6 +59,17 @@ export function offersHref(category: OfferCategory): string {
 export function categoryLabel(category: OfferCategory): string {
   return OFFER_CATEGORIES.find((item) => item.id === category)?.label ?? "Offers";
 }
+
+/** The admin-set label for a category, falling back to the built-in one. */
+export function categoryTitle(category: OfferCategory, labels?: WebsiteOfferCategoryLabels): string {
+  const custom = category === "bank-offers" ? labels?.bankOffers : labels?.[category];
+  return custom || categoryLabel(category);
+}
+
+/** Always shown on the Offers page, in this order. */
+export const PRIMARY_OFFER_TABS: OfferCategory[] = ["all", "flights", "hotels", "bus", "holidays", "group"];
+/** Shown on the Offers page only while they have offers or are selected. */
+export const EXTRA_OFFER_TABS: OfferCategory[] = ["bank-offers", "activities"];
 
 /* ----------------------------- dates (strict ISO) ----------------------------- */
 
@@ -127,6 +144,10 @@ export interface OfferItem {
   priceFrom: number;
   priceNote: string;
   ctaLabel: string;
+  /** True when `ctaLabel` was set by an admin or comes from a package. */
+  hasCustomCta?: boolean;
+  /** Past its end date. Expired offers carry no coupon and no booking link. */
+  expired?: boolean;
   /** null when the offer has nowhere to go (or would link back to /offers itself). */
   ctaHref: string | null;
   ctaExternal: boolean;
@@ -148,6 +169,9 @@ function categoryFromRaw(raw: string): Exclude<OfferCategory, "all"> | null {
     case "bus":
     case "buses":
       return "bus";
+    case "group":
+    case "group-travel":
+      return "group";
     case "bank":
     case "bank-offers":
       return "bank-offers";
@@ -175,12 +199,13 @@ function resolveLink(
   return { href, external: false };
 }
 
-function normalizeDeal(item: PromoBanner): OfferItem | null {
+function normalizeDeal(item: PromoBanner, includeExpired: boolean): OfferItem | null {
   const category = categoryFromRaw(item.category);
   if (!category) return null;
   const validUntil = item.validUntil ?? "";
-  if (isExpired(validUntil)) return null;
-  const link = resolveLink(item.linkType, item.linkUrl);
+  const expired = isExpired(validUntil);
+  if (expired && !includeExpired) return null;
+  const link = expired ? { href: null, external: false } : resolveLink(item.linkType, item.linkUrl);
   return {
     id: item.id,
     source: "deals",
@@ -190,7 +215,7 @@ function normalizeDeal(item: PromoBanner): OfferItem | null {
     description: item.description?.trim() ?? "",
     imageUrl: item.imageUrl,
     discountText: item.discountText?.trim() ?? "",
-    couponCode: item.couponCode?.trim() ?? "",
+    couponCode: expired ? "" : (item.couponCode?.trim() ?? ""),
     validUntil,
     eventDate: "",
     terms: item.terms?.trim() ?? "",
@@ -198,6 +223,8 @@ function normalizeDeal(item: PromoBanner): OfferItem | null {
     priceFrom: 0,
     priceNote: "",
     ctaLabel: item.ctaLabel?.trim() || "View offer",
+    hasCustomCta: Boolean(item.ctaLabel?.trim()),
+    expired,
     ctaHref: link.href,
     ctaExternal: link.external,
     bankName: item.bankName?.trim() ?? "",
@@ -205,13 +232,14 @@ function normalizeDeal(item: PromoBanner): OfferItem | null {
   };
 }
 
-async function listPackageOffers(): Promise<OfferItem[]> {
+async function listPackageOffers(includeExpired: boolean): Promise<OfferItem[]> {
   const packages = await listPackages();
   const offers: OfferItem[] = [];
   for (const pkg of packages) {
     if (pkg.category !== "offer" && pkg.category !== "upcoming_event") continue;
     // A dated event that has already happened is not a live promotion.
-    if (pkg.eventDate && isExpired(pkg.eventDate)) continue;
+    const expired = Boolean(pkg.eventDate && isExpired(pkg.eventDate));
+    if (expired && !includeExpired) continue;
     offers.push({
       id: `pkg_offer_${pkg.id}`,
       source: "package",
@@ -229,7 +257,9 @@ async function listPackageOffers(): Promise<OfferItem[]> {
       priceFrom: pkg.price,
       priceNote: pkg.priceNote,
       ctaLabel: "View package",
-      ctaHref: `/packages/${pkg.id}`,
+      hasCustomCta: true,
+      expired,
+      ctaHref: expired ? null : `/packages/${pkg.id}`,
       ctaExternal: false,
       bankName: "",
       bankLogoUrl: "",
@@ -238,17 +268,75 @@ async function listPackageOffers(): Promise<OfferItem[]> {
   return offers;
 }
 
-/** Live offers: CMS deals (admin-managed) first, then packages flagged as offers/events. */
-export async function listOffers(): Promise<OfferItem[]> {
-  const [deals, packages] = await Promise.allSettled([getPromoDeals(), listPackageOffers()]);
+/**
+ * Live offers: CMS deals (admin-managed) first, then packages flagged as offers/events.
+ * With `includeExpired`, ended offers are returned too, flagged `expired`.
+ */
+export async function listOffers(includeExpired = false): Promise<OfferItem[]> {
+  const [deals, packages] = await Promise.allSettled([
+    getPromoDeals(undefined, includeExpired),
+    listPackageOffers(includeExpired),
+  ]);
   if (deals.status === "rejected" && packages.status === "rejected") throw deals.reason;
   const dealOffers =
     deals.status === "fulfilled"
-      ? deals.value.map(normalizeDeal).filter((offer): offer is OfferItem => offer !== null)
+      ? deals.value
+          .map((item) => normalizeDeal(item, includeExpired))
+          .filter((offer): offer is OfferItem => offer !== null)
       : [];
   return [...dealOffers, ...(packages.status === "fulfilled" ? packages.value : [])];
 }
 
 export function filterOffersByCategory(offers: OfferItem[], category: OfferCategory): OfferItem[] {
   return category === "all" ? offers : offers.filter((offer) => offer.category === category);
+}
+
+export function offerDetailsHref(offer: OfferItem): string {
+  return `/offers/${encodeURIComponent(offer.id)}`;
+}
+
+/** Offers for the ticket strip: coupon codes first, then discounts. Priced packages fill in when neither exists. */
+export function couponOffers(offers: OfferItem[]): OfferItem[] {
+  const live = offers.filter((offer) => !offer.expired);
+  const withCode = live.filter((offer) => offer.couponCode);
+  const withDiscount = live.filter((offer) => !offer.couponCode && offer.discountText);
+  const picked = [...withCode, ...withDiscount];
+  return picked.length > 0 ? picked : live.filter((offer) => offer.priceFrom > 0);
+}
+
+/** Up to `limit` banner offers. Package deals stay first so the Dubai banner is unchanged, then flights and savings. */
+export function featuredOffers(offers: OfferItem[], limit = 3): OfferItem[] {
+  const rank = (offer: OfferItem) =>
+    (offer.source === "package" ? 0 : 4) +
+    (offer.category === "flights" ? 0 : 3) +
+    (offer.discountText || offer.couponCode ? 0 : offer.priceFrom > 0 ? 1 : 2);
+  return offers
+    .filter((offer) => !offer.expired && offer.imageUrl && offer.category !== "bank-offers")
+    .sort((a, b) => rank(a) - rank(b))
+    .slice(0, limit);
+}
+
+const CATEGORY_ROUTES: Partial<Record<OfferItem["category"], { href: string; label: string }>> = {
+  flights: { href: "/flights", label: "Explore Flights" },
+  hotels: { href: "/hotels", label: "Explore Hotels" },
+  bus: { href: "/buses", label: "Explore Buses" },
+  holidays: { href: "/packages", label: "Explore Holidays" },
+  group: { href: "/packages", label: "Explore Holidays" },
+  activities: { href: "/activities", label: "Explore Activities" },
+};
+
+/** Where an offer's main button goes: its own link, else its category's booking page. */
+export function offerBookingAction(offer: OfferItem): { href: string; label: string; external: boolean } | null {
+  if (offer.expired) return null;
+  const route = CATEGORY_ROUTES[offer.category];
+  if (offer.ctaHref) {
+    const useRouteLabel = !offer.hasCustomCta && route && offer.ctaHref === route.href;
+    return { href: offer.ctaHref, label: useRouteLabel ? route.label : offer.ctaLabel, external: offer.ctaExternal };
+  }
+  return route ? { ...route, external: false } : null;
+}
+
+/** /flights redirects away while online flight booking is off, so callers offer an expert instead. */
+export function isFlightBookingClosed(href: string | null): boolean {
+  return !FLIGHTS_ENABLED && href?.split(/[?#]/)[0] === "/flights";
 }

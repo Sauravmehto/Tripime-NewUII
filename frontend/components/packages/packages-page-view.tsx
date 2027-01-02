@@ -21,9 +21,12 @@ import { InfluencerTrips } from "@/components/packages/influencer-trips";
 import { useOffers } from "@/lib/offers/use-offers";
 import { getPackagesPageContent } from "@/lib/api/website";
 import { whatsappLink } from "@/lib/contact";
+import { matchesPackageQuery } from "@/lib/packages/package-search";
 import {
   buildExpertMessage,
   buildSearchSummary,
+  DOMESTIC_PATTERN,
+  INTERNATIONAL_PATTERN,
   packageTrip,
   withinBudget,
   type HolidaySearch,
@@ -31,19 +34,6 @@ import {
 // import { LeadEnquiryForm } from "@/components/enquiries/lead-enquiry-form";
 // import { Card } from "@/components/ui/card";
 import type { PackageTheme, TravelPackage, WebsitePackagesPage } from "@/types";
-
-const DOMESTIC_PATTERN =
-  /goa|kerala|rajasthan|varanasi|himachal|kashmir|spiti|gokarna|bundi|india/i;
-const INTERNATIONAL_PATTERN =
-  /bali|mauritius|dubai|singapore|thailand|maldives|nepal|bhutan|sri lanka|fiji|barbados|indonesia|uae/i;
-
-function matchesQuery(pkg: TravelPackage, query: string): boolean {
-  const q = query.trim().toLowerCase();
-  if (!q) return true;
-  const haystack =
-    `${pkg.title} ${pkg.destination} ${pkg.tagline} ${pkg.highlights.join(" ")}`.toLowerCase();
-  return haystack.includes(q) || q.split(/\s+/).some((token) => haystack.includes(token));
-}
 
 function sortPackages(list: TravelPackage[], sort: SortOption): TravelPackage[] {
   const next = [...list];
@@ -196,7 +186,7 @@ export function PackagesPageView() {
           (filter === "domestic" || filter === "international"
             ? packageTrip(pkg) === filter
             : pkg.category === filter)) &&
-        matchesQuery(pkg, query),
+        matchesPackageQuery(pkg, query),
     );
     const sorted = sortPackages(matched, sort);
     if (!search || search.budgetId === "any" || sort !== "recommended") return sorted;

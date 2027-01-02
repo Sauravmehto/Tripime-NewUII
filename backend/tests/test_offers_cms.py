@@ -96,8 +96,8 @@ class DealsListValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "title"):
             WebsiteDeals.model_validate({"items": [item(title="  ")]})
 
-    def test_all_seven_offer_categories_accepted(self):
-        cats = ("holiday", "hotel", "flight", "bus", "bank", "activity", "popup")
+    def test_all_offer_categories_accepted(self):
+        cats = ("holiday", "hotel", "flight", "bus", "group", "bank", "activity", "popup")
         deals = WebsiteDeals.model_validate(
             {"items": [item(id=f"d{i}", category=c) for i, c in enumerate(cats)]}
         )
@@ -105,14 +105,24 @@ class DealsListValidationTests(unittest.TestCase):
 
 
 class NoInventedDataTests(unittest.TestCase):
-    def test_default_deals_carry_no_offer_claims(self):
+    def test_default_deals_match_the_published_offers(self):
+        published = {
+            "deal_first_1499": ("FIRST1499", "₹1,499 OFF"),
+            "deal_travel_2499": ("TRAVEL2499", "UP TO ₹2,499 OFF"),
+            "deal_hotel_deal": ("HOTELDEAL", "SPECIAL HOTEL OFFERS"),
+            "deal_group_trip": ("GROUPTRIP", "EXCLUSIVE GROUP DEALS"),
+        }
         for deal in default_deals():
             with self.subTest(deal=deal.id):
-                self.assertEqual(deal.couponCode, "")
-                self.assertEqual(deal.discountText, "")
                 self.assertEqual(deal.validUntil, "")
                 self.assertEqual(deal.minBookingValue, 0)
                 self.assertEqual(deal.bankName, "")
+                if deal.id in published:
+                    self.assertEqual((deal.couponCode, deal.discountText), published[deal.id])
+                    self.assertTrue(deal.active)
+                else:
+                    self.assertEqual(deal.couponCode, "")
+                    self.assertEqual(deal.discountText, "")
 
 
 class ExpiryTests(unittest.TestCase):
@@ -151,8 +161,13 @@ class CmsStoreTests(unittest.TestCase):
 
     def test_existing_records_still_load_and_are_unchanged(self):
         deals = self.service.get_cms().deals.items
-        self.assertGreaterEqual(len(deals), 4)
-        self.assertTrue(all(d.couponCode == "" and d.validUntil == "" for d in deals))
+        ids = [d.id for d in deals]
+        self.assertNotIn("deal_hotel_1", ids)
+        self.assertEqual(
+            [d.id for d in deals if d.active and d.category != "popup"],
+            ["deal_first_1499", "deal_travel_2499", "deal_hotel_deal", "deal_group_trip"],
+        )
+        self.assertTrue(all(d.validUntil == "" for d in deals))
 
     def test_partial_put_keeps_stored_fields(self):
         full = item(
@@ -211,6 +226,17 @@ class CmsStoreTests(unittest.TestCase):
         self.assertEqual([d["id"] for d in self.client.get("/api/website/deals?category=holiday").json()], ["live_a", "live_b"])
         self.assertEqual(self.client.get("/api/website/deals?category=bank").json(), [])
 
+    def test_public_deals_include_expired_only_on_request(self):
+        self.put([
+            item(id="old", title="Old", validUntil="2000-01-01", couponCode="OLD10", linkUrl="/packages"),
+            item(id="newer", title="Newer", validUntil="2001-01-01"),
+            item(id="live", title="Live", sortOrder=5),
+            item(id="off", title="Off", active=False, validUntil="2000-01-01"),
+        ])
+        deals = self.client.get("/api/website/deals?includeExpired=true").json()
+        self.assertEqual([d["id"] for d in deals], ["live", "newer", "old"])
+        self.assertEqual((deals[2]["couponCode"], deals[2]["linkUrl"]), ("", ""))
+
     def test_offer_expires_on_the_day_after_its_end_date(self):
         with mock.patch("app.models.website_cms.datetime") as fake:
             fake.now.return_value.date.return_value = date(2030, 6, 15)
@@ -220,7 +246,7 @@ class CmsStoreTests(unittest.TestCase):
 
     def _existing(self) -> list[dict]:
         return [d.model_dump() for d in self.service.get_cms().deals.items if d.id.startswith("deal_flight")
-                or d.id in {"deal_hotel_1", "deal_popup_1"}]
+                or d.id in {"deal_first_1499", "deal_travel_2499", "deal_hotel_deal", "deal_group_trip", "deal_popup_1"}]
 
 
 if __name__ == "__main__":

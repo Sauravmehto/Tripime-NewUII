@@ -28,7 +28,7 @@ const FAQS = [
   },
   {
     q: "What happens when an offer expires?",
-    a: "Offers are shown only while they are valid, and the end date is on the card. If one has just ended, ask an expert whether a similar deal is available.",
+    a: "Expired offers are marked as ended and can no longer be used. The end date is on the card. If one has just ended, ask an expert whether a similar deal is available.",
   },
   {
     q: "How do bank offers work?",

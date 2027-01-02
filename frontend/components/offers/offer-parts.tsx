@@ -1,11 +1,116 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useCallback, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
-import { ArrowUpRight, CalendarDays, Landmark, Tag } from "lucide-react";
+import {
+  ArrowUpRight,
+  Bus,
+  CalendarDays,
+  Hotel,
+  Landmark,
+  LayoutGrid,
+  Luggage,
+  Plane,
+  Tag,
+  Ticket,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
+import { ComingSoonDialog } from "@/components/ui/coming-soon-dialog";
 import { cn } from "@/lib/cn";
 import { formatINR } from "@/lib/format";
-import { categoryLabel, expiryBadge, formatIsoDate, type OfferItem } from "@/lib/offers/offers";
+import {
+  categoryLabel,
+  expiryBadge,
+  formatIsoDate,
+  isFlightBookingClosed,
+  type OfferCategory,
+  type OfferItem,
+} from "@/lib/offers/offers";
+
+export const OFFER_CATEGORY_ICONS: Record<OfferCategory, LucideIcon> = {
+  all: LayoutGrid,
+  holidays: Luggage,
+  hotels: Hotel,
+  flights: Plane,
+  bus: Bus,
+  group: Users,
+  "bank-offers": Landmark,
+  activities: Ticket,
+};
+
+/** The offer's date line: its end date, else its event date. Empty when it has neither. */
+export function offerDateText(offer: OfferItem): string {
+  if (offer.validUntil) {
+    return `${offer.expired ? "Expired on" : "Valid until"} ${formatIsoDate(offer.validUntil)}`;
+  }
+  if (offer.eventDate) return `${offer.expired ? "Ended on" : "Event date"} ${offer.eventDate}`;
+  return "";
+}
+
+export function ExpiredBadge({ className }: { className?: string }) {
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center rounded-md bg-neutral-800 px-2 py-1 text-[11px] font-bold uppercase tracking-wide text-white",
+        className,
+      )}
+    >
+      Expired
+    </span>
+  );
+}
+
+/** Link to a booking flow. While flight booking is off, /flights opens the coming-soon dialog. */
+export function BookingLink({
+  href,
+  external = false,
+  className,
+  children,
+  ...aria
+}: {
+  href: string;
+  external?: boolean;
+  className?: string;
+  children: ReactNode;
+  "aria-label"?: string;
+  title?: string;
+}) {
+  const [soon, setSoon] = useState(false);
+  const close = useCallback(() => setSoon(false), []);
+
+  if (external) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={className} {...aria}>
+        {children}
+      </a>
+    );
+  }
+  if (isFlightBookingClosed(href)) {
+    return (
+      <>
+        <button type="button" onClick={() => setSoon(true)} className={className} {...aria}>
+          {children}
+        </button>
+        {/* portalled so transformed or clipped cards can't trap the fixed dialog */}
+        {soon
+          ? createPortal(
+              <div className="relative z-[60] text-ink">
+                <ComingSoonDialog open onClose={close} product="Flight" />
+              </div>,
+              document.body,
+            )
+          : null}
+      </>
+    );
+  }
+  return (
+    <Link href={href} className={className} {...aria}>
+      {children}
+    </Link>
+  );
+}
 
 /** Offer photo, or a neutral brand panel when no image is set. Never substitutes a stock photo. */
 export function OfferImage({
@@ -80,8 +185,8 @@ export function CategoryTag({ offer, className }: { offer: OfferItem; className?
 /** Validity, event date, minimum booking amount and starting price. Renders nothing for empty fields. */
 export function OfferFacts({ offer, className }: { offer: OfferItem; className?: string }) {
   const rows: { icon: typeof Tag; text: string }[] = [];
-  if (offer.validUntil) rows.push({ icon: CalendarDays, text: `Valid till ${formatIsoDate(offer.validUntil)}` });
-  if (offer.eventDate) rows.push({ icon: CalendarDays, text: `Event date ${offer.eventDate}` });
+  const date = offerDateText(offer);
+  if (date) rows.push({ icon: CalendarDays, text: date });
   if (offer.minBookingValue > 0) rows.push({ icon: Tag, text: `Minimum booking ${formatINR(offer.minBookingValue)}` });
   if (rows.length === 0) return null;
   return (
@@ -145,13 +250,9 @@ export function OfferCta({ offer, className }: { offer: OfferItem; className?: s
       <ArrowUpRight className="size-4" aria-hidden />
     </>
   );
-  return offer.ctaExternal ? (
-    <a href={offer.ctaHref} target="_blank" rel="noopener noreferrer" className={cn(primaryBtn, className)}>
+  return (
+    <BookingLink href={offer.ctaHref} external={offer.ctaExternal} className={cn(primaryBtn, className)}>
       {content}
-    </a>
-  ) : (
-    <Link href={offer.ctaHref} className={cn(primaryBtn, className)}>
-      {content}
-    </Link>
+    </BookingLink>
   );
 }

@@ -184,6 +184,24 @@ h4 {
   display: none;
 }
 
+@keyframes tp-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: tp-marquee 28s linear infinite;
+}
+
+.group\/marquee:hover .animate-marquee,
+.group\/marquee:focus-within .animate-marquee {
+  animation-play-state: paused;
+}
+
 @keyframes tp-fade-up {
   from {
     opacity: 0;
@@ -418,6 +436,7 @@ h4 {
   .animate-orb-float-delayed,
   .animate-orb-pulse,
   .animate-aurora,
+  .animate-marquee,
   .tp-loader-orbit,
   .animate-overlay-in,
   .animate-sheet-up,

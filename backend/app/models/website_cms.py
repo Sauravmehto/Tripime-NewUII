@@ -413,7 +413,7 @@ PEXELS = "https://images.pexels.com/photos/{id}/pexels-photo-{id}.jpeg?auto=comp
 PromoLinkType = Literal["page", "package", "external"]
 
 # Categories an offer (Deals & Offers) may belong to. "popup" is the homepage popup slot, not an offer.
-DEAL_CATEGORIES = ("flight", "hotel", "bus", "holiday", "bank", "activity", "popup")
+DEAL_CATEGORIES = ("flight", "hotel", "bus", "holiday", "group", "bank", "activity", "popup")
 
 _COUPON_RE = re.compile(r"^[A-Z0-9][A-Z0-9_-]{2,29}$")
 _ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -611,11 +611,63 @@ def default_deals() -> list[WebsitePromoItem]:
             active=True,
         ),
         WebsitePromoItem(
-            id="deal_hotel_1",
+            id="deal_first_1499",
+            category="holiday",
+            title="Welcome to Tripime",
+            subtitle="First Booking · First-time customers · T&C apply",
+            description="On your first booking with Tripime.",
+            discountText="₹1,499 OFF",
+            couponCode="FIRST1499",
+            imageUrl="/destinations/bali.jpg",
+            linkUrl="/packages",
+            terms="First-time customers. T&C apply. A Tripime expert confirms eligibility before booking.",
+            ctaLabel="Explore Holidays",
+            sortOrder=1,
+            active=True,
+        ),
+        WebsitePromoItem(
+            id="deal_travel_2499",
+            category="holiday",
+            title="Explore More, Save More",
+            subtitle="Domestic & International · Selected travel packages · T&C apply",
+            description="Save on your next domestic or international holiday.",
+            discountText="UP TO ₹2,499 OFF",
+            couponCode="TRAVEL2499",
+            imageUrl="/destinations/thailand.jpg",
+            linkUrl="/packages",
+            terms="Selected travel packages. T&C apply. A Tripime expert confirms eligibility before booking.",
+            ctaLabel="Explore Holidays",
+            sortOrder=2,
+            active=True,
+        ),
+        WebsitePromoItem(
+            id="deal_hotel_deal",
             category="hotel",
-            title="Stay offers",
-            imageUrl=PEXELS.format(id=258154),
+            title="Stay More, Spend Less",
+            subtitle="Hotel Deals · Selected hotels · T&C apply",
+            description="Exclusive savings on selected hotel stays and holiday resorts.",
+            discountText="SPECIAL HOTEL OFFERS",
+            couponCode="HOTELDEAL",
+            imageUrl="/destinations/maldives.jpg",
             linkUrl="/hotels",
+            terms="Selected hotels. T&C apply. A Tripime expert confirms eligibility before booking.",
+            ctaLabel="Explore Hotels",
+            sortOrder=3,
+            active=True,
+        ),
+        WebsitePromoItem(
+            id="deal_group_trip",
+            category="group",
+            title="Travel Together, Save Together",
+            subtitle="Group Travel · Group bookings · T&C apply",
+            description="Special group pricing on selected domestic and international trips.",
+            discountText="EXCLUSIVE GROUP DEALS",
+            couponCode="GROUPTRIP",
+            imageUrl="/showcase/rajasthan.jpg",
+            linkUrl="/packages",
+            terms="Group bookings. T&C apply. A Tripime expert confirms eligibility before booking.",
+            ctaLabel="Explore Holidays",
+            sortOrder=4,
             active=True,
         ),
         WebsitePromoItem(
@@ -1220,6 +1272,7 @@ class WebsiteOfferCategoryLabels(BaseModel):
     hotels: str = Field("Hotels", max_length=80)
     flights: str = Field("Flights", max_length=80)
     bus: str = Field("Bus", max_length=80)
+    group: str = Field("Group Travel", max_length=80)
     bankOffers: str = Field("Bank Offers", max_length=80)
     activities: str = Field("Activities", max_length=80)
 
@@ -1299,7 +1352,7 @@ def default_offers_faq_items() -> list[WebsiteOffersFaqItem]:
         ),
         WebsiteOffersFaqItem(
             question="What happens when an offer expires?",
-            answer="Offers are shown only while they are valid, and the end date is on the card. If one has just ended, ask an expert whether a similar deal is available.",
+            answer="Expired offers are marked as ended and can no longer be used. The end date is on the card. If one has just ended, ask an expert whether a similar deal is available.",
         ),
         WebsiteOffersFaqItem(
             question="How do bank offers work?",

@@ -16,9 +16,9 @@ export interface HolidaySearch {
 }
 
 export const DOMESTIC_PATTERN =
-  /goa|kerala|rajasthan|varanasi|himachal|kashmir|spiti|gokarna|bundi|andaman|sikkim|india/i;
+  /goa|kerala|rajasthan|varanasi|himachal|kashmir|spiti|gokarna|bundi|andaman|sikkim|india|manali|shimla|ladakh|agra|delhi|mumbai|tamil|darjeeling|meghalaya|kolkata|khajuraho|amritsar|kedarnath|chardham|char dham|puri|madurai|dwarka|ujjain|tirupati|shirdi|rameswaram|spiritual|south india|north east/i;
 export const INTERNATIONAL_PATTERN =
-  /bali|mauritius|dubai|singapore|thailand|maldives|nepal|bhutan|sri lanka|vietnam|fiji|barbados|indonesia|uae/i;
+  /bali|mauritius|dubai|singapore|thailand|maldives|nepal|bhutan|sri lanka|vietnam|fiji|barbados|indonesia|uae|europe|france|paris|switzerland|italy|rome|united kingdom|london|russia|georgia|malaysia|cambodia|laos|australia|japan/i;
 
 export const DESTINATIONS_BY_TRIP: Record<TripType, string[]> = {
   domestic: ["Goa", "Kerala", "Rajasthan", "Kashmir", "Himachal", "Varanasi", "Andaman", "Sikkim"],

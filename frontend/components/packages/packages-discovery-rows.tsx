@@ -9,6 +9,7 @@ import { cn } from "@/lib/cn";
 import { whatsappLink } from "@/lib/contact";
 import { formatINR } from "@/lib/format";
 import { durationLabel } from "@/lib/packages/package-display";
+import { matchesPackageQuery } from "@/lib/packages/package-search";
 import type { TravelPackage, WebsitePackagesRow } from "@/types";
 
 interface PackagesDiscoveryRowsProps {
@@ -100,12 +101,7 @@ const FALLBACK_IMAGES: Record<string, string> = {
 };
 
 function pickPackageForDestination(packages: TravelPackage[], destination: string): TravelPackage | null {
-  const needle = destination.trim().toLowerCase();
-  return (
-    packages.find((pkg) =>
-      `${pkg.title} ${pkg.destination} ${pkg.tagline}`.toLowerCase().includes(needle),
-    ) ?? null
-  );
+  return packages.find((pkg) => matchesPackageQuery(pkg, destination)) ?? null;
 }
 
 interface CardData {
@@ -117,12 +113,19 @@ interface CardData {
 
 const SAVED_KEY = "tripime:saved-destinations";
 
+/** Card backgrounds alternate light blue, light red across each row. */
+function cardTone(index: number): string {
+  return index % 2 === 0 ? "bg-[#b7d4ea] hover:bg-[#a9c9e2]" : "bg-[#f6d9d9] hover:bg-[#efcccc]";
+}
+
 function DestinationCard({
   card,
+  index,
   saved,
   onToggleSave,
 }: {
   card: CardData;
+  index: number;
   saved: boolean;
   onToggleSave: () => void;
 }) {
@@ -148,7 +151,12 @@ function DestinationCard({
   );
 
   return (
-    <article className="group relative flex w-[76vw] max-w-72 shrink-0 snap-start flex-col rounded-[1.75rem] bg-[#f4f2f0] p-2 transition hover:bg-[#efecea] sm:w-72">
+    <article
+      className={cn(
+        "group relative flex w-[76vw] max-w-72 shrink-0 snap-start flex-col rounded-[1.75rem] p-2 transition sm:w-72",
+        cardTone(index),
+      )}
+    >
       {href ? (
         <Link
           href={href}
@@ -180,7 +188,7 @@ function DestinationCard({
       </button>
 
       <div className="flex flex-1 flex-col px-1.5 pb-1 pt-2 sm:px-2 sm:pb-2 sm:pt-3">
-        <h3 className="line-clamp-2 min-h-0 text-sm font-bold leading-snug text-ink sm:min-h-[2.5rem] sm:text-[15px]">{title}</h3>
+        <h3 className="line-clamp-2 min-h-0 text-sm font-bold leading-snug text-ink sm:min-h-2 sm:text-[15px]">{title}</h3>
         <p className="mt-0.5 truncate text-xs text-ink-muted sm:text-sm">{pkg ? pkg.destination : "Custom trip, planned with you"}</p>
 
         <div className="mt-1.5 min-h-0 sm:mt-2 sm:min-h-7">
@@ -296,10 +304,11 @@ function RowRail({
           onScroll={syncEdges}
           className="no-scrollbar -mx-1 flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 py-1"
         >
-          {cards.map((card) => (
+          {cards.map((card, index) => (
             <DestinationCard
               key={card.key}
               card={card}
+              index={index}
               saved={saved.has(card.key)}
               onToggleSave={() => toggleSaved(card.key)}
             />

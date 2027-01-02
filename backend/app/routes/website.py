@@ -23,19 +23,24 @@ def list_banners(category: str | None = Query(None, max_length=40)) -> list[Webs
 
 
 @router.get("/deals", response_model=list[WebsitePromoItem])
-def list_deals(category: str | None = Query(None, max_length=40)) -> list[WebsitePromoItem]:
+def list_deals(
+    category: str | None = Query(None, max_length=40),
+    include_expired: bool = Query(False, alias="includeExpired"),
+) -> list[WebsitePromoItem]:
     """Live deals/offers managed in Admin → Websites → Deals & Offers.
 
-    Inactive and expired (past validUntil) offers are never returned; order follows sortOrder."""
-    items = get_website_cms_service().get_cms().deals.items
-    live = [
+    Inactive offers are never returned; order follows sortOrder. Expired (past validUntil) offers
+    are left out unless asked for, and then follow the live ones without their coupon or link."""
+    items = [
         d
-        for d in items
-        if d.active
-        and not promo_is_expired(d.validUntil)
-        and (category is None or d.category == category)
+        for d in get_website_cms_service().get_cms().deals.items
+        if d.active and (category is None or d.category == category)
     ]
-    return sorted(live, key=lambda d: d.sortOrder)
+    live = sorted((d for d in items if not promo_is_expired(d.validUntil)), key=lambda d: d.sortOrder)
+    if not include_expired:
+        return live
+    expired = sorted((d for d in items if promo_is_expired(d.validUntil)), key=lambda d: d.validUntil, reverse=True)
+    return live + [d.model_copy(update={"couponCode": "", "linkUrl": "", "linkType": "page"}) for d in expired]
 
 
 @router.get("/packages-page", response_model=WebsitePackagesPage)

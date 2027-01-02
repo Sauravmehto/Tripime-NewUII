@@ -13,6 +13,7 @@ import {
   Plus,
   Sparkles,
   Umbrella,
+  Users,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -64,6 +65,7 @@ const DEAL_TABS: Tab[] = [
   { id: "hotel", label: "Hotels", icon: Building2 },
   { id: "flight", label: "Flights", icon: Plane },
   { id: "bus", label: "Bus", icon: Bus },
+  { id: "group", label: "Group Travel", icon: Users },
   { id: "bank", label: "Bank Offers", icon: Landmark },
   { id: "activity", label: "Activities", icon: Sparkles },
   { id: "popup", label: "Popup", icon: AppWindow },

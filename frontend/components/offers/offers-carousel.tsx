@@ -6,6 +6,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { OfferCard } from "@/components/offers/offer-card";
 import { cn } from "@/lib/cn";
 import type { OfferItem } from "@/lib/offers/offers";
+import type { WebsiteOfferCategoryLabels } from "@/types";
 
 const arrowClass =
   "flex size-11 items-center justify-center rounded-full border border-neutral-300 bg-white text-ink shadow-xs transition hover:border-primary-300 hover:bg-primary-50 active:scale-95 disabled:cursor-default disabled:opacity-35 disabled:hover:border-neutral-300 disabled:hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500";
@@ -30,7 +31,15 @@ function pageStops(track: HTMLDivElement): number[] {
 }
 
 /** Native scroll-snap carousel: swipe, arrows, dots and arrow keys. It never moves on its own. */
-export function OffersCarousel({ offers, header }: { offers: OfferItem[]; header: ReactNode }) {
+export function OffersCarousel({
+  offers,
+  header,
+  labels,
+}: {
+  offers: OfferItem[];
+  header: ReactNode;
+  labels?: WebsiteOfferCategoryLabels;
+}) {
   const reduceMotion = !!useReducedMotion();
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [stops, setStops] = useState<number[]>([0]);
@@ -119,7 +128,7 @@ export function OffersCarousel({ offers, header }: { offers: OfferItem[]; header
             aria-label={`${i + 1} of ${offers.length}`}
             className="shrink-0 basis-[86%] snap-start sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2rem)/3)]"
           >
-            <OfferCard offer={offer} />
+            <OfferCard offer={offer} labels={labels} />
           </div>
         ))}
       </div>
