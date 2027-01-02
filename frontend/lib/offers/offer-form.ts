@@ -25,7 +25,7 @@ export interface OfferFormState {
 export type OfferFormErrors = Partial<Record<keyof OfferFormState, string>>;
 
 export const LINK_TYPES: { id: PromoLinkType; label: string; placeholder: string; hint: string }[] = [
-  { id: "page", label: "Website page", placeholder: "/packages", hint: "A page on this site, starting with /" },
+  { id: "page", label: "Website page", placeholder: "/package", hint: "A page on this site, starting with /" },
   { id: "package", label: "Holiday package", placeholder: "pkg_bali001", hint: "The package ID (see Admin → Packages)" },
   { id: "external", label: "External website", placeholder: "https://", hint: "A full https:// link, opens in a new tab" },
 ];
@@ -100,7 +100,7 @@ export function validateOfferForm(form: OfferFormState, rich: boolean): OfferFor
   if (link) {
     if (/\s/.test(link)) errors.linkUrl = "The link must not contain spaces.";
     else if (form.linkType === "page" && (!link.startsWith("/") || link.startsWith("//")))
-      errors.linkUrl = "Page links must start with a single / (for example /packages).";
+      errors.linkUrl = "Page links must start with a single / (for example /package).";
     else if (form.linkType === "package" && !PACKAGE_ID_RE.test(link))
       errors.linkUrl = "Enter the package ID only (letters, numbers, - or _).";
     else if (form.linkType === "external" && !link.startsWith("https://"))

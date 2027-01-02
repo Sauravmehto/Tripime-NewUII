@@ -8,14 +8,14 @@ import { Input } from "@/components/ui/input";
 import { HERO_QUICK_PICKS } from "@/lib/packages/package-landing-data";
 import { HOLIDAY_DESTINATIONS } from "@/lib/packages/holidays-data";
 
-/** Destination search for holiday packages; results open on /packages?q=… */
+/** Destination search for holiday packages; results open on /package?q=… */
 export function HolidaySearch({ className }: { className?: string }) {
   const router = useRouter();
   const [query, setQuery] = useState("");
 
   function go(term: string) {
     const q = term.trim();
-    router.push(q ? `/packages?q=${encodeURIComponent(q)}#all-packages` : "/packages");
+    router.push(q ? `/package?q=${encodeURIComponent(q)}#all-packages` : "/package");
   }
 
   function handleSubmit(e: FormEvent) {

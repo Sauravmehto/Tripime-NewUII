@@ -97,6 +97,12 @@ const nextConfig: NextConfig = {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
   // The front page (/) now renders the packages page directly, so no redirect is needed.
+  async redirects() {
+    return [
+      { source: "/packages", destination: "/package", permanent: true },
+      { source: "/packages/:path*", destination: "/package/:path*", permanent: true },
+    ];
+  },
   async rewrites() {
     // Production / Netlify: browser calls Render directly — no local rewrite.
     if (apiBase) return [];

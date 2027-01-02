@@ -37,7 +37,7 @@ const SERVICE_CHIPS: Partial<
   Record<OfferChip, { href: string; title: string; body: string; cta: string }>
 > = {
   flight: {
-    href: "/packages",
+    href: "/package",
     title: "Flights launching soon",
     body: "For now, explore curated holiday packages while we complete flight integrations.",
     cta: "Explore packages",
@@ -375,7 +375,7 @@ export function PackagesSpecialOffers({
                       )}
                     >
                       <Link
-                        href={`/packages/${pkg.id}`}
+                        href={`/package/${pkg.id}`}
                         tabIndex={isActive ? 0 : -1}
                         className="inline-flex items-center gap-1 text-sm font-semibold text-primary-700 transition hover:text-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
                       >

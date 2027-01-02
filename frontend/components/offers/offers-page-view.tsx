@@ -39,7 +39,7 @@ const whatsappButton = buttonClasses({ variant: "outline", size: "lg", className
 function HelpLinks({ message }: { message: string }) {
   return (
     <>
-      <Link href="/packages" className={packagesLink}>
+      <Link href="/package" className={packagesLink}>
         Explore packages
       </Link>
       <a href={whatsappLink(message)} target="_blank" rel="noopener noreferrer" className={whatsappButton}>

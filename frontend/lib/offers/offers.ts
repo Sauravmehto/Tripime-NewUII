@@ -190,7 +190,7 @@ function resolveLink(
   const url = (linkUrl ?? "").trim();
   if (!url) return { href: null, external: false };
   if (linkType === "external" || /^https:\/\//i.test(url)) return { href: url, external: true };
-  const href = linkType === "package" ? `/packages/${url}` : url;
+  const href = linkType === "package" ? `/package/${url}` : url;
   if (!href.startsWith("/") || href.startsWith("//")) return { href: null, external: false };
   // An offer must never point back at the Offers Zone it is already shown in.
   if (href === "/offers" || href.startsWith("/offers/") || href.startsWith("/offers?")) {
@@ -259,7 +259,7 @@ async function listPackageOffers(includeExpired: boolean): Promise<OfferItem[]> 
       ctaLabel: "View package",
       hasCustomCta: true,
       expired,
-      ctaHref: expired ? null : `/packages/${pkg.id}`,
+      ctaHref: expired ? null : `/package/${pkg.id}`,
       ctaExternal: false,
       bankName: "",
       bankLogoUrl: "",
@@ -320,8 +320,8 @@ const CATEGORY_ROUTES: Partial<Record<OfferItem["category"], { href: string; lab
   flights: { href: "/flights", label: "Explore Flights" },
   hotels: { href: "/hotels", label: "Explore Hotels" },
   bus: { href: "/buses", label: "Explore Buses" },
-  holidays: { href: "/packages", label: "Explore Holidays" },
-  group: { href: "/packages", label: "Explore Holidays" },
+  holidays: { href: "/package", label: "Explore Holidays" },
+  group: { href: "/package", label: "Explore Holidays" },
   activities: { href: "/activities", label: "Explore Activities" },
 };
 

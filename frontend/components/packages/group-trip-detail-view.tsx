@@ -43,7 +43,7 @@ export function GroupTripDetailView({ trip, details }: Props) {
         <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink/95 via-ink/45 to-ink/20" />
         <div className="mx-auto flex min-h-[22rem] w-full max-w-7xl flex-col justify-between px-4 py-5 sm:min-h-[26rem] sm:px-6 lg:px-8">
           <Link
-            href="/packages#influencer-trips"
+            href="/package#influencer-trips"
             className="inline-flex w-fit items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm hover:bg-white/25"
           >
             <ArrowLeft className="size-3.5" aria-hidden />

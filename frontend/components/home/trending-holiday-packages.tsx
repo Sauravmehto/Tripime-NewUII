@@ -242,7 +242,7 @@ export function TrendingHolidayPackages() {
 
       <Reveal className="mt-6" delayMs={100}>
         <Link
-          href="/packages"
+          href="/package"
           className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-neutral-200 bg-white px-4 text-sm font-semibold text-primary-700 transition hover:border-primary-300 hover:bg-primary-50"
         >
           View all holiday packages

@@ -36,7 +36,7 @@ type NavItem = {
 
 const NAV: NavItem[] = [
   { href: "/", label: "Home", icon: Home },
-  { href: "/packages", label: "Holiday Packages", icon: Palmtree },
+  { href: "/package", label: "Holiday Packages", icon: Palmtree },
   { href: "/offers", label: "Offers", icon: Percent },
   { href: "/visa", label: "Visa", icon: Globe2 },
   { href: "/about", label: "About Us", icon: Info },
@@ -48,7 +48,7 @@ const DRAWER_NAV: NavItem[] = [
   { href: "/my-booking", label: "My Booking", icon: Ticket },
 ];
 
-const DESKTOP_NAV_HREFS = new Set(["/", "/packages", "/offers", "/visa", "/about"]);
+const DESKTOP_NAV_HREFS = new Set(["/", "/package", "/offers", "/visa", "/about"]);
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";

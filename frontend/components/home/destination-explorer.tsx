@@ -149,7 +149,7 @@ export function DestinationExplorer() {
 
       <Reveal className="mt-6" delayMs={120}>
         <Link
-          href="/packages"
+          href="/package"
           className={buttonClasses({ variant: "outline", size: "md", className: "inline-flex" })}
         >
           Explore all destinations

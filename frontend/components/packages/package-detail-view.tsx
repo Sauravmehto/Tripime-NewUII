@@ -93,7 +93,7 @@ export function PackageDetailView() {
   return (
     <Container className="pb-6 pt-1 lg:py-5">
       <Link
-        href="/packages"
+        href="/package"
         className="-ml-2 inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-sm font-semibold text-primary-700 hover:text-primary-800"
       >
         <ChevronLeft className="size-4" aria-hidden />
@@ -111,7 +111,7 @@ export function PackageDetailView() {
       {error && !loading && (
         <Card className="mt-2 border-danger-500/30 bg-danger-50 text-danger-700">
           <p role="alert">{error}</p>
-          <Link href="/packages" className="mt-3 inline-block text-sm font-semibold text-primary-700">
+          <Link href="/package" className="mt-3 inline-block text-sm font-semibold text-primary-700">
             Browse all packages
           </Link>
         </Card>
@@ -201,7 +201,7 @@ export function PackageDetailView() {
                 </a>
                 <WhatsappInquiryButton inquiry={inquiry} size="sm" compactIcon />
                 <WhatsappInquiryStatus inquiry={inquiry} />
-                <Link href="/packages" className="block">
+                <Link href="/package" className="block">
                   <Button size="sm" variant="ghost" className="w-full">
                     Browse more packages
                   </Button>
@@ -270,7 +270,7 @@ export function PackageDetailView() {
                 <h2 id="similar-title" className="text-sm font-bold text-ink">
                   Compare similar holidays
                 </h2>
-                <Link href="/packages" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary-700">
+                <Link href="/package" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary-700">
                   See all
                 </Link>
               </div>

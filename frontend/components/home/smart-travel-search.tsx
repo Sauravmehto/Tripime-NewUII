@@ -68,7 +68,7 @@ export function SmartTravelSearch() {
               router.push("/flights");
               return;
             }
-            router.push("/packages");
+            router.push("/package");
           }}
           className="grid gap-2 md:grid-cols-3"
         >
@@ -174,7 +174,7 @@ export function SmartTravelSearch() {
         onSubmit={(e: FormEvent) => {
           e.preventDefault();
           const q = destination.trim();
-          router.push(q ? `/packages?q=${encodeURIComponent(q)}#all-packages` : "/packages");
+          router.push(q ? `/package?q=${encodeURIComponent(q)}#all-packages` : "/package");
         }}
         className="grid gap-2 md:grid-cols-[minmax(0,1fr)_auto]"
       >

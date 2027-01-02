@@ -131,7 +131,7 @@ function DestinationCard({
 }) {
   const [imageFailed, setImageFailed] = useState(false);
   const { destination, imageUrl, pkg } = card;
-  const href = pkg ? `/packages/${pkg.id}` : null;
+  const href = pkg ? `/package/${pkg.id}` : null;
   const ask = whatsappLink(`Hi Tripime, I'd like to plan a trip to ${destination}.`);
   const title = pkg ? pkg.title : destination;
 

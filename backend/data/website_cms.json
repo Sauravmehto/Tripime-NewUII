@@ -223,7 +223,7 @@
       "tagline": "Tripime — Book Smart. Travel Better.",
       "primaryCta": {
         "label": "Explore packages",
-        "href": "/packages"
+        "href": "/package"
       },
       "secondaryCta": {
         "label": "Talk to an expert",
@@ -239,7 +239,7 @@
           "title": "Holiday packages",
           "body": "Curated domestic and international packages for couples, families and groups, with itineraries you can customise.",
           "ctaLabel": "Browse packages",
-          "ctaHref": "/packages"
+          "ctaHref": "/package"
         },
         {
           "title": "Visa assistance",
@@ -437,7 +437,7 @@
         "id": "ban_holiday_1",
         "category": "holiday",
         "imageUrl": "https://images.pexels.com/photos/2166559/pexels-photo-2166559.jpeg?auto=compress&cs=tinysrgb&w=1200",
-        "linkUrl": "/packages",
+        "linkUrl": "/package",
         "linkType": "page",
         "title": "Holiday packages",
         "subtitle": "",
@@ -497,7 +497,7 @@
         "id": "ban_holiday_bg_1",
         "category": "holiday-background",
         "imageUrl": "https://images.pexels.com/photos/2166553/pexels-photo-2166553.jpeg?auto=compress&cs=tinysrgb&w=1200",
-        "linkUrl": "/packages",
+        "linkUrl": "/package",
         "linkType": "page",
         "title": "Holiday background",
         "subtitle": "",
@@ -561,7 +561,7 @@
         "id": "deal_first_1499",
         "category": "holiday",
         "imageUrl": "/destinations/bali.jpg",
-        "linkUrl": "/packages",
+        "linkUrl": "/package",
         "linkType": "page",
         "title": "Welcome to Tripime",
         "subtitle": "First Booking · First-time customers · T&C apply",
@@ -581,7 +581,7 @@
         "id": "deal_travel_2499",
         "category": "holiday",
         "imageUrl": "/destinations/thailand.jpg",
-        "linkUrl": "/packages",
+        "linkUrl": "/package",
         "linkType": "page",
         "title": "Explore More, Save More",
         "subtitle": "Domestic & International · Selected travel packages · T&C apply",
@@ -621,7 +621,7 @@
         "id": "deal_group_trip",
         "category": "group",
         "imageUrl": "/showcase/rajasthan.jpg",
-        "linkUrl": "/packages",
+        "linkUrl": "/package",
         "linkType": "page",
         "title": "Travel Together, Save Together",
         "subtitle": "Group Travel · Group bookings · T&C apply",
@@ -1006,7 +1006,7 @@
         "heading": "Find your next package",
         "subheading": "Goa, Kashmir, Bali, Dubai and more.",
         "ctaLabel": "Find packages",
-        "ctaLink": "/packages",
+        "ctaLink": "/package",
         "imageUrl": "/destinations/kashmir.jpg"
       },
       {
@@ -1015,7 +1015,7 @@
         "heading": "Top Trending Destinations",
         "subheading": "Explore the hottest travel spots around the globe.",
         "ctaLabel": "Explore destinations",
-        "ctaLink": "/packages",
+        "ctaLink": "/package",
         "imageUrl": "/destinations/bali.jpg"
       },
       {
@@ -1024,7 +1024,7 @@
         "heading": "Limited-time featured offers",
         "subheading": "Curated seasonal picks with transparent pricing.",
         "ctaLabel": "See offers",
-        "ctaLink": "/packages",
+        "ctaLink": "/package",
         "imageUrl": "/destinations/dubai.jpg"
       },
       {
@@ -1033,7 +1033,7 @@
         "heading": "Experience Domestic Destinations",
         "subheading": "Discover top places across India by region.",
         "ctaLabel": "View domestic packages",
-        "ctaLink": "/packages?q=India",
+        "ctaLink": "/package?q=India",
         "imageUrl": "/destinations/kashmir.jpg"
       },
       {
@@ -1042,7 +1042,7 @@
         "heading": "Experience International Destinations",
         "subheading": "Explore popular international picks by region.",
         "ctaLabel": "View international packages",
-        "ctaLink": "/packages",
+        "ctaLink": "/package",
         "imageUrl": "/destinations/maldives.jpg"
       },
       {
@@ -1051,7 +1051,7 @@
         "heading": "Spiritual Packages",
         "subheading": "Darshan, stays and transfers arranged end to end.",
         "ctaLabel": "View all packages",
-        "ctaLink": "/packages?q=Spiritual",
+        "ctaLink": "/package?q=Spiritual",
         "imageUrl": "/showcase/sri-lanka.jpg"
       },
       {
@@ -1060,7 +1060,7 @@
         "heading": "Discover destinations by travel intent",
         "subheading": "Domestic getaways and international holidays, planned by experts.",
         "ctaLabel": "Explore all destinations",
-        "ctaLink": "/packages",
+        "ctaLink": "/package",
         "imageUrl": "/destinations/thailand.jpg"
       },
       {

@@ -44,7 +44,7 @@ export function HomePackageRow() {
             <p className="text-sm text-ink-muted">Starting prices, planned by real experts</p>
           </div>
           <Link
-            href="/packages"
+            href="/package"
             className="inline-flex min-h-11 shrink-0 items-center gap-0.5 text-sm font-semibold text-primary-700"
           >
             See all
@@ -61,7 +61,7 @@ export function HomePackageRow() {
             : packages.map((pkg) => (
                 <li key={pkg.id} className="w-[68vw] max-w-64 shrink-0 snap-start">
                   <Link
-                    href={`/packages/${pkg.id}`}
+                    href={`/package/${pkg.id}`}
                     className="block h-full overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-xs"
                   >
                     <div className="relative aspect-[4/3] bg-primary-900">

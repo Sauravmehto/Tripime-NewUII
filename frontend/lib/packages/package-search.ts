@@ -42,7 +42,7 @@ function haystack(pkg: TravelPackage): string {
   return `${pkg.title} ${pkg.destination} ${pkg.tagline} ${pkg.highlights.join(" ")}`.toLowerCase();
 }
 
-/** True when a package should appear for a /packages?q= search. */
+/** True when a package should appear for a /package?q= search. */
 export function matchesPackageQuery(pkg: TravelPackage, query: string): boolean {
   const q = query.trim().toLowerCase();
   if (!q) return true;

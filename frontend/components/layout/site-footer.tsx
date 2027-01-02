@@ -29,7 +29,7 @@ interface FooterLinkItem {
 const TRAVEL: FooterLinkItem[] = [
   { href: "/flights", label: "Flights", icon: Ticket },
   { href: "/hotels", label: "Hotels", icon: Luggage },
-  { href: "/packages", label: "Packages", icon: Luggage },
+  { href: "/package", label: "Packages", icon: Luggage },
   { href: "/activities", label: "Experiences", icon: MessageCircle },
   { href: "/offers", label: "Offers", icon: MessageSquare },
   { href: "/contact", label: "Contact", icon: Phone },
@@ -46,8 +46,8 @@ const COMPANY: FooterLinkItem[] = [
 
 // Each opens the packages page filtered to that kind of trip (see the ?trip= handler in packages-page-view.tsx).
 const DESTINATIONS: FooterLinkItem[] = [
-  { href: "/packages?trip=domestic", label: "Domestic", icon: Compass },
-  { href: "/packages?trip=international", label: "International", icon: Globe },
+  { href: "/package?trip=domestic", label: "Domestic", icon: Compass },
+  { href: "/package?trip=international", label: "International", icon: Globe },
 ];
 
 const LINK_CLASS =

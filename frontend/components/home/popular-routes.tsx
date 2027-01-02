@@ -13,7 +13,7 @@ export function PopularRoutes({ compact = false }: { compact?: boolean }) {
   function routeHref(fromCode: string, toCode: string) {
     void fromCode;
     void toCode;
-    return "/packages";
+    return "/package";
   }
 
   if (compact) {

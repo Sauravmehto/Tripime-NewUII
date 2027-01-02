@@ -36,7 +36,7 @@ export function SpiritualPackages() {
               Darshan, stays and transfers arranged so you can focus on the journey.
             </p>
             <Link
-              href="/packages?q=Spiritual"
+              href="/package?q=Spiritual"
               className="mt-4 hidden min-h-11 items-center gap-2 rounded-full bg-linear-to-r from-orange-500 to-red-500 px-5 text-sm font-semibold text-white shadow-medium transition hover:shadow-elevated hover:brightness-110 lg:inline-flex"
             >
               View all packages <ArrowRight className="size-4" aria-hidden />
@@ -84,7 +84,7 @@ export function SpiritualPackages() {
             ))}
           </ScrollRail>
           <Link
-            href="/packages?q=Spiritual"
+            href="/package?q=Spiritual"
             className="mt-3.5 flex min-h-[42px] w-full items-center justify-center gap-2 rounded-full bg-linear-to-r from-orange-500 to-red-500 px-4 text-[13px] font-semibold text-white shadow-medium sm:mt-4 sm:min-h-11 sm:px-5 sm:text-sm lg:hidden"
           >
             View all packages <ArrowRight className="size-4" aria-hidden />

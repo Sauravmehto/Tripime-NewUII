@@ -32,7 +32,7 @@ const DEFAULT_WHAT_WE_DO: { icon: LucideIcon; title: string; body: string; href:
     icon: Palmtree,
     title: "Holiday packages",
     body: "Curated domestic and international packages for couples, families and groups, with itineraries you can customise.",
-    href: "/packages",
+    href: "/package",
     cta: "Browse packages",
   },
   {
@@ -171,7 +171,7 @@ export function AboutPageView() {
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Link
-              href={cms?.hero.primaryCta.href || "/packages"}
+              href={cms?.hero.primaryCta.href || "/package"}
               className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-white px-6 text-base font-semibold text-primary-800 transition hover:bg-primary-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary-800`}
             >
               {cms?.hero.primaryCta.label || "Explore packages"}

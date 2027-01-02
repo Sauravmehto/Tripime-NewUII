@@ -13,10 +13,10 @@ import type { WebsitePackagesFinalCta } from "@/types";
 export function PackagesCta({ content }: { content?: WebsitePackagesFinalCta }) {
   const pathname = usePathname();
 
-  // Already on /packages the link would go nowhere, so take the visitor back
+  // Already on /package the link would go nowhere, so take the visitor back
   // to the top of the page instead.
   function handleExplore(e: MouseEvent<HTMLAnchorElement>) {
-    if (pathname !== "/packages") return;
+    if (pathname !== "/package") return;
     e.preventDefault();
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
@@ -65,7 +65,7 @@ export function PackagesCta({ content }: { content?: WebsitePackagesFinalCta }) 
                 {content?.whatsappLabel || "WhatsApp"}
               </a>
               <Link
-                href="/packages"
+                href="/package"
                 onClick={handleExplore}
                 className={buttonClasses({ variant: "accent", size: "lg" })}
               >

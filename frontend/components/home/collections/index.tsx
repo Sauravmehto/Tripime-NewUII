@@ -11,7 +11,7 @@ export function DomesticDestinations() {
     <RegionDestinations
       title="Experience Domestic Destinations"
       regions={DOMESTIC_REGIONS}
-      viewAllHref="/packages?q=India"
+      viewAllHref="/package?q=India"
       viewAllLabel="View domestic packages"
       className="bg-linear-to-b from-sky-50/80 via-white to-amber-50/40"
     />
@@ -23,7 +23,7 @@ export function InternationalDestinations() {
     <RegionDestinations
       title="Experience International Destinations"
       regions={INTERNATIONAL_REGIONS}
-      viewAllHref="/packages"
+      viewAllHref="/package"
       viewAllLabel="View international packages"
       className="bg-linear-to-b from-amber-50/50 to-white"
     />

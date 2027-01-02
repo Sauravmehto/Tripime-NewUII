@@ -11,7 +11,7 @@
 const pexels = (id: number, width = 800) =>
   `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${width}`;
 
-const search = (q: string) => `/packages?q=${encodeURIComponent(q)}`;
+const search = (q: string) => `/package?q=${encodeURIComponent(q)}`;
 
 export interface CollectionItem {
   id: string;

@@ -54,7 +54,7 @@ export function FinalCta() {
                 Call expert
               </Button>
             </a>
-            <Link href="/packages">
+            <Link href="/package">
               <Button
                 variant="ghost"
                 size="lg"

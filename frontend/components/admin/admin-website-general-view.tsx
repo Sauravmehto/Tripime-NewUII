@@ -68,7 +68,7 @@ const DEFAULT_HOMEPAGE_DRAFT: WebsiteHomepage = {
       heading: "Find your next package",
       subheading: "Goa, Kashmir, Bali, Dubai and more.",
       ctaLabel: "Find packages",
-      ctaLink: "/packages",
+      ctaLink: "/package",
       imageUrl: "/destinations/kashmir.jpg",
     },
     {
@@ -77,7 +77,7 @@ const DEFAULT_HOMEPAGE_DRAFT: WebsiteHomepage = {
       heading: "Top Trending Destinations",
       subheading: "Explore the hottest travel spots around the globe.",
       ctaLabel: "Explore destinations",
-      ctaLink: "/packages",
+      ctaLink: "/package",
       imageUrl: "/destinations/bali.jpg",
     },
     {
@@ -86,7 +86,7 @@ const DEFAULT_HOMEPAGE_DRAFT: WebsiteHomepage = {
       heading: "Limited-time featured offers",
       subheading: "Curated seasonal picks with transparent pricing.",
       ctaLabel: "See offers",
-      ctaLink: "/packages",
+      ctaLink: "/package",
       imageUrl: "/destinations/dubai.jpg",
     },
     {
@@ -95,7 +95,7 @@ const DEFAULT_HOMEPAGE_DRAFT: WebsiteHomepage = {
       heading: "Experience Domestic Destinations",
       subheading: "Discover top places across India by region.",
       ctaLabel: "View domestic packages",
-      ctaLink: "/packages?q=India",
+      ctaLink: "/package?q=India",
       imageUrl: "/destinations/kashmir.jpg",
     },
     {
@@ -104,7 +104,7 @@ const DEFAULT_HOMEPAGE_DRAFT: WebsiteHomepage = {
       heading: "Experience International Destinations",
       subheading: "Explore popular international picks by region.",
       ctaLabel: "View international packages",
-      ctaLink: "/packages",
+      ctaLink: "/package",
       imageUrl: "/destinations/maldives.jpg",
     },
     {
@@ -113,7 +113,7 @@ const DEFAULT_HOMEPAGE_DRAFT: WebsiteHomepage = {
       heading: "Spiritual Packages",
       subheading: "Darshan, stays and transfers arranged end to end.",
       ctaLabel: "View all packages",
-      ctaLink: "/packages?q=Spiritual",
+      ctaLink: "/package?q=Spiritual",
       imageUrl: "/showcase/sri-lanka.jpg",
     },
     {
@@ -122,7 +122,7 @@ const DEFAULT_HOMEPAGE_DRAFT: WebsiteHomepage = {
       heading: "Discover destinations by travel intent",
       subheading: "Domestic getaways and international holidays, planned by experts.",
       ctaLabel: "Explore all destinations",
-      ctaLink: "/packages",
+      ctaLink: "/package",
       imageUrl: "/destinations/thailand.jpg",
     },
     {
@@ -1222,7 +1222,7 @@ export function AdminWebsiteGeneralView() {
           }
         >
           <p className="mb-2 text-[11px] text-admin-ink-subtle">
-            Edit all section-level copy and labels shown on `/packages`.
+            Edit all section-level copy and labels shown on `/package`.
           </p>
           <div className="space-y-3">
             <div className="rounded-md border border-admin-border bg-white p-3">

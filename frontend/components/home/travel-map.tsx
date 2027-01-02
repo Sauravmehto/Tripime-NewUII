@@ -194,7 +194,7 @@ export function TravelMap() {
                   return (
                     <Link
                       key={dest.id}
-                      href="/packages"
+                      href="/package"
                       draggable={false}
                       tabIndex={Math.abs(step) <= 1 ? 0 : -1}
                       aria-label={
@@ -331,7 +331,7 @@ export function TravelMap() {
                             Enquire on WhatsApp
                           </Button>
                         </a>
-                        <Link href="/packages">
+                        <Link href="/package">
                           <Button
                             size="sm"
                             variant="outline"
@@ -340,7 +340,7 @@ export function TravelMap() {
                             Browse packages
                           </Button>
                         </Link>
-                        <Link href="/packages">
+                        <Link href="/package">
                           <Button
                             size="sm"
                             variant="outline"

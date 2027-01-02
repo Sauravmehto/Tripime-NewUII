@@ -20,7 +20,7 @@ const FALLBACK: Announcement[] = [
   {
     id: "fallback-packages",
     text: "Plan your next holiday with Tripime and get the best current price from a travel expert.",
-    href: "/packages",
+    href: "/package",
   },
   {
     id: "fallback-contact",

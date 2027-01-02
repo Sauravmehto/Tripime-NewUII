@@ -51,7 +51,7 @@ class PromoItemValidationTests(unittest.TestCase):
                 WebsitePromoItem(**item(validUntil=bad))
 
     def test_link_rules_per_type(self):
-        WebsitePromoItem(**item(linkType="page", linkUrl="/packages"))
+        WebsitePromoItem(**item(linkType="page", linkUrl="/package"))
         WebsitePromoItem(**item(linkType="package", linkUrl="pkg_bali001"))
         WebsitePromoItem(**item(linkType="external", linkUrl="https://example.com/x"))
         for bad in (
@@ -228,7 +228,7 @@ class CmsStoreTests(unittest.TestCase):
 
     def test_public_deals_include_expired_only_on_request(self):
         self.put([
-            item(id="old", title="Old", validUntil="2000-01-01", couponCode="OLD10", linkUrl="/packages"),
+            item(id="old", title="Old", validUntil="2000-01-01", couponCode="OLD10", linkUrl="/package"),
             item(id="newer", title="Newer", validUntil="2001-01-01"),
             item(id="live", title="Live", sortOrder=5),
             item(id="off", title="Off", active=False, validUntil="2000-01-01"),

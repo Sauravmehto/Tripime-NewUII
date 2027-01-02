@@ -20,7 +20,7 @@ type TabIcon = ComponentType<LucideProps>;
 
 const TABS: { href: string; label: string; icon: TabIcon; disabled?: boolean }[] = [
   { href: "/", label: "Home", icon: Home },
-  { href: "/packages", label: "Packages", icon: Palmtree },
+  { href: "/package", label: "Packages", icon: Palmtree },
   { href: "/offers", label: "Offers", icon: Percent },
   { href: "/my-booking", label: "Trips", icon: Ticket },
 ];

@@ -12,7 +12,7 @@ const SCROLL_OPEN_PX = 1200;
 const PHONE_PACKAGES_DELAY_MS = 30_000;
 
 function pathAllowed(pathname: string) {
-  return pathname === "/" || pathname === "/packages";
+  return pathname === "/" || pathname === "/package";
 }
 
 function isUserBusyTyping(): boolean {
@@ -91,7 +91,7 @@ export function LeadProfileGate() {
     };
   }, [pathname, ready, hasProfile, isPopupDismissed, openProfileModal]);
 
-  // Manual Login (header) can open on any page; auto-timer only runs on / and /packages.
+  // Manual Login (header) can open on any page; auto-timer only runs on / and /package.
   if (!profileModalOpen) return null;
 
   return (

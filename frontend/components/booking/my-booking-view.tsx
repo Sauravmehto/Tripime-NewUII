@@ -103,7 +103,7 @@ export function MyBookingView() {
           <Plane className="mx-auto size-8 text-ink-subtle" aria-hidden />
           <p className="mt-3 font-semibold text-ink">No bookings yet</p>
           <p className="mt-1 text-sm text-ink-muted">Confirmed bookings and booking requests will appear here.</p>
-          <Link href="/packages" className={buttonClasses({ className: "mt-4" })}>
+          <Link href="/package" className={buttonClasses({ className: "mt-4" })}>
             Explore packages
           </Link>
         </Card>

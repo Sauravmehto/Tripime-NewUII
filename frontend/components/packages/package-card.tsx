@@ -152,7 +152,7 @@ export function PackageCard({
       </div>
 
       <Link
-        href={`/packages/${pkg.id}`}
+        href={`/package/${pkg.id}`}
         aria-label={`View ${pkg.title}, ${durationLabel(pkg.duration)}, from ${formatINR(pkg.price)} ${pkg.priceNote}`}
         className="absolute inset-0 z-10 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
       />

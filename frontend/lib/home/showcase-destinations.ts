@@ -179,5 +179,5 @@ const DRAFTS: Draft[] = [
 export const SHOWCASE_DESTINATIONS: ShowcaseDestination[] = DRAFTS.map((d) => ({
   ...d,
   startingPrice: priceFor(d.id),
-  href: `/packages?q=${encodeURIComponent(d.name)}`,
+  href: `/package?q=${encodeURIComponent(d.name)}`,
 }));

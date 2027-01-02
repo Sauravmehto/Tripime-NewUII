@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Flight search" };
 
 export default function FlightsPage() {
   if (!FLIGHTS_ENABLED) {
-    redirect("/packages");
+    redirect("/package");
   }
   return <FlightsPageClient />;
 }

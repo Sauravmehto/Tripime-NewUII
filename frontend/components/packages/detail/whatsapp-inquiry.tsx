@@ -52,7 +52,7 @@ export function useWhatsappInquiry(packageId: string, source: InquiryAction = "w
     try {
       const current = session ?? (await refresh());
       if (!current.authenticated || current.mustChangePassword) {
-        router.push(loginHref(`/packages/${packageId}?action=${actionParam}`));
+        router.push(loginHref(`/package/${packageId}?action=${actionParam}`));
         return;
       }
       setPhase({ kind: "saving" });

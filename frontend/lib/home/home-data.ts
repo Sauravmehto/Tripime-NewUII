@@ -87,7 +87,7 @@ export const EXPLORER_DESTINATIONS: ExplorerDestination[] = [
       "https://images.pexels.com/photos/457882/pexels-photo-457882.jpeg?auto=compress&cs=tinysrgb&w=800",
     startingPrice: "₹12,999",
     experiences: ["Beach clubs", "Heritage walks", "Water sports"],
-    href: "/packages?q=Goa",
+    href: "/package?q=Goa",
   },
   {
     id: "kashmir",
@@ -98,7 +98,7 @@ export const EXPLORER_DESTINATIONS: ExplorerDestination[] = [
       "https://images.pexels.com/photos/30750205/pexels-photo-30750205.jpeg?auto=compress&cs=tinysrgb&w=800",
     startingPrice: "₹18,499",
     experiences: ["Shikara rides", "Gulmarg", "Snow peaks"],
-    href: "/packages?q=Kashmir",
+    href: "/package?q=Kashmir",
   },
   {
     id: "dubai",
@@ -109,7 +109,7 @@ export const EXPLORER_DESTINATIONS: ExplorerDestination[] = [
       "https://images.pexels.com/photos/325193/pexels-photo-325193.jpeg?auto=compress&cs=tinysrgb&w=800",
     startingPrice: "₹45,999",
     experiences: ["Desert safari", "Burj Khalifa", "Marina"],
-    href: "/packages?q=Dubai",
+    href: "/package?q=Dubai",
   },
   {
     id: "bali",
@@ -120,7 +120,7 @@ export const EXPLORER_DESTINATIONS: ExplorerDestination[] = [
       "https://images.pexels.com/photos/2166553/pexels-photo-2166553.jpeg?auto=compress&cs=tinysrgb&w=800",
     startingPrice: "₹52,999",
     experiences: ["Rice terraces", "Temples", "Private villas"],
-    href: "/packages?q=Bali",
+    href: "/package?q=Bali",
   },
   {
     id: "manali",
@@ -131,7 +131,7 @@ export const EXPLORER_DESTINATIONS: ExplorerDestination[] = [
       "https://images.pexels.com/photos/1366919/pexels-photo-1366919.jpeg?auto=compress&cs=tinysrgb&w=800",
     startingPrice: "₹14,999",
     experiences: ["Trekking", "River rafting", "Solang Valley"],
-    href: "/packages?q=Manali",
+    href: "/package?q=Manali",
   },
   {
     id: "singapore",
@@ -142,7 +142,7 @@ export const EXPLORER_DESTINATIONS: ExplorerDestination[] = [
       "https://images.pexels.com/photos/777059/pexels-photo-777059.jpeg?auto=compress&cs=tinysrgb&w=800",
     startingPrice: "₹38,999",
     experiences: ["Sentosa", "Gardens by the Bay", "Night safari"],
-    href: "/packages?q=Singapore",
+    href: "/package?q=Singapore",
   },
   {
     id: "maldives",
@@ -153,7 +153,7 @@ export const EXPLORER_DESTINATIONS: ExplorerDestination[] = [
       "https://images.pexels.com/photos/3601425/pexels-photo-3601425.jpeg?auto=compress&cs=tinysrgb&w=800",
     startingPrice: "₹89,999",
     experiences: ["Overwater villas", "Snorkelling", "Sunset cruise"],
-    href: "/packages?q=Maldives",
+    href: "/package?q=Maldives",
   },
   {
     id: "kerala",
@@ -164,7 +164,7 @@ export const EXPLORER_DESTINATIONS: ExplorerDestination[] = [
       "https://images.pexels.com/photos/962464/pexels-photo-962464.jpeg?auto=compress&cs=tinysrgb&w=800",
     startingPrice: "₹16,499",
     experiences: ["Backwaters", "Ayurveda", "Tea estates"],
-    href: "/packages?q=Kerala",
+    href: "/package?q=Kerala",
   },
 ];
 
@@ -178,7 +178,7 @@ export const TRENDING_TRIPS: TrendingTrip[] = [
     priceNote: "per person",
     image:
       "/destinations/bali.jpg",
-    href: "/packages",
+    href: "/package",
   },
   {
     id: "maldives",
@@ -189,7 +189,7 @@ export const TRENDING_TRIPS: TrendingTrip[] = [
     priceNote: "per person",
     image:
       "/destinations/maldives.jpg",
-    href: "/packages",
+    href: "/package",
   },
   {
     id: "dubai",
@@ -200,7 +200,7 @@ export const TRENDING_TRIPS: TrendingTrip[] = [
     priceNote: "per person",
     image:
       "/destinations/dubai.jpg",
-    href: "/packages",
+    href: "/package",
   },
   {
     id: "kashmir",
@@ -211,7 +211,7 @@ export const TRENDING_TRIPS: TrendingTrip[] = [
     priceNote: "per person",
     image:
       "/destinations/kashmir.jpg",
-    href: "/packages",
+    href: "/package",
   },
   {
     id: "thailand",
@@ -222,7 +222,7 @@ export const TRENDING_TRIPS: TrendingTrip[] = [
     priceNote: "per person",
     image:
       "/destinations/thailand.jpg",
-    href: "/packages",
+    href: "/package",
   },
   {
     id: "switzerland",
@@ -233,7 +233,7 @@ export const TRENDING_TRIPS: TrendingTrip[] = [
     priceNote: "per person",
     image:
       "https://images.pexels.com/photos/1366919/pexels-photo-1366919.jpeg?auto=compress&cs=tinysrgb&w=800",
-    href: "/packages",
+    href: "/package",
   },
   {
     id: "turkey",
@@ -244,7 +244,7 @@ export const TRENDING_TRIPS: TrendingTrip[] = [
     priceNote: "per person",
     image:
       "https://images.pexels.com/photos/9896355/pexels-photo-9896355.jpeg?auto=compress&cs=tinysrgb&w=800",
-    href: "/packages",
+    href: "/package",
   },
   {
     id: "vietnam",
@@ -255,7 +255,7 @@ export const TRENDING_TRIPS: TrendingTrip[] = [
     priceNote: "per person",
     image:
       "https://images.pexels.com/photos/6871169/pexels-photo-6871169.jpeg?auto=compress&cs=tinysrgb&w=800",
-    href: "/packages",
+    href: "/package",
   },
 ];
 
@@ -369,7 +369,7 @@ export const COMING_SOON_SERVICES: ComingSoonService[] = [
     id: "experiences",
     title: "Local experiences",
     description: "Tours, activities, and curated day trips — launching soon.",
-    href: "/packages",
+    href: "/package",
     eta: "Preview",
   },
 ];
@@ -476,7 +476,7 @@ export const INSPIRATION_STORIES = [
     subtitle: "2–3 day breaks that don't feel rushed",
     image:
       "https://images.pexels.com/photos/457882/pexels-photo-457882.jpeg?auto=compress&cs=tinysrgb&w=800",
-    href: "/packages",
+    href: "/package",
   },
   {
     id: "honeymoon",
@@ -484,7 +484,7 @@ export const INSPIRATION_STORIES = [
     subtitle: "Romantic getaways with expert planning",
     image:
       "https://images.pexels.com/photos/3601425/pexels-photo-3601425.jpeg?auto=compress&cs=tinysrgb&w=800",
-    href: "/packages",
+    href: "/package",
   },
   {
     id: "family",
@@ -492,6 +492,6 @@ export const INSPIRATION_STORIES = [
     subtitle: "Kid-approved destinations for every budget",
     image:
       "https://images.pexels.com/photos/777059/pexels-photo-777059.jpeg?auto=compress&cs=tinysrgb&w=800",
-    href: "/packages",
+    href: "/package",
   },
 ] as const;

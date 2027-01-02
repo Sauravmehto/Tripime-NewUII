@@ -50,7 +50,7 @@ function sortPackages(list: TravelPackage[], sort: SortOption): TravelPackage[] 
  */
 export function PackagesPageView() {
   const router = useRouter();
-  const pathname = usePathname() || "/packages";
+  const pathname = usePathname() || "/package";
   const searchParams = useSearchParams();
   const [packages, setPackages] = useState<TravelPackage[]>([]);
   const [themes, setThemes] = useState<PackageTheme[]>([]);
@@ -103,14 +103,14 @@ export function PackagesPageView() {
     }, 60);
   }, []);
 
-  // Searches from the home page and destination cards arrive as /packages?q=Goa.
+  // Searches from the home page and destination cards arrive as /package?q=Goa.
   useEffect(() => {
     const q = searchParams.get("q")?.trim();
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time sync from the URL on arrival
     if (q) explore(q);
   }, [explore, searchParams]);
 
-  // Footer links arrive as /packages?trip=domestic or ?trip=international: show only that kind of trip.
+  // Footer links arrive as /package?trip=domestic or ?trip=international: show only that kind of trip.
   useEffect(() => {
     const trip = searchParams.get("trip");
     if (trip !== "domestic" && trip !== "international") return;
@@ -125,7 +125,7 @@ export function PackagesPageView() {
     return () => window.clearTimeout(timer);
   }, [searchParams]);
 
-  // Links like /packages#honeymoon-row arrive before the rows exist, so re-scroll once the page has content.
+  // Links like /package#honeymoon-row arrive before the rows exist, so re-scroll once the page has content.
   useEffect(() => {
     if (loading) return;
     const id = window.location.hash.slice(1);

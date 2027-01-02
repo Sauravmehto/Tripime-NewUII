@@ -219,7 +219,7 @@ export function OffersContactBandSection({
           {content?.callLabel || HELPLINE_DISPLAY}
         </a>
         <Link
-          href="/packages"
+          href="/package"
           className="inline-flex min-h-11 items-center rounded-full border border-white/40 px-5 text-sm font-semibold text-white transition hover:bg-white/10 active:scale-95"
         >
           {content?.browsePackagesLabel || "Browse packages"}

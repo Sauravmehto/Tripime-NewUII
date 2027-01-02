@@ -99,7 +99,7 @@ export function FeaturedOfferBanner({
             <p className="mt-3 max-w-md text-sm leading-relaxed text-white/85 sm:text-base">
               Explore curated holiday packages and let a Tripime expert find the best current price.
             </p>
-            <Link href="/packages" className={cn(ctaClass, "mt-6 w-full sm:w-fit")}>
+            <Link href="/package" className={cn(ctaClass, "mt-6 w-full sm:w-fit")}>
               Explore Holidays
               {arrow}
             </Link>

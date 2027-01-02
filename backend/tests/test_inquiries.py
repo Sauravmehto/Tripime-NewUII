@@ -209,7 +209,7 @@ class AdminTests(InquiryBase):
         admin, _ = self.admin()
         row = admin.get(ADMIN).json()["items"][0]
         self.assertEqual((row["customer_email"], row["customer_phone"], row["is_registered"]), ("phone@example.com", "+91 99999 11111", True))
-        self.assertEqual(row["package_url"], "/packages/pkg_goa001")
+        self.assertEqual(row["package_url"], "/package/pkg_goa001")
 
     def test_list_search_filter_sort_paginate(self):
         asha, ravi = self.signed_in("asha@example.com"), self.signed_in("ravi@example.com", "Ravi Kumar")

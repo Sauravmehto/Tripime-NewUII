@@ -190,7 +190,7 @@ export function BuildYourTrip() {
                         </Link>
                       ))}
                     </div>
-                    <Link href="/packages" className="mt-4 inline-block">
+                    <Link href="/package" className="mt-4 inline-block">
                       <Button size="sm">View all packages</Button>
                     </Link>
                   </motion.div>

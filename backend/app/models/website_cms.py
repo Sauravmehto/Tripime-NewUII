@@ -263,7 +263,7 @@ class WebsiteAboutPageHero(BaseModel):
     )
     tagline: str = Field("Tripime — Book Smart. Travel Better.", max_length=120)
     primaryCta: WebsiteAboutPageCta = Field(
-        default_factory=lambda: WebsiteAboutPageCta(label="Explore packages", href="/packages")
+        default_factory=lambda: WebsiteAboutPageCta(label="Explore packages", href="/package")
     )
     secondaryCta: WebsiteAboutPageCta = Field(
         default_factory=lambda: WebsiteAboutPageCta(label="Talk to an expert", href="https://wa.me/919899644177")
@@ -305,7 +305,7 @@ class WebsiteAboutPageWhatWeDo(BaseModel):
                     "with itineraries you can customise."
                 ),
                 ctaLabel="Browse packages",
-                ctaHref="/packages",
+                ctaHref="/package",
             ),
             WebsiteAboutPageCard(
                 title="Visa assistance",
@@ -506,7 +506,7 @@ class WebsitePromoItem(BaseModel):
             raise ValueError("Link must not contain spaces.")
         if self.linkType == "page":
             if not url.startswith("/") or url.startswith("//") or "\\" in url:
-                raise ValueError("Page links must start with a single / (for example /packages).")
+                raise ValueError("Page links must start with a single / (for example /package).")
         elif self.linkType == "package":
             if not _PACKAGE_ID_RE.match(url):
                 raise ValueError("Package link must be a package ID (letters, numbers, - or _).")
@@ -562,7 +562,7 @@ def default_banners() -> list[WebsitePromoItem]:
             category="holiday",
             title="Holiday packages",
             imageUrl=PEXELS.format(id=2166559),
-            linkUrl="/packages",
+            linkUrl="/package",
             active=True,
         ),
         WebsitePromoItem(
@@ -586,7 +586,7 @@ def default_banners() -> list[WebsitePromoItem]:
             category="holiday-background",
             title="Holiday background",
             imageUrl=PEXELS.format(id=2166553),
-            linkUrl="/packages",
+            linkUrl="/package",
             active=True,
         ),
     ]
@@ -619,7 +619,7 @@ def default_deals() -> list[WebsitePromoItem]:
             discountText="₹1,499 OFF",
             couponCode="FIRST1499",
             imageUrl="/destinations/bali.jpg",
-            linkUrl="/packages",
+            linkUrl="/package",
             terms="First-time customers. T&C apply. A Tripime expert confirms eligibility before booking.",
             ctaLabel="Explore Holidays",
             sortOrder=1,
@@ -634,7 +634,7 @@ def default_deals() -> list[WebsitePromoItem]:
             discountText="UP TO ₹2,499 OFF",
             couponCode="TRAVEL2499",
             imageUrl="/destinations/thailand.jpg",
-            linkUrl="/packages",
+            linkUrl="/package",
             terms="Selected travel packages. T&C apply. A Tripime expert confirms eligibility before booking.",
             ctaLabel="Explore Holidays",
             sortOrder=2,
@@ -664,7 +664,7 @@ def default_deals() -> list[WebsitePromoItem]:
             discountText="EXCLUSIVE GROUP DEALS",
             couponCode="GROUPTRIP",
             imageUrl="/showcase/rajasthan.jpg",
-            linkUrl="/packages",
+            linkUrl="/package",
             terms="Group bookings. T&C apply. A Tripime expert confirms eligibility before booking.",
             ctaLabel="Explore Holidays",
             sortOrder=4,
@@ -1054,7 +1054,7 @@ def default_homepage_sections() -> list[WebsiteHomepageSection]:
             heading="Find your next package",
             subheading="Goa, Kashmir, Bali, Dubai and more.",
             ctaLabel="Find packages",
-            ctaLink="/packages",
+            ctaLink="/package",
             imageUrl="/destinations/kashmir.jpg",
         ),
         WebsiteHomepageSection(
@@ -1063,7 +1063,7 @@ def default_homepage_sections() -> list[WebsiteHomepageSection]:
             heading="Top Trending Destinations",
             subheading="Explore the hottest travel spots around the globe.",
             ctaLabel="Explore destinations",
-            ctaLink="/packages",
+            ctaLink="/package",
             imageUrl="/destinations/bali.jpg",
         ),
         WebsiteHomepageSection(
@@ -1072,7 +1072,7 @@ def default_homepage_sections() -> list[WebsiteHomepageSection]:
             heading="Limited-time featured offers",
             subheading="Curated seasonal picks with transparent pricing.",
             ctaLabel="See offers",
-            ctaLink="/packages",
+            ctaLink="/package",
             imageUrl="/destinations/dubai.jpg",
         ),
         WebsiteHomepageSection(
@@ -1081,7 +1081,7 @@ def default_homepage_sections() -> list[WebsiteHomepageSection]:
             heading="Experience Domestic Destinations",
             subheading="Discover top places across India by region.",
             ctaLabel="View domestic packages",
-            ctaLink="/packages?q=India",
+            ctaLink="/package?q=India",
             imageUrl="/destinations/kashmir.jpg",
         ),
         WebsiteHomepageSection(
@@ -1090,7 +1090,7 @@ def default_homepage_sections() -> list[WebsiteHomepageSection]:
             heading="Experience International Destinations",
             subheading="Explore popular international picks by region.",
             ctaLabel="View international packages",
-            ctaLink="/packages",
+            ctaLink="/package",
             imageUrl="/destinations/maldives.jpg",
         ),
         WebsiteHomepageSection(
@@ -1099,7 +1099,7 @@ def default_homepage_sections() -> list[WebsiteHomepageSection]:
             heading="Spiritual Packages",
             subheading="Darshan, stays and transfers arranged end to end.",
             ctaLabel="View all packages",
-            ctaLink="/packages?q=Spiritual",
+            ctaLink="/package?q=Spiritual",
             imageUrl="/showcase/sri-lanka.jpg",
         ),
         WebsiteHomepageSection(
@@ -1108,7 +1108,7 @@ def default_homepage_sections() -> list[WebsiteHomepageSection]:
             heading="Discover destinations by travel intent",
             subheading="Domestic getaways and international holidays, planned by experts.",
             ctaLabel="Explore all destinations",
-            ctaLink="/packages",
+            ctaLink="/package",
             imageUrl="/destinations/thailand.jpg",
         ),
         WebsiteHomepageSection(

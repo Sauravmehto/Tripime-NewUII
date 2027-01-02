@@ -146,7 +146,7 @@ class InquiryService:
             package_name=row["package_name"],
             destination=row["destination"],
             package_price=row["package_price"],
-            package_url=f"/packages/{row['package_id']}" if row["package_id"] else None,
+            package_url=f"/package/{row['package_id']}" if row["package_id"] else None,
             inquiry_source=row["inquiry_source"],
             inquiry_type=row["inquiry_type"],
             inquiry_message=row["inquiry_message"],

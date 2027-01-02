@@ -165,7 +165,7 @@ export function MyInquiries({ inquiries }: { inquiries: PackageInquiry[] }) {
           <p className="mx-auto mt-1 max-w-sm text-sm text-ink-muted">
             Explore our travel packages and start planning your next trip.
           </p>
-          <Link href="/packages" className={buttonClasses({ variant: "accent", className: "mt-4" })}>
+          <Link href="/package" className={buttonClasses({ variant: "accent", className: "mt-4" })}>
             Explore Packages
           </Link>
         </div>
